@@ -61,7 +61,8 @@ void CanvasFuzzTest009(const uint8_t* data, size_t size)
 
     Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
     Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
-    Keels_Drawing_TextBlob* textBlob = Keels_Drawing_TextBlobCreateFromString("fuzztest", font, KEELS_TEXT_ENCODING_UTF8);
+    Keels_Drawing_TextBlob* textBlob =
+        Keels_Drawing_TextBlobCreateFromString("fuzztest", font, KEELS_TEXT_ENCODING_UTF8);
 
     Keels_Drawing_CanvasDrawTextBlob(canvas, textBlob, GetObject<float>(), GetObject<float>());
     Keels_Drawing_CanvasDrawTextBlob(nullptr, textBlob, GetObject<float>(), GetObject<float>());
@@ -109,8 +110,10 @@ void CanvasFuzzTest008(const uint8_t* data, size_t size)
     Keels_Drawing_CanvasDrawCircle(canvas, nullptr, GetObject<float>());
     Keels_Drawing_CanvasDrawCircle(canvas, point, -abs(GetObject<float>()));
 
-    Keels_Drawing_CanvasDrawLine(canvas, GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
-    Keels_Drawing_CanvasDrawLine(nullptr, GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
+    Keels_Drawing_CanvasDrawLine(
+        canvas, GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
+    Keels_Drawing_CanvasDrawLine(
+        nullptr, GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
 
     Keels_Drawing_CanvasDestroy(canvas);
     Keels_Drawing_BitmapDestroy(bitmap);
@@ -180,9 +183,9 @@ void CanvasFuzzTest006(const uint8_t* data, size_t size)
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
     Keels_Drawing_Rect* rect2 =
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
-    Keels_Drawing_SamplingOptions* samplingOptions =
-        Keels_Drawing_SamplingOptionsCreate(static_cast<Keels_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
-            static_cast<Keels_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
+    Keels_Drawing_SamplingOptions* samplingOptions = Keels_Drawing_SamplingOptionsCreate(
+        static_cast<Keels_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
+        static_cast<Keels_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
     uint32_t width = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     uint32_t height = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     uint32_t size_pix = width * height;
@@ -193,15 +196,16 @@ void CanvasFuzzTest006(const uint8_t* data, size_t size)
     Keels_Drawing_Image_Info imageInfo = { width, height, KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_UNPREMUL };
     Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, width * WIDTH_FACTOR);
 
-    Keels_Drawing_BitmapFormat cFormat { static_cast<Keels_Drawing_ColorFormat>(GetObject<uint32_t>() % ENUM_RANGE_FIVE),
+    Keels_Drawing_BitmapFormat cFormat { static_cast<Keels_Drawing_ColorFormat>(
+                                             GetObject<uint32_t>() % ENUM_RANGE_FIVE),
         static_cast<Keels_Drawing_AlphaFormat>(GetObject<uint32_t>() % ENUM_RANGE_THREE) };
     Keels_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
     void* dstPixels = Keels_Drawing_BitmapGetPixels(bitmap);
     if (width != 0 && height != 0) {
-        Keels_Drawing_CanvasReadPixels(canvas, &imageInfo, dstPixels, width * WIDTH_FACTOR, GetObject<int32_t>() % width,
-            GetObject<int32_t>() % height);
-        Keels_Drawing_CanvasReadPixels(nullptr, &imageInfo, dstPixels, width * WIDTH_FACTOR, GetObject<int32_t>() % width,
-            GetObject<int32_t>() % height);
+        Keels_Drawing_CanvasReadPixels(canvas, &imageInfo, dstPixels, width * WIDTH_FACTOR,
+            GetObject<int32_t>() % width, GetObject<int32_t>() % height);
+        Keels_Drawing_CanvasReadPixels(nullptr, &imageInfo, dstPixels, width * WIDTH_FACTOR,
+            GetObject<int32_t>() % width, GetObject<int32_t>() % height);
     }
 
     Keels_Drawing_CanvasDrawBitmapRect(canvas, bitmap, rect, rect2, samplingOptions);
@@ -235,9 +239,9 @@ void CanvasFuzzTest005(const uint8_t* data, size_t size)
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
     Keels_Drawing_Rect* rect2 =
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
-    Keels_Drawing_SamplingOptions* samplingOptions =
-        Keels_Drawing_SamplingOptionsCreate(static_cast<Keels_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
-            static_cast<Keels_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
+    Keels_Drawing_SamplingOptions* samplingOptions = Keels_Drawing_SamplingOptionsCreate(
+        static_cast<Keels_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
+        static_cast<Keels_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
 
     Keels_Drawing_CanvasDrawOval(canvas, rect);
     Keels_Drawing_CanvasDrawOval(nullptr, rect);
@@ -255,10 +259,10 @@ void CanvasFuzzTest005(const uint8_t* data, size_t size)
     Keels_Drawing_CanvasDrawImageRect(canvas, image, rect, samplingOptions);
     Keels_Drawing_CanvasDrawImageRect(nullptr, image, rect, samplingOptions);
 
-    Keels_Drawing_CanvasClipRect(
-        canvas, rect, static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
-    Keels_Drawing_CanvasClipRect(
-        nullptr, rect, static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    Keels_Drawing_CanvasClipRect(canvas, rect,
+        static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    Keels_Drawing_CanvasClipRect(nullptr, rect,
+        static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
     Keels_Drawing_CanvasClipRect(canvas, nullptr,
         static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
 
@@ -356,15 +360,15 @@ void CanvasFuzzTest003(const uint8_t* data, size_t size)
     for (size_t i = 0; i < indexCount; i++) {
         indices[i] = GetObject<uint16_t>();
     }
-    Keels_Drawing_CanvasDrawVertices(canvas, static_cast<Keels_Drawing_VertexMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        vertexCount, pts, texs, colors, indexCount, indices,
-        static_cast<Keels_Drawing_BlendMode>(GetObject<uint32_t>() % ENUM_RANGE_TWENTY_EIGHT));
-    Keels_Drawing_CanvasDrawVertices(canvas, static_cast<Keels_Drawing_VertexMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        vertexCount, pts, texs, nullptr, indexCount, indices,
-        static_cast<Keels_Drawing_BlendMode>(GetObject<uint32_t>() % ENUM_RANGE_TWENTY_EIGHT));
-    Keels_Drawing_CanvasDrawVertices(nullptr, static_cast<Keels_Drawing_VertexMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        vertexCount, pts, texs, colors, indexCount, indices,
-        static_cast<Keels_Drawing_BlendMode>(GetObject<uint32_t>() % ENUM_RANGE_TWENTY_EIGHT));
+    Keels_Drawing_CanvasDrawVertices(canvas,
+        static_cast<Keels_Drawing_VertexMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO), vertexCount, pts, texs, colors,
+        indexCount, indices, static_cast<Keels_Drawing_BlendMode>(GetObject<uint32_t>() % ENUM_RANGE_TWENTY_EIGHT));
+    Keels_Drawing_CanvasDrawVertices(canvas,
+        static_cast<Keels_Drawing_VertexMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO), vertexCount, pts, texs, nullptr,
+        indexCount, indices, static_cast<Keels_Drawing_BlendMode>(GetObject<uint32_t>() % ENUM_RANGE_TWENTY_EIGHT));
+    Keels_Drawing_CanvasDrawVertices(nullptr,
+        static_cast<Keels_Drawing_VertexMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO), vertexCount, pts, texs, colors,
+        indexCount, indices, static_cast<Keels_Drawing_BlendMode>(GetObject<uint32_t>() % ENUM_RANGE_TWENTY_EIGHT));
     if (pts != nullptr || texs != nullptr || colors != nullptr || indices != nullptr) {
         delete[] pts, delete[] texs, delete[] colors, delete[] indices;
         pts = nullptr, texs = nullptr, colors = nullptr, indices = nullptr;
@@ -405,10 +409,10 @@ void CanvasFuzzTest002(const uint8_t* data, size_t size)
     Keels_Drawing_CanvasDrawPath(nullptr, path);
     Keels_Drawing_CanvasDrawPath(canvas, nullptr);
 
-    Keels_Drawing_CanvasClipPath(
-        canvas, path, static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
-    Keels_Drawing_CanvasClipPath(
-        nullptr, path, static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    Keels_Drawing_CanvasClipPath(canvas, path,
+        static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    Keels_Drawing_CanvasClipPath(nullptr, path,
+        static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
     Keels_Drawing_CanvasClipPath(canvas, nullptr,
         static_cast<Keels_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
 
@@ -499,26 +503,26 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
     Keels_PixelmapNative* pixelMap = nullptr;
     size_t width = GetObject<size_t>() % MAX_ARRAY_MAX;
     size_t height = GetObject<size_t>() % MAX_ARRAY_MAX;
-    OH_PixelmapInitializationOptions_Create(&options);
-    OH_PixelmapInitializationOptions_SetWidth(options, width);
-    OH_PixelmapInitializationOptions_SetHeight(options, height);
-    OH_PixelmapInitializationOptions_SetPixelFormat(options, WIDTH_FACTOR);
-    OH_PixelmapInitializationOptions_SetAlphaType(options, ENUM_RANGE_TWO);
+    Keels_PixelmapInitializationOptions_Create(&options);
+    Keels_PixelmapInitializationOptions_SetWidth(options, width);
+    Keels_PixelmapInitializationOptions_SetHeight(options, height);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(options, WIDTH_FACTOR);
+    Keels_PixelmapInitializationOptions_SetAlphaType(options, ENUM_RANGE_TWO);
     size_t dataLength = width * height * WIDTH_FACTOR;
     uint8_t* colorData = new uint8_t[dataLength];
     for (size_t i = 0; i < width * height; i++) {
         colorData[i] = GetObject<uint8_t>();
     }
 
-    OH_PixelmapNative_CreatePixelmap(colorData, dataLength, options, &pixelMap);
+    Keels_PixelmapNative_CreatePixelmap(colorData, dataLength, options, &pixelMap);
     Keels_Drawing_PixelMap* drPixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     Keels_Drawing_Rect* srcRect =
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
     Keels_Drawing_Rect* dstRect =
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
-    Keels_Drawing_SamplingOptions* samplingOptions =
-        Keels_Drawing_SamplingOptionsCreate(static_cast<Keels_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-            static_cast<Keels_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_THREE));
+    Keels_Drawing_SamplingOptions* samplingOptions = Keels_Drawing_SamplingOptionsCreate(
+        static_cast<Keels_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
+        static_cast<Keels_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_THREE));
     Keels_Drawing_CanvasDrawPixelMapRect(canvas, drPixelMap, srcRect, dstRect, samplingOptions);
     Keels_Drawing_CanvasDrawPixelMapRect(canvas, drPixelMap, srcRect, dstRect, nullptr);
     Keels_Drawing_CanvasDrawPixelMapRect(canvas, drPixelMap, srcRect, nullptr, nullptr);
@@ -526,8 +530,8 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
     Keels_Drawing_CanvasDrawPixelMapRect(canvas, nullptr, nullptr, nullptr, nullptr);
     Keels_Drawing_CanvasDrawPixelMapRect(nullptr, nullptr, nullptr, nullptr, nullptr);
     Keels_Drawing_PixelMapDissolve(drPixelMap);
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(options);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(options);
     Keels_Drawing_RectDestroy(srcRect);
     Keels_Drawing_RectDestroy(dstRect);
     Keels_Drawing_SamplingOptionsDestroy(samplingOptions);
