@@ -39,27 +39,27 @@ OH_ImageReceiverNative* ImageReceiverNativeTest::CreateReceiver()
 {
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     if (nRst != IMAGE_SUCCESS || options == nullptr) {
         return nullptr;
     }
-    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, OH_ImageReceiverOptions_Release);
+    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, Keels_ImageReceiverOptions_Release);
 
     Image_Size size;
     size.width = IMAGE_TEST_WIDTH;
     size.height = IMAGE_TEST_HEIGHT;
-    nRst = OH_ImageReceiverOptions_SetSize(options, size);
+    nRst = Keels_ImageReceiverOptions_SetSize(options, size);
     if (nRst != IMAGE_SUCCESS) {
         return nullptr;
     }
 
-    nRst = OH_ImageReceiverOptions_SetCapacity(options, IMAGE_TEST_CAPACITY);
+    nRst = Keels_ImageReceiverOptions_SetCapacity(options, IMAGE_TEST_CAPACITY);
     if (nRst != IMAGE_SUCCESS) {
         return nullptr;
     }
 
     OH_ImageReceiverNative* pReceiver = nullptr;
-    nRst = OH_ImageReceiverNative_Create(options, &pReceiver);
+    nRst = Keels_ImageReceiverNative_Create(options, &pReceiver);
     if (nRst != IMAGE_SUCCESS || pReceiver == nullptr) {
         return nullptr;
     }
@@ -68,7 +68,7 @@ OH_ImageReceiverNative* ImageReceiverNativeTest::CreateReceiver()
 
 /**
  * @tc.name: OH_ImageReceiverOptions_CreateTest
- * @tc.desc: OH_ImageReceiverOptions_Create
+ * @tc.desc: Keels_ImageReceiverOptions_Create
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_CreateTest, TestSize.Level3)
@@ -76,16 +76,16 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_CreateTest, TestSize.L
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_CreateTest start";
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_NE(options, nullptr);
-    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, OH_ImageReceiverOptions_Release);
+    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, Keels_ImageReceiverOptions_Release);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_CreateTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverOptions_ReleaseTest
- * @tc.desc: OH_ImageReceiverOptions_Release
+ * @tc.desc: Keels_ImageReceiverOptions_Release
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_ReleaseTest, TestSize.Level3)
@@ -93,17 +93,17 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_ReleaseTest, TestSize.
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_ReleaseTest start";
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_NE(options, nullptr);
-    nRst = OH_ImageReceiverOptions_Release(options);
+    nRst = Keels_ImageReceiverOptions_Release(options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_ReleaseTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverOptions_SetSizeTest
- * @tc.desc: OH_ImageReceiverOptions_SetSize
+ * @tc.desc: Keels_ImageReceiverOptions_SetSize
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_SetSizeTest, TestSize.Level3)
@@ -111,22 +111,22 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_SetSizeTest, TestSize.
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_SetSizeTest start";
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_NE(options, nullptr);
-    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, OH_ImageReceiverOptions_Release);
+    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, Keels_ImageReceiverOptions_Release);
 
     Image_Size size;
     size.width = IMAGE_TEST_WIDTH;
     size.height = IMAGE_TEST_HEIGHT;
-    nRst = OH_ImageReceiverOptions_SetSize(options, size);
+    nRst = Keels_ImageReceiverOptions_SetSize(options, size);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_SetSizeTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverOptions_GetSizeTest
- * @tc.desc: OH_ImageReceiverOptions_GetSize
+ * @tc.desc: Keels_ImageReceiverOptions_GetSize
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_GetSizeTest, TestSize.Level3)
@@ -134,19 +134,19 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_GetSizeTest, TestSize.
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_GetSizeTest start";
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_NE(options, nullptr);
-    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, OH_ImageReceiverOptions_Release);
+    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, Keels_ImageReceiverOptions_Release);
 
     Image_Size size;
     size.width = IMAGE_TEST_WIDTH;
     size.height = IMAGE_TEST_HEIGHT;
-    nRst = OH_ImageReceiverOptions_SetSize(options, size);
+    nRst = Keels_ImageReceiverOptions_SetSize(options, size);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
 
     Image_Size size_get;
-    nRst = OH_ImageReceiverOptions_GetSize(options, &size_get);
+    nRst = Keels_ImageReceiverOptions_GetSize(options, &size_get);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_EQ(size_get.width, IMAGE_TEST_WIDTH);
     ASSERT_EQ(size_get.height, IMAGE_TEST_HEIGHT);
@@ -155,7 +155,7 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_GetSizeTest, TestSize.
 
 /**
  * @tc.name: OH_ImageReceiverOptions_SetCapacityTest
- * @tc.desc: OH_ImageReceiverOptions_SetCapacity
+ * @tc.desc: Keels_ImageReceiverOptions_SetCapacity
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_SetCapacityTest, TestSize.Level3)
@@ -163,19 +163,19 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_SetCapacityTest, TestS
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_SetCapacityTest start";
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_NE(options, nullptr);
-    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, OH_ImageReceiverOptions_Release);
+    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, Keels_ImageReceiverOptions_Release);
 
-    nRst = OH_ImageReceiverOptions_SetCapacity(options, IMAGE_TEST_CAPACITY);
+    nRst = Keels_ImageReceiverOptions_SetCapacity(options, IMAGE_TEST_CAPACITY);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_SetCapacityTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverOptions_GetCapacityTest
- * @tc.desc: OH_ImageReceiverOptions_GetCapacity
+ * @tc.desc: Keels_ImageReceiverOptions_GetCapacity
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_GetCapacityTest, TestSize.Level3)
@@ -183,16 +183,16 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_GetCapacityTest, TestS
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_GetCapacityTest start";
     OH_ImageReceiverOptions* options = nullptr;
     Image_ErrorCode nRst = IMAGE_SUCCESS;
-    nRst = OH_ImageReceiverOptions_Create(&options);
+    nRst = Keels_ImageReceiverOptions_Create(&options);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_NE(options, nullptr);
-    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, OH_ImageReceiverOptions_Release);
+    std::shared_ptr<OH_ImageReceiverOptions> ptrOptions(options, Keels_ImageReceiverOptions_Release);
 
-    nRst = OH_ImageReceiverOptions_SetCapacity(options, IMAGE_TEST_CAPACITY);
+    nRst = Keels_ImageReceiverOptions_SetCapacity(options, IMAGE_TEST_CAPACITY);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
 
     int32_t nCapacity = 0;
-    nRst = OH_ImageReceiverOptions_GetCapacity(options, &nCapacity);
+    nRst = Keels_ImageReceiverOptions_GetCapacity(options, &nCapacity);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     ASSERT_EQ(nCapacity, IMAGE_TEST_CAPACITY);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_GetCapacityTest end";
@@ -200,7 +200,7 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_GetCapacityTest, TestS
 
 /**
  * @tc.name: OH_ImageReceiverNative_CreateTest
- * @tc.desc: OH_ImageReceiverNative_Create
+ * @tc.desc: Keels_ImageReceiverNative_Create
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_CreateTest, TestSize.Level3)
@@ -208,13 +208,13 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_CreateTest, TestSize.Le
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_CreateTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_CreateTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_ReleaseTest
- * @tc.desc: OH_ImageReceiverNative_Release
+ * @tc.desc: Keels_ImageReceiverNative_Release
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_ReleaseTest, TestSize.Level3)
@@ -222,14 +222,14 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_ReleaseTest, TestSize.L
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_ReleaseTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    Image_ErrorCode nRst = OH_ImageReceiverNative_Release(pReceiver);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_Release(pReceiver);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_ReleaseTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_GetReceivingSurfaceIdTest
- * @tc.desc: OH_ImageReceiverNative_GetReceivingSurfaceId
+ * @tc.desc: Keels_ImageReceiverNative_GetReceivingSurfaceId
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetReceivingSurfaceIdTest, TestSize.Level3)
@@ -237,17 +237,17 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetReceivingSurfaceIdTe
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetReceivingSurfaceIdTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
     uint64_t nSurfaceId = 0;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_GetReceivingSurfaceId(pReceiver, &nSurfaceId);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_GetReceivingSurfaceId(pReceiver, &nSurfaceId);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetReceivingSurfaceIdTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_ReadLatestImageTest
- * @tc.desc: OH_ImageReceiverNative_ReadLatestImage
+ * @tc.desc: Keels_ImageReceiverNative_ReadLatestImage
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_ReadLatestImageTest, TestSize.Level3)
@@ -255,17 +255,17 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_ReadLatestImageTest, Te
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_ReadLatestImageTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
     OH_ImageNative* pImg = nullptr;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_ReadLatestImage(pReceiver, &pImg);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_ReadLatestImage(pReceiver, &pImg);
     ASSERT_EQ(nRst, IMAGE_UNKNOWN_ERROR);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_ReadLatestImageTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_ReadNextImageTest
- * @tc.desc: OH_ImageReceiverNative_ReadNextImage
+ * @tc.desc: Keels_ImageReceiverNative_ReadNextImage
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_ReadNextImageTest, TestSize.Level3)
@@ -273,17 +273,17 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_ReadNextImageTest, Test
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_ReadNextImageTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
     OH_ImageNative* pImg = nullptr;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_ReadNextImage(pReceiver, &pImg);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_ReadNextImage(pReceiver, &pImg);
     ASSERT_EQ(nRst, IMAGE_UNKNOWN_ERROR);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_ReadNextImageTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_OnTest
- * @tc.desc: OH_ImageReceiverNative_On
+ * @tc.desc: Keels_ImageReceiverNative_On
  * @tc.type: FUNC
  */
 static void OH_ImageReceiver_OnCallback(OH_ImageReceiverNative* receiver) {}
@@ -293,16 +293,16 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_OnTest, TestSize.Level3
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_OnTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
-    Image_ErrorCode nRst = OH_ImageReceiverNative_On(pReceiver, OH_ImageReceiver_OnCallback);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_On(pReceiver, OH_ImageReceiver_OnCallback);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_OnTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_OffTest
- * @tc.desc: OH_ImageReceiverNative_Off
+ * @tc.desc: Keels_ImageReceiverNative_Off
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_OffTest, TestSize.Level3)
@@ -310,16 +310,16 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_OffTest, TestSize.Level
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_OffTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
-    Image_ErrorCode nRst = OH_ImageReceiverNative_Off(pReceiver);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_Off(pReceiver);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_OffTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_GetSizeTest
- * @tc.desc: OH_ImageReceiverNative_GetSize
+ * @tc.desc: Keels_ImageReceiverNative_GetSize
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetSizeTest, TestSize.Level3)
@@ -327,17 +327,17 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetSizeTest, TestSize.L
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetSizeTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
     Image_Size size;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_GetSize(pReceiver, &size);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_GetSize(pReceiver, &size);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetSizeTest end";
 }
 
 /**
  * @tc.name: OH_ImageReceiverNative_GetCapacityTest
- * @tc.desc: OH_ImageReceiverNative_GetCapacity
+ * @tc.desc: Keels_ImageReceiverNative_GetCapacity
  * @tc.type: FUNC
  */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetCapacityTest, TestSize.Level3)
@@ -345,42 +345,42 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetCapacityTest, TestSi
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetCapacityTest start";
     OH_ImageReceiverNative* pReceiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(pReceiver, nullptr);
-    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, OH_ImageReceiverNative_Release);
+    std::shared_ptr<OH_ImageReceiverNative> ptrReceiver(pReceiver, Keels_ImageReceiverNative_Release);
 
     int32_t nCapacity = 0;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_GetCapacity(pReceiver, &nCapacity);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_GetCapacity(pReceiver, &nCapacity);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetCapacityTest end";
 }
 
 /**
 @tc.name: OH_ImageReceiverOptions_CreateTest002
-@tc.desc: OH_ImageReceiverOptions_Create
+@tc.desc: Keels_ImageReceiverOptions_Create
 @tc.type: FUNC
 */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverOptions_CreateTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_CreateTest002 start";
     OH_ImageReceiverOptions** options = nullptr;
-    Image_ErrorCode nRst = OH_ImageReceiverOptions_Create(options);
+    Image_ErrorCode nRst = Keels_ImageReceiverOptions_Create(options);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     OH_ImageReceiverOptions* opt = nullptr;
     Image_Size size;
-    nRst = OH_ImageReceiverOptions_GetSize(opt, &size);
+    nRst = Keels_ImageReceiverOptions_GetSize(opt, &size);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    nRst = OH_ImageReceiverOptions_SetSize(opt, size);
+    nRst = Keels_ImageReceiverOptions_SetSize(opt, size);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     int32_t capacity = 0;
-    nRst = OH_ImageReceiverOptions_GetCapacity(opt, &capacity);
+    nRst = Keels_ImageReceiverOptions_GetCapacity(opt, &capacity);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    nRst = OH_ImageReceiverOptions_SetCapacity(opt, capacity);
+    nRst = Keels_ImageReceiverOptions_SetCapacity(opt, capacity);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverOptions_CreateTest002 end";
 }
 
 /**
 @tc.name: OH_ImageReceiverNative_CreateTest002
-@tc.desc: OH_ImageReceiverNative_Create
+@tc.desc: Keels_ImageReceiverNative_Create
 @tc.type: FUNC
 */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_CreateTest002, TestSize.Level3)
@@ -388,21 +388,21 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_CreateTest002, TestSize
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_CreateTest002 start";
     OH_ImageReceiverOptions* options = nullptr;
     OH_ImageReceiverNative* receiver = nullptr;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_Create(options, &receiver);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_Create(options, &receiver);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    OH_ImageReceiverOptions_Create(&options);
+    Keels_ImageReceiverOptions_Create(&options);
     ASSERT_NE(options, nullptr);
     receiver = ImageReceiverNativeTest::CreateReceiver();
     ASSERT_NE(receiver, nullptr);
     ASSERT_NE(&receiver, nullptr);
-    nRst = OH_ImageReceiverNative_Create(options, &receiver);
+    nRst = Keels_ImageReceiverNative_Create(options, &receiver);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_CreateTest002 end";
 }
 
 /**
 @tc.name: OH_ImageReceiverNative_GetReceivingSurfaceIdTest002
-@tc.desc: OH_ImageReceiverNative_GetReceivingSurfaceId
+@tc.desc: Keels_ImageReceiverNative_GetReceivingSurfaceId
 @tc.type: FUNC
 */
 HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetReceivingSurfaceIdTest002, TestSize.Level3)
@@ -410,24 +410,24 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetReceivingSurfaceIdTe
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetReceivingSurfaceIdTest002 start";
     OH_ImageReceiverNative* receiver = nullptr;
     uint64_t* surfaceId = nullptr;
-    Image_ErrorCode nRst = OH_ImageReceiverNative_GetReceivingSurfaceId(receiver, surfaceId);
+    Image_ErrorCode nRst = Keels_ImageReceiverNative_GetReceivingSurfaceId(receiver, surfaceId);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     OH_ImageNative** image = nullptr;
-    nRst = OH_ImageReceiverNative_ReadLatestImage(receiver, image);
+    nRst = Keels_ImageReceiverNative_ReadLatestImage(receiver, image);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    nRst = OH_ImageReceiverNative_ReadNextImage(receiver, image);
+    nRst = Keels_ImageReceiverNative_ReadNextImage(receiver, image);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    nRst = OH_ImageReceiverNative_On(receiver, OH_ImageReceiver_OnCallback);
+    nRst = Keels_ImageReceiverNative_On(receiver, OH_ImageReceiver_OnCallback);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    nRst = OH_ImageReceiverNative_Off(receiver);
+    nRst = Keels_ImageReceiverNative_Off(receiver);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     Image_Size* size = nullptr;
-    nRst = OH_ImageReceiverNative_GetSize(receiver, size);
+    nRst = Keels_ImageReceiverNative_GetSize(receiver, size);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     int32_t* capacity = nullptr;
-    nRst = OH_ImageReceiverNative_GetCapacity(receiver, capacity);
+    nRst = Keels_ImageReceiverNative_GetCapacity(receiver, capacity);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    nRst = OH_ImageReceiverNative_Release(receiver);
+    nRst = Keels_ImageReceiverNative_Release(receiver);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetReceivingSurfaceIdTest002 end";
 }

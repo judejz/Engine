@@ -554,7 +554,8 @@ void AppMain::DispatchOnAbilityResult(
 void AppMain::HandleDispatchOnAbilityResult(
     const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& resultWant)
 {
-    HILOG_INFO("AppMain::HandleDispatchOnAbilityResult called, instanceName: %{public}s, resultWant: %{public}s", instanceName.c_str(), resultWant.c_str());
+    HILOG_INFO("AppMain::HandleDispatchOnAbilityResult called, instanceName: %{public}s, resultWant: %{public}s",
+        instanceName.c_str(), resultWant.c_str());
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;

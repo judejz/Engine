@@ -26,6 +26,12 @@
 #ifdef USE_ROSEN_DRAWING
 #include "core/components_ng/render/drawing.h"
 #endif
+#ifdef OHOS_FUSION_MODE
+#include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_color_filter.h>
+#include <native_drawing/drawing_filter.h>
+#include <native_drawing/drawing_sampling_options.h>
+#endif
 
 namespace Keels::Ace::NG {
 class ImagePainterUtils {
@@ -40,6 +46,10 @@ public:
     static std::unique_ptr<RSPoint[]> ToRSRadius(const BorderRadiusArray& radiusXY);
     static void ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
     static void AddFilter(RSBrush& brush, RSSamplingOptions& options, const ImagePaintConfig& config);
+#ifdef OHOS_FUSION_MODE
+    static void AddFilter(OH_Drawing_Brush* brush, OH_Drawing_SamplingOptions*& options, OH_Drawing_Filter*& filter,
+        OH_Drawing_ColorFilter*& colorFilter, const ImagePaintConfig& config);
+#endif
 #endif
 };
 } // namespace Keels::Ace::NG
