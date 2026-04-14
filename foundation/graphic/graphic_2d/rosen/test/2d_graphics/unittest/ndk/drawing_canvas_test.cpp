@@ -1308,20 +1308,20 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, T
 {
     OH_Pixelmap_InitializationOptions* options = nullptr;
     Keels_PixelmapNative* pixelMap = nullptr;
-    OH_PixelmapInitializationOptions_Create(&options);
+    Keels_PixelmapInitializationOptions_Create(&options);
     // 4 means width
-    OH_PixelmapInitializationOptions_SetWidth(options, 4);
+    Keels_PixelmapInitializationOptions_SetWidth(options, 4);
     // 4 means height
-    OH_PixelmapInitializationOptions_SetHeight(options, 4);
+    Keels_PixelmapInitializationOptions_SetHeight(options, 4);
     // 4 means RGBA format
-    OH_PixelmapInitializationOptions_SetPixelFormat(options, 3);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(options, 3);
     // 2 means KEELS_ALPHA_FORMAT_PREMUL format
-    OH_PixelmapInitializationOptions_SetAlphaType(options, 2);
+    Keels_PixelmapInitializationOptions_SetAlphaType(options, 2);
     // 255 means rgba data
     uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
-    OH_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
+    Keels_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
     EXPECT_NE(pixelMap, nullptr);
     Keels_Drawing_PixelMap* drPixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     EXPECT_NE(drPixelMap, nullptr);
@@ -1341,8 +1341,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, T
     Keels_Drawing_CanvasDrawPixelMapRect(nullptr, nullptr, nullptr, nullptr, nullptr);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_PixelMapDissolve(drPixelMap);
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(options);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(options);
     Keels_Drawing_RectDestroy(srcRect);
     Keels_Drawing_RectDestroy(dstRect);
     Keels_Drawing_SamplingOptionsDestroy(samplingOptions);
@@ -1358,20 +1358,20 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, T
 {
     OH_Pixelmap_InitializationOptions* options = nullptr;
     Keels_PixelmapNative* pixelMap = nullptr;
-    OH_PixelmapInitializationOptions_Create(&options);
+    Keels_PixelmapInitializationOptions_Create(&options);
     // 4 means width
-    OH_PixelmapInitializationOptions_SetWidth(options, 4);
+    Keels_PixelmapInitializationOptions_SetWidth(options, 4);
     // 4 means height
-    OH_PixelmapInitializationOptions_SetHeight(options, 4);
+    Keels_PixelmapInitializationOptions_SetHeight(options, 4);
     // 4 means RGBA format
-    OH_PixelmapInitializationOptions_SetPixelFormat(options, 3);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(options, 3);
     // 2 means KEELS_ALPHA_FORMAT_PREMUL format
-    OH_PixelmapInitializationOptions_SetAlphaType(options, 2);
+    Keels_PixelmapInitializationOptions_SetAlphaType(options, 2);
     // 255 means rgba data
     uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
-    OH_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
+    Keels_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
     EXPECT_NE(pixelMap, nullptr);
     Keels_Drawing_PixelMap* drPixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     EXPECT_NE(drPixelMap, nullptr);
@@ -1394,8 +1394,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, T
     Canvas canvas;
     drawCmdList->Playback(canvas);
     Keels_Drawing_PixelMapDissolve(drPixelMap);
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(options);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(options);
     Keels_Drawing_RectDestroy(srcRect);
     Keels_Drawing_RectDestroy(dstRect);
     Keels_Drawing_SamplingOptionsDestroy(samplingOptions);

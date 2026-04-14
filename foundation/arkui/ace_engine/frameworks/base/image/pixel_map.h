@@ -140,7 +140,11 @@ class ACE_FORCE_EXPORT PixelMap : public AceType {
     DECLARE_ACE_TYPE(PixelMap, AceType)
 
 public:
+#ifdef OHOS_FUSION_MODE
+    static RefPtr<PixelMap> Create(void* pixmapNative);
+#else
     static RefPtr<PixelMap> Create(std::unique_ptr<Media::PixelMap>&& pixmap);
+#endif
     static RefPtr<PixelMap> CreatePixelMap(void* sptrAddr);
     static RefPtr<PixelMap> CopyPixelMap(const RefPtr<PixelMap>& pixelMap);
     static RefPtr<PixelMap> DecodeTlv(std::vector<uint8_t>& buff);
@@ -168,6 +172,9 @@ public:
     virtual std::string GetId() = 0;
     virtual std::string GetModifyId() = 0;
     virtual std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() = 0;
+#ifdef OHOS_FUSION_MODE
+    virtual void* GetDrawingPixelmap() = 0;
+#endif
     virtual void* GetWritablePixels() const = 0;
     virtual void Scale(float xAxis, float yAxis) = 0;
     virtual void Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option) = 0;

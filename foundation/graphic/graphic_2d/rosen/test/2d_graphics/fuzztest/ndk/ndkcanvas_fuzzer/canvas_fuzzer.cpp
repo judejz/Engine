@@ -499,18 +499,18 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
     Keels_PixelmapNative* pixelMap = nullptr;
     size_t width = GetObject<size_t>() % MAX_ARRAY_MAX;
     size_t height = GetObject<size_t>() % MAX_ARRAY_MAX;
-    OH_PixelmapInitializationOptions_Create(&options);
-    OH_PixelmapInitializationOptions_SetWidth(options, width);
-    OH_PixelmapInitializationOptions_SetHeight(options, height);
-    OH_PixelmapInitializationOptions_SetPixelFormat(options, WIDTH_FACTOR);
-    OH_PixelmapInitializationOptions_SetAlphaType(options, ENUM_RANGE_TWO);
+    Keels_PixelmapInitializationOptions_Create(&options);
+    Keels_PixelmapInitializationOptions_SetWidth(options, width);
+    Keels_PixelmapInitializationOptions_SetHeight(options, height);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(options, WIDTH_FACTOR);
+    Keels_PixelmapInitializationOptions_SetAlphaType(options, ENUM_RANGE_TWO);
     size_t dataLength = width * height * WIDTH_FACTOR;
     uint8_t* colorData = new uint8_t[dataLength];
     for (size_t i = 0; i < width * height; i++) {
         colorData[i] = GetObject<uint8_t>();
     }
 
-    OH_PixelmapNative_CreatePixelmap(colorData, dataLength, options, &pixelMap);
+    Keels_PixelmapNative_CreatePixelmap(colorData, dataLength, options, &pixelMap);
     Keels_Drawing_PixelMap* drPixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     Keels_Drawing_Rect* srcRect =
         Keels_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
@@ -526,8 +526,8 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
     Keels_Drawing_CanvasDrawPixelMapRect(canvas, nullptr, nullptr, nullptr, nullptr);
     Keels_Drawing_CanvasDrawPixelMapRect(nullptr, nullptr, nullptr, nullptr, nullptr);
     Keels_Drawing_PixelMapDissolve(drPixelMap);
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(options);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(options);
     Keels_Drawing_RectDestroy(srcRect);
     Keels_Drawing_RectDestroy(dstRect);
     Keels_Drawing_SamplingOptionsDestroy(samplingOptions);

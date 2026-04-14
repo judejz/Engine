@@ -26,7 +26,7 @@ extern "C" {
 #endif
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative* image, Image_Size* size)
+Image_ErrorCode Keels_ImageNative_GetImageSize(OH_ImageNative* image, Image_Size* size)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == size) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, size=0x%{public}p", image, size);
@@ -41,7 +41,7 @@ Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative* image, Image_Size* s
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative* image, uint32_t** types, size_t* typeSize)
+Image_ErrorCode Keels_ImageNative_GetComponentTypes(OH_ImageNative* image, uint32_t** types, size_t* typeSize)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == typeSize) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, typeSize=0x%{public}p", image, typeSize);
@@ -66,7 +66,7 @@ Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative* image, uint32_t
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetByteBuffer(
+Image_ErrorCode Keels_ImageNative_GetByteBuffer(
     OH_ImageNative* image, uint32_t componentType, OH_NativeBuffer** nativeBuffer)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == nativeBuffer) {
@@ -87,7 +87,7 @@ Image_ErrorCode OH_ImageNative_GetByteBuffer(
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative* image, uint32_t componentType, size_t* size)
+Image_ErrorCode Keels_ImageNative_GetBufferSize(OH_ImageNative* image, uint32_t componentType, size_t* size)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == size) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, size=0x%{public}p", image, size);
@@ -104,7 +104,7 @@ Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative* image, uint32_t com
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative* image, uint32_t componentType, int32_t* rowStride)
+Image_ErrorCode Keels_ImageNative_GetRowStride(OH_ImageNative* image, uint32_t componentType, int32_t* rowStride)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == rowStride) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, rowStride=0x%{public}p", image, rowStride);
@@ -121,7 +121,7 @@ Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative* image, uint32_t comp
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative* image, uint32_t componentType, int32_t* pixelStride)
+Image_ErrorCode Keels_ImageNative_GetPixelStride(OH_ImageNative* image, uint32_t componentType, int32_t* pixelStride)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == pixelStride) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, pixelStride=0x%{public}p", image, pixelStride);
@@ -138,7 +138,7 @@ Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative* image, uint32_t co
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative* image, int64_t* timestamp)
+Image_ErrorCode Keels_ImageNative_GetTimestamp(OH_ImageNative* image, int64_t* timestamp)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == timestamp) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, timestamp=0x%{public}p", image, timestamp);
@@ -153,7 +153,7 @@ Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative* image, int64_t* time
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_Release(OH_ImageNative* image)
+Image_ErrorCode Keels_ImageNative_Release(OH_ImageNative* image)
 {
     if (nullptr == image) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p", image);
