@@ -149,7 +149,8 @@ public:
     virtual ChildrenListWithGuard GetAllChildrenWithBuild(bool addToRenderTree = true) = 0;
     virtual void RemoveChildInRenderTree(uint32_t index) = 0;
     virtual void RemoveAllChildInRenderTree() = 0;
-    virtual void SetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart = 0, int32_t cacheEnd = 0) = 0;
+    virtual void SetActiveChildRange(
+        int32_t start, int32_t end, int32_t cacheStart = 0, int32_t cacheEnd = 0, bool showCached = false) = 0;
     virtual void SetActiveChildRange(const std::optional<ActiveChildSets>& activeChildSets,
         const std::optional<ActiveChildRange>& activeChildRange = std::nullopt)
     {}
@@ -208,6 +209,10 @@ public:
     bool IsConstraintNoChanged() const
     {
         return isConstraintNotChanged_;
+    }
+    bool ConstraintChanged() const
+    {
+        return !isConstraintNotChanged_;
     }
     const ConstraintFlags& GetConstraintChanges() const
     {

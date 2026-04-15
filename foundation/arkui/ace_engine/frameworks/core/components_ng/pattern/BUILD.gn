@@ -119,6 +119,7 @@ build_component_ng("pattern_ng") {
     "scrollable/scrollable_item.cpp",
     "scrollable/scrollable_item_pool.cpp",
     "scrollable/scrollable_model_ng.cpp",
+    "scrollable/scrollable_paint_method.cpp",
     "scrollable/scrollable_paint_property.cpp",
     "scrollable/scrollable_pattern.cpp",
     "scrollable/scrollable_utils.cpp",
@@ -395,6 +396,12 @@ build_component_ng("pattern_ng") {
       "image_animator/image_animator_pattern.cpp",
     ]
   }
+  sources += [
+    "lazy_layout/grid_layout/lazy_grid_layout_algorithm.cpp",
+    "lazy_layout/grid_layout/lazy_grid_layout_info.cpp",
+    "lazy_layout/grid_layout/lazy_grid_layout_model.cpp",
+    "lazy_layout/grid_layout/lazy_grid_layout_pattern.cpp",
+  ]
   if (defined(indexer_components_support) && indexer_components_support) {
     sources += [
       "indexer/indexer_accessibility_property.cpp",

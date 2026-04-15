@@ -33,9 +33,18 @@ RefPtr<FrameNode> WaterFlowItemNode::GetOrCreateFlowItem(
     return node;
 }
 
+RefPtr<FrameNode> WaterFlowItemNode::CreateFlowItem(
+    const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
+{
+    auto frameNode = MakeRefPtr<WaterFlowItemNode>(tag, nodeId, pattern);
+    ElementRegister::GetInstance()->AddUINode(frameNode);
+    frameNode->InitializePatternAndContext();
+    return frameNode;
+}
+
 bool WaterFlowItemNode::RequestParentDirty()
 {
-    auto parent = GetAncestorNodeOfFrame();
+    auto parent = GetAncestorNodeOfFrame(false);
     CHECK_NULL_RETURN(parent, false);
     parent->MarkDirtyNode(PROPERTY_UPDATE_BY_CHILD_REQUEST);
     auto pattern = parent->GetPattern<WaterFlowPattern>();

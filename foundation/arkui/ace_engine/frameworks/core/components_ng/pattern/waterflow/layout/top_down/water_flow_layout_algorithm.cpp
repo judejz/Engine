@@ -15,13 +15,7 @@
 
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_algorithm.h"
 
-#include "base/geometry/axis.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/layout/layout_wrapper.h"
-#include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_info.h"
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_utils.h"
-#include "core/components_ng/pattern/waterflow/water_flow_layout_property.h"
-#include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 
 namespace Keels::Ace::NG {
@@ -105,6 +99,8 @@ void WaterFlowLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     }
     MinusPaddingToSize(layoutProperty->CreatePaddingAndBorder(), idealSize);
 
+    GetExpandArea(layoutProperty, layoutInfo_);
+
     int32_t updateIdx = GetUpdateIdx(layoutWrapper, layoutInfo_->footerIndex_);
     if (updateIdx != -1) {
         layoutInfo_->Reset(updateIdx);
@@ -115,6 +111,8 @@ void WaterFlowLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 
     InitialItemsCrossSize(layoutProperty, idealSize, layoutInfo_->childrenCount_);
     mainSize_ = GetMainAxisSize(idealSize, axis);
+    needJumpToFooterAtEnd_ = layoutInfo_->footerIndex_ >= 0 && layoutInfo_->jumpIndex_ != EMPTY_JUMP_INDEX &&
+                             layoutInfo_->align_ == ScrollAlign::END;
     if (layoutInfo_->jumpIndex_ >= 0 && layoutInfo_->jumpIndex_ < layoutInfo_->childrenCount_) {
         auto crossIndex = layoutInfo_->GetCrossIndex(layoutInfo_->jumpIndex_);
         if (crossIndex == -1) {
@@ -128,13 +126,7 @@ void WaterFlowLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 
     FillViewport(mainSize_, layoutWrapper);
     if (layoutInfo_->targetIndex_.has_value()) {
-        MeasureForAnimation(layoutWrapper);
-    }
-    if (layoutInfo_->jumpIndex_ != EMPTY_JUMP_INDEX) {
-        if (layoutInfo_->extraOffset_.has_value() && Negative(layoutInfo_->extraOffset_.value())) {
-            layoutInfo_->extraOffset_.reset();
-        }
-        layoutInfo_->JumpTo({ footerMainStartPos_, footerMainSize_ });
+        MeasureToTarget(layoutWrapper, layoutInfo_->endIndex_, std::nullopt);
     }
     if (matchChildren) {
         mainSize_ = layoutInfo_->GetMaxMainHeight() + footerMainSize_;
@@ -144,33 +136,45 @@ void WaterFlowLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     }
     layoutInfo_->lastMainSize_ = mainSize_;
 
-    layoutWrapper->SetCacheCount(layoutProperty->GetCachedCountValue(1));
+    const int32_t cacheCnt = layoutProperty->GetCachedCountValue(layoutInfo_->defCachedCount_);
+    layoutWrapper->SetCacheCount(cacheCnt);
+    if (layoutProperty->GetShowCachedItemsValue(false)) {
+        SyncPreloadItems(layoutWrapper, layoutInfo_, cacheCnt);
+    } else {
+        PreloadItems(layoutWrapper, layoutInfo_, cacheCnt);
+    }
 }
 
-void WaterFlowLayoutAlgorithm::MeasureForAnimation(LayoutWrapper* layoutWrapper)
+bool WaterFlowLayoutAlgorithm::MeasureToTarget(
+    LayoutWrapper* layoutWrapper, int32_t startFrom, std::optional<int64_t> cacheDeadline)
 {
     if (layoutInfo_->targetIndex_.value() > layoutInfo_->childrenCount_) {
         layoutInfo_->targetIndex_.reset();
-        return;
+        return false;
     }
     auto layoutProperty = AceType::DynamicCast<WaterFlowLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto currentIndex = layoutInfo_->endIndex_;
+    int32_t currentIndex = startFrom;
     auto position = GetItemPosition(currentIndex);
     if (layoutInfo_->targetIndex_.value() == LAST_ITEM) {
         layoutInfo_->targetIndex_ = layoutInfo_->childrenCount_ - 1;
     }
-    while (layoutInfo_->targetIndex_.has_value() && (layoutInfo_->endIndex_ < layoutInfo_->targetIndex_.value())) {
-        auto itemWrapper = layoutWrapper->GetOrCreateChildByIndex(GetChildIndexWithFooter(currentIndex));
+    while (layoutInfo_->targetIndex_.has_value() && (startFrom < layoutInfo_->targetIndex_.value())) {
+        auto itemWrapper = layoutWrapper->GetOrCreateChildByIndex(
+            GetChildIndexWithFooter(currentIndex), !cacheDeadline, cacheDeadline.has_value());
         if (!itemWrapper) {
             layoutInfo_->targetIndex_.reset();
-            break;
+            return false;
         }
         auto itemCrossSize = itemsCrossSize_.find(position.crossIndex);
         if (itemCrossSize == itemsCrossSize_.end()) {
-            break;
+            return false;
         }
         itemWrapper->Measure(WaterFlowLayoutUtils::CreateChildConstraint(
             { itemCrossSize->second, mainSize_, axis_ }, layoutProperty, itemWrapper));
+        if (cacheDeadline) {
+            itemWrapper->Layout();
+            itemWrapper->SetActive(false);
+        }
         auto itemSize = itemWrapper->GetGeometryNode()->GetMarginFrameSize();
         auto itemHeight = GetMainAxisSize(itemSize, axis_);
         auto item = layoutInfo_->items_[0][position.crossIndex].find(currentIndex);
@@ -189,7 +193,11 @@ void WaterFlowLayoutAlgorithm::MeasureForAnimation(LayoutWrapper* layoutWrapper)
         }
         currentIndex++;
         position = GetItemPosition(currentIndex);
+        if (cacheDeadline && GetSysTimestamp() > *cacheDeadline) {
+            break;
+        }
     }
+    return true;
 }
 
 void WaterFlowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
@@ -198,21 +206,27 @@ void WaterFlowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         skipMeasure_ = false;
         return;
     }
-    layoutWrapper->RemoveAllChildInRenderTree();
+    auto layoutProperty = AceType::DynamicCast<WaterFlowLayoutProperty>(layoutWrapper->GetLayoutProperty());
+    const int32_t cachedCount = layoutProperty->GetCachedCountValue(layoutInfo_->defCachedCount_);
 
     auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();
     auto padding = layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
     MinusPaddingToSize(padding, size);
     auto childFrameOffset = OffsetF(padding.left.value_or(0.0f), padding.top.value_or(0.0f));
-    auto layoutProperty = AceType::DynamicCast<WaterFlowLayoutProperty>(layoutWrapper->GetLayoutProperty());
     layoutInfo_->UpdateStartIndex();
+    if (!layoutProperty->HasCachedCount()) {
+        layoutInfo_->UpdateDefaultCachedCount();
+    }
+    const bool showCache = layoutProperty->GetShowCachedItemsValue(false);
+
     auto firstIndex = layoutInfo_->endIndex_;
     auto crossSize = size.CrossSize(axis_);
     auto layoutDirection = layoutWrapper->GetLayoutProperty()->GetNonAutoLayoutDirection();
-    auto isRtl = (layoutDirection == TextDirection::RTL) && (axis_ == Axis::VERTICAL);
+    const bool isRtl = layoutDirection == TextDirection::RTL && axis_ == Axis::VERTICAL;
     for (const auto& mainPositions : layoutInfo_->items_[0]) {
         for (const auto& item : mainPositions.second) {
-            if (item.first < layoutInfo_->startIndex_ || item.first > layoutInfo_->endIndex_) {
+            if (item.first < layoutInfo_->startIndex_ - cachedCount ||
+                item.first > layoutInfo_->endIndex_ + cachedCount) {
                 continue;
             }
             auto itemCrossPosition = itemsCrossPosition_.find(mainPositions.first);
@@ -233,18 +247,25 @@ void WaterFlowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
             } else {
                 currentOffset += OffsetF(mainOffset, crossOffset);
             }
-            auto wrapper = layoutWrapper->GetOrCreateChildByIndex(GetChildIndexWithFooter(item.first));
+            const bool inRange = item.first >= layoutInfo_->startIndex_ && item.first <= layoutInfo_->endIndex_;
+            const bool isCache = !showCache && !inRange;
+            auto wrapper = layoutWrapper->GetChildByIndex(GetChildIndexWithFooter(item.first), isCache);
             if (!wrapper) {
                 continue;
             }
             wrapper->GetGeometryNode()->SetMarginFrameOffset(currentOffset);
-            wrapper->Layout();
+
+            if (CheckNeedLayout(wrapper, isCache)) {
+                wrapper->Layout();
+            } else {
+                wrapper->GetHostNode()->ForceSyncGeometryNode();
+            }
             // recode restore info
             if (item.first == layoutInfo_->startIndex_) {
                 layoutInfo_->storedOffset_ = mainOffset;
             }
 
-            if (NonNegative(mainOffset + item.second.second)) {
+            if (inRange && NonNegative(mainOffset + item.second.second)) {
                 firstIndex = std::min(firstIndex, item.first);
             }
             auto frameNode = AceType::DynamicCast<FrameNode>(wrapper);
@@ -254,20 +275,19 @@ void WaterFlowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         }
     }
     layoutInfo_->firstIndex_ = firstIndex;
-    auto cachedCount = layoutProperty->GetCachedCountValue(1);
     layoutWrapper->SetActiveChildRange(layoutInfo_->NodeIdx(layoutInfo_->FirstIdx()),
-        layoutInfo_->NodeIdx(layoutInfo_->endIndex_), cachedCount, cachedCount);
-    PreBuildItems(layoutWrapper, layoutInfo_,
-        WaterFlowLayoutUtils::CreateChildConstraint(
-            { itemsCrossSize_.find(0)->second, mainSize_, axis_ }, layoutProperty, nullptr),
-        cachedCount);
+        layoutInfo_->NodeIdx(layoutInfo_->endIndex_), cachedCount, cachedCount, showCache);
 
     LayoutFooter(layoutWrapper, childFrameOffset, layoutProperty->IsReverse());
+    UpdateOverlay(layoutWrapper);
 }
 
 void WaterFlowLayoutAlgorithm::LayoutFooter(LayoutWrapper* layoutWrapper, const OffsetF& childFrameOffset, bool reverse)
 {
-    if (layoutInfo_->itemEnd_ && layoutInfo_->footerIndex_ >= 0) {
+    if (layoutInfo_->footerIndex_ < 0) {
+        return;
+    }
+    if (layoutInfo_->itemEnd_) {
         auto footer = layoutWrapper->GetOrCreateChildByIndex(layoutInfo_->footerIndex_);
         CHECK_NULL_VOID(footer);
         auto footerOffset = childFrameOffset;
@@ -278,6 +298,10 @@ void WaterFlowLayoutAlgorithm::LayoutFooter(LayoutWrapper* layoutWrapper, const 
         footerOffset += (axis_ == Axis::VERTICAL) ? OffsetF(0, mainOffset) : OffsetF(mainOffset, 0);
         footer->GetGeometryNode()->SetMarginFrameOffset(footerOffset);
         footer->Layout();
+    } else {
+        auto footer = layoutWrapper->GetChildByIndex(layoutInfo_->footerIndex_);
+        CHECK_NULL_VOID(footer);
+        footer->SetActive(false);
     }
 }
 
@@ -299,7 +323,7 @@ FlowItemPosition WaterFlowLayoutAlgorithm::GetItemPosition(int32_t index)
 void WaterFlowLayoutAlgorithm::FillViewport(float mainSize, LayoutWrapper* layoutWrapper)
 {
     if (layoutInfo_->currentOffset_ >= 0) {
-        if (!canOverScroll_) {
+        if (!canOverScrollStart_) {
             layoutInfo_->currentOffset_ = 0;
         }
         layoutInfo_->itemStart_ = true;
@@ -309,11 +333,12 @@ void WaterFlowLayoutAlgorithm::FillViewport(float mainSize, LayoutWrapper* layou
 
     layoutInfo_->UpdateStartIndex();
     auto layoutProperty = AceType::DynamicCast<WaterFlowLayoutProperty>(layoutWrapper->GetLayoutProperty());
+    const float expandMainSize = mainSize + layoutInfo_->expandHeight_;
     auto currentIndex = layoutInfo_->startIndex_;
     auto position = GetItemPosition(currentIndex);
     bool fill = false;
-    while (
-        LessNotEqual(position.startMainPos + layoutInfo_->currentOffset_, mainSize) || layoutInfo_->jumpIndex_ >= 0) {
+    while (LessNotEqual(position.startMainPos + layoutInfo_->currentOffset_, expandMainSize) ||
+           layoutInfo_->jumpIndex_ >= 0) {
         auto itemWrapper = layoutWrapper->GetOrCreateChildByIndex(GetChildIndexWithFooter(currentIndex));
         if (!itemWrapper) {
             break;
@@ -322,8 +347,17 @@ void WaterFlowLayoutAlgorithm::FillViewport(float mainSize, LayoutWrapper* layou
         if (itemCrossSize == itemsCrossSize_.end()) {
             break;
         }
+        ViewPosReference ref {
+            .viewPosStart = 0,
+            .viewPosEnd = expandMainSize,
+            .referencePos = position.startMainPos + layoutInfo_->currentOffset_,
+            .referenceEdge = ReferenceEdge::START,
+            .axis = Axis::VERTICAL,
+        };
         itemWrapper->Measure(WaterFlowLayoutUtils::CreateChildConstraint(
-            { itemCrossSize->second, mainSize_, axis_ }, layoutProperty, itemWrapper));
+            { itemCrossSize->second, mainSize_, axis_ }, ref, layoutProperty, itemWrapper));
+        auto adjustOffset = WaterFlowLayoutUtils::GetAdjustOffset(itemWrapper);
+        layoutInfo_->currentOffset_ -= adjustOffset.start;
         auto itemSize = itemWrapper->GetGeometryNode()->GetMarginFrameSize();
         auto itemHeight = GetMainAxisSize(itemSize, axis_);
         auto item = layoutInfo_->items_[0][position.crossIndex].find(currentIndex);
@@ -373,21 +407,31 @@ void WaterFlowLayoutAlgorithm::ModifyCurrentOffsetWhenReachEnd(float mainSize, L
         footerMainStartPos_ = maxItemHeight;
         footerMainSize_ = WaterFlowLayoutUtils::MeasureFooter(layoutWrapper, axis_);
         maxItemHeight += footerMainSize_;
+        if (needJumpToFooterAtEnd_) {
+            if (layoutInfo_->extraOffset_.has_value() && Negative(layoutInfo_->extraOffset_.value())) {
+                layoutInfo_->extraOffset_.reset();
+            }
+            layoutInfo_->itemStart_ = false;
+            layoutInfo_->align_ = ScrollAlign::END;
+            layoutInfo_->JumpTo({ footerMainStartPos_, footerMainSize_ });
+            needJumpToFooterAtEnd_ = false;
+        }
     }
     layoutInfo_->maxHeight_ = maxItemHeight;
 
     if (mainSize >= maxItemHeight) {
-        if (!canOverScroll_) {
+        if ((NonNegative(layoutInfo_->currentOffset_) && !canOverScrollStart_) ||
+            (NonPositive(layoutInfo_->currentOffset_) && !canOverScrollEnd_)) {
             layoutInfo_->currentOffset_ = 0;
         }
-        layoutInfo_->offsetEnd_ = true;
-        layoutInfo_->itemStart_ = true;
+        layoutInfo_->itemStart_ = GreatOrEqual(layoutInfo_->currentOffset_, 0.0f);
+        layoutInfo_->offsetEnd_ = LessOrEqual(layoutInfo_->currentOffset_, 0.0f);
         return;
     }
 
-    if (layoutInfo_->currentOffset_ + maxItemHeight <= mainSize) {
+    if (LessOrEqualCustomPrecision(layoutInfo_->currentOffset_ + maxItemHeight, mainSize, 0.1f)) {
         layoutInfo_->offsetEnd_ = true;
-        if (!canOverScroll_) {
+        if (!canOverScrollEnd_) {
             layoutInfo_->currentOffset_ = mainSize - maxItemHeight;
         }
 
@@ -404,6 +448,44 @@ void WaterFlowLayoutAlgorithm::ModifyCurrentOffsetWhenReachEnd(float mainSize, L
         }
     } else {
         layoutInfo_->offsetEnd_ = false;
+    }
+    needJumpToFooterAtEnd_ = false;
+}
+
+bool WaterFlowLayoutAlgorithm::PreloadItem(LayoutWrapper* host, int32_t itemIdx, int64_t deadline)
+{
+    const int32_t lastItem = layoutInfo_->GetLastItem();
+    int32_t startFrom = lastItem;
+    if (lastItem == -1) {
+        startFrom = 0;
+    }
+    if (itemIdx <= lastItem) {
+        return host->GetOrCreateChildByIndex(itemIdx, false, true);
+    }
+    const auto sub = layoutInfo_->targetIndex_;
+    layoutInfo_->targetIndex_ = itemIdx;
+    const bool res = MeasureToTarget(host, startFrom, deadline);
+    layoutInfo_->targetIndex_ = sub;
+    return res;
+}
+
+void WaterFlowLayoutAlgorithm::SyncPreloadItem(LayoutWrapper* host, int32_t itemIdx)
+{
+    const int32_t lastItem = layoutInfo_->GetLastItem();
+    if (itemIdx <= lastItem) {
+        auto pos = GetItemPosition(itemIdx);
+        auto item = host->GetOrCreateChildByIndex(GetChildIndexWithFooter(itemIdx));
+        CHECK_NULL_VOID(item);
+        auto itemCrossSize = itemsCrossSize_.find(pos.crossIndex);
+        if (itemCrossSize == itemsCrossSize_.end()) {
+            return;
+        }
+        item->Measure(WaterFlowLayoutUtils::CreateChildConstraint({ itemCrossSize->second, mainSize_, axis_ },
+            DynamicCast<WaterFlowLayoutProperty>(host->GetLayoutProperty()), item));
+    } else {
+        layoutInfo_->targetIndex_ = itemIdx;
+        MeasureToTarget(host, lastItem, std::nullopt);
+        layoutInfo_->targetIndex_.reset();
     }
 }
 } // namespace Keels::Ace::NG

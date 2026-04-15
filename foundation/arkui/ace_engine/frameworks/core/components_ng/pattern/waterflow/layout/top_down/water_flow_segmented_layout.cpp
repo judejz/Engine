@@ -25,22 +25,41 @@
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_utils.h"
 #include "core/components_ng/pattern/waterflow/water_flow_layout_property.h"
 #include "core/components_ng/pattern/waterflow/water_flow_pattern.h"
-#include "core/components_ng/pattern/waterflow/water_flow_sections.h"
-#include "core/components_ng/property/calc_length.h"
-#include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 
 namespace Keels::Ace::NG {
-bool WaterFlowSegmentLayoutBase::IsDataValid(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t childrenCnt)
+namespace {
+int32_t GetItemCount(const RefPtr<WaterFlowLayoutInfo>& info)
+{
+    CHECK_NULL_RETURN(info, 0);
+    return info->ItemCnt(info->childrenCount_);
+}
+
+int32_t GetNodeIdx(const RefPtr<WaterFlowLayoutInfo>& info, int32_t idx)
+{
+    CHECK_NULL_RETURN(info, idx);
+    if (info->footerIndex_ == info->childrenCount_ - 1) {
+        return idx;
+    }
+    return info->NodeIdx(idx);
+}
+} // namespace
+
+bool WaterFlowSegmentLayoutBase::IsSectionValid(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t childrenCnt)
 {
     if (info->segmentTails_.empty()) {
-        TAG_LOGW(AceLogTag::ACE_WATERFLOW, "Sections are not initialized.");
+        TAG_LOGW(AceLogTag::ACE_WATERFLOW, "Section is empty.");
         return false;
     }
-    if (childrenCnt - 1 != info->segmentTails_.back()) {
+    const int32_t expectedTail = childrenCnt - ((info->footerIndex_ >= 0) ? 2 : 1);
+    int32_t actualTail = info->segmentTails_.back();
+    if (info->footerIndex_ >= 0 && actualTail == childrenCnt - 1 && info->segmentTails_.size() >= 2) {
+        actualTail = info->segmentTails_[info->segmentTails_.size() - 2];
+    }
+    if (expectedTail != actualTail) {
         TAG_LOGW(AceLogTag::ACE_WATERFLOW,
             "Children count = %{public}d and doesn't match the number provided in Sections, which is %{public}d.",
-            childrenCnt, info->segmentTails_.back() + 1);
+            childrenCnt, actualTail + 1);
         return false;
     }
     return true;
@@ -48,26 +67,46 @@ bool WaterFlowSegmentLayoutBase::IsDataValid(const RefPtr<WaterFlowLayoutInfoBas
 
 void WaterFlowSegmentedLayout::Measure(LayoutWrapper* wrapper)
 {
-    wrapper_ = wrapper;
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper->GetLayoutProperty());
-    info_->axis_ = axis_ = props->GetAxis();
-    auto [idealSize, matchChildren] = WaterFlowLayoutUtils::PreMeasureSelf(wrapper_, axis_);
-
-    Init(idealSize);
-    if (!IsDataValid(info_, info_->childrenCount_)) {
+    InitEnv(wrapper);
+    footerMainSize_ = 0.0f;
+    footerMainStartPos_ = 0.0f;
+    auto host = wrapper_->GetHostNode();
+    sections_ = host ? host->GetPattern<WaterFlowPattern>()->GetSections() : nullptr;
+    const int32_t wrapperChildCount = wrapper_->GetTotalChildCount();
+    const int32_t hostChildCount = host ? host->GetTotalChildCount() : 0;
+    int32_t childrenCount = std::max(wrapperChildCount, hostChildCount);
+    if (sections_) {
+        // During scrolling the wrapper may only retain active children; keep the stable total item count instead.
+        childrenCount = std::max(childrenCount, info_->childrenCount_);
+    }
+    info_->childrenCount_ = childrenCount;
+    if (sections_ && !IsSectionValid(info_, info_->childrenCount_)) {
+        info_->isDataValid_ = false;
         return;
     }
 
+    info_->axis_ = axis_ = props_->GetAxis();
+    auto [idealSize, matchChildren] = WaterFlowLayoutUtils::PreMeasureSelf(wrapper_, axis_);
+
+    GetExpandArea(props_, info_);
+
+    Init(idealSize);
+
     mainSize_ = GetMainAxisSize(idealSize, axis_);
 
+    const bool hasJumpTarget = info_->jumpIndex_ != EMPTY_JUMP_INDEX;
     if (info_->jumpIndex_ != EMPTY_JUMP_INDEX) {
         MeasureOnJump(info_->jumpIndex_);
-        info_->jumpIndex_ = EMPTY_JUMP_INDEX;
     } else if (info_->targetIndex_) {
-        MeasureToTarget(*info_->targetIndex_);
+        MeasureToTarget(*info_->targetIndex_, std::nullopt);
         info_->targetIndex_.reset();
     } else {
         MeasureOnOffset();
+    }
+
+    UpdateFooterState();
+    if (hasJumpTarget) {
+        info_->jumpIndex_ = EMPTY_JUMP_INDEX;
     }
 
     if (matchChildren) {
@@ -75,25 +114,30 @@ void WaterFlowSegmentedLayout::Measure(LayoutWrapper* wrapper)
     }
     info_->lastMainSize_ = mainSize_;
 
-    wrapper_->SetCacheCount(props->GetCachedCountValue(1));
+    const int32_t cacheCnt = props_->GetCachedCountValue(info_->defCachedCount_);
+    wrapper_->SetCacheCount(cacheCnt);
+    if (props_->GetShowCachedItemsValue(false)) {
+        SyncPreloadItems(wrapper_, info_, cacheCnt);
+    } else {
+        PreloadItems(wrapper_, info_, cacheCnt);
+    }
 }
 
 void WaterFlowSegmentedLayout::Layout(LayoutWrapper* wrapper)
 {
-    if (!IsDataValid(info_, info_->childrenCount_)) {
+    if (!info_->isDataValid_) {
         return;
     }
 
-    wrapper_ = wrapper;
+    InitEnv(wrapper);
 
-    auto padding = wrapper_->GetLayoutProperty()->CreatePaddingAndBorder();
+    auto padding = props_->CreatePaddingAndBorder();
     auto initialOffset = OffsetF(padding.left.value_or(0.0f), padding.top.value_or(0.0f));
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
 
     size_t segmentCnt = itemsCrossSize_.size();
     std::vector<std::vector<float>> crossPos(segmentCnt);
     auto crossSize = wrapper_->GetGeometryNode()->GetFrameSize().CrossSize(axis_);
-    auto layoutDirection = wrapper_->GetLayoutProperty()->GetNonAutoLayoutDirection();
+    auto layoutDirection = props_->GetNonAutoLayoutDirection();
     auto isRtl = layoutDirection == TextDirection::RTL && axis_ == Axis::VERTICAL;
     // prepare crossPos
     for (size_t i = 0; i < segmentCnt; ++i) {
@@ -104,66 +148,86 @@ void WaterFlowSegmentedLayout::Layout(LayoutWrapper* wrapper)
         }
     }
 
-    bool isReverse = props->IsReverse();
-    for (int32_t i = info_->startIndex_; i <= info_->endIndex_; ++i) {
+    const bool isReverse = props_->IsReverse();
+    const int32_t cacheCount = props_->GetCachedCountValue(info_->defCachedCount_);
+    if (!props_->HasCachedCount()) {
+        info_->UpdateDefaultCachedCount();
+    }
+    const int32_t maxIdx = std::min(info_->endIndex_ + cacheCount, static_cast<int32_t>(info_->itemInfos_.size() - 1));
+    for (int32_t i = std::max(0, info_->startIndex_ - cacheCount); i <= maxIdx; ++i) {
         LayoutItem(i, crossPos[info_->GetSegment(i)][info_->itemInfos_[i].crossIdx], initialOffset, isReverse);
     }
-    auto cachedCount = props->GetCachedCountValue(1);
-    wrapper_->SetActiveChildRange(
-        info_->NodeIdx(info_->startIndex_), info_->NodeIdx(info_->endIndex_), cachedCount, cachedCount);
+    LayoutFooter(initialOffset, isReverse);
+    wrapper_->SetActiveChildRange(GetNodeIdx(info_, info_->startIndex_), GetNodeIdx(info_, info_->endIndex_),
+        cacheCount, cacheCount, props_->GetShowCachedItemsValue(false));
 
+    UpdateOverlay(wrapper_);
     // for compatibility
     info_->firstIndex_ = info_->startIndex_;
-    PreBuildItems(wrapper_, info_,
-        WaterFlowLayoutUtils::CreateChildConstraint(
-            { itemsCrossSize_[info_->GetSegment(info_->endIndex_ + 1)][0], mainSize_, axis_ }, props, nullptr),
-        cachedCount);
 }
 
 namespace {
+inline float GetMeasuredHeight(const RefPtr<LayoutWrapper>& item, Axis axis)
+{
+    return GetMainAxisSize(item->GetGeometryNode()->GetMarginFrameSize(), axis);
+}
 /**
  * @brief Prepares a jump to the current StartItem.
  *
  * @param info WaterFlowLayoutInfo
- * @return current StartItem's offset relative to the viewport.
+ * @param  postJumpOffset set to current StartItem's offset relative to the viewport.
  */
-float PrepareJump(const RefPtr<WaterFlowLayoutInfo>& info)
+void PrepareJump(const RefPtr<WaterFlowLayoutInfo>& info, std::optional<float>& postJumpOffset)
 {
     if (info->endIndex_ == -1 || info->jumpIndex_ != EMPTY_JUMP_INDEX) {
         // implies that LayoutInfo has already been reset, no need to jump
-        return 0.0f;
+        return;
     }
-    info->jumpIndex_ = std::min(info->startIndex_, info->childrenCount_ - 1);
+    info->jumpIndex_ = std::min(info->startIndex_, info->ItemCnt(info->childrenCount_) - 1);
     info->align_ = ScrollAlign::START;
     float itemOffset = (info->itemInfos_.size() <= static_cast<size_t>(info->startIndex_))
                            ? info->storedOffset_
                            : info->currentOffset_ + info->itemInfos_[info->startIndex_].mainOffset;
 
-    info->startIndex_ = 0;
-    info->endIndex_ = -1;
-    info->currentOffset_ = 0.0f;
-
-    return itemOffset;
+    postJumpOffset = itemOffset;
 }
 } // namespace
 
+int32_t WaterFlowSegmentedLayout::CheckDirtyItem() const
+{
+    for (int32_t i = info_->startIndex_; i <= info_->endIndex_; ++i) {
+        if (static_cast<int32_t>(info_->itemInfos_.size()) <= i) {
+            break;
+        }
+        float userDefHeight = WaterFlowLayoutUtils::GetUserDefHeight(sections_, info_->GetSegment(i), i);
+        if (NonNegative(userDefHeight)) {
+            continue;
+        }
+        auto child =
+            MeasureItem(i, { info_->itemInfos_[i].crossIdx, info_->itemInfos_[i].mainOffset }, userDefHeight, false);
+        CHECK_NULL_BREAK(child);
+        if (!NearEqual(GetMeasuredHeight(child, axis_), info_->itemInfos_[i].mainSize)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 void WaterFlowSegmentedLayout::Init(const SizeF& frameSize)
 {
-    info_->childrenCount_ = wrapper_->GetTotalChildCount();
-    sections_ = wrapper_->GetHostNode()->GetPattern<WaterFlowPattern>()->GetSections();
     if (sections_) {
         const auto& sections = sections_->GetSectionInfo();
-        if (info_->segmentTails_.empty()) {
-            info_->InitSegments(sections, 0);
-        }
         if (info_->margins_.empty()) {
             // empty margins_ implies a segment change
-            auto constraint = wrapper_->GetLayoutProperty()->GetLayoutConstraint();
-            postJumpOffset_ = PrepareJump(info_);
+            auto constraint = props_->GetLayoutConstraint();
+            PrepareJump(info_, postJumpOffset_);
             info_->InitMargins(sections, constraint->scaleProperty, constraint->percentReference.Width());
             info_->PrepareSegmentStartPos();
         }
         SegmentedInit(sections, info_->margins_, frameSize);
+        if (info_->footerIndex_ >= 0) {
+            InitFooter(frameSize.CrossSize(axis_));
+        }
     } else {
         RegularInit(frameSize);
         if (info_->footerIndex_ >= 0) {
@@ -174,33 +238,37 @@ void WaterFlowSegmentedLayout::Init(const SizeF& frameSize)
     int32_t updateIdx = wrapper_->GetHostNode()->GetChildrenUpdated();
     if (updateIdx != -1) {
         if (updateIdx <= info_->endIndex_) {
-            postJumpOffset_ = PrepareJump(info_);
+            PrepareJump(info_, postJumpOffset_);
         }
         info_->ClearCacheAfterIndex(updateIdx - 1);
-        return;
     }
 
-    if (!wrapper_->IsConstraintNoChanged()) {
-        postJumpOffset_ = PrepareJump(info_);
+    const bool childDirty = props_->GetPropertyChangeFlag() & PROPERTY_UPDATE_BY_CHILD_REQUEST;
+    if (childDirty) {
+        const int32_t res = CheckDirtyItem();
+        if (res != -1) {
+            PrepareJump(info_, postJumpOffset_);
+            info_->ClearCacheAfterIndex(res - 1);
+            return;
+        }
     }
 
-    if (info_->extraOffset_) {
-        postJumpOffset_ += *info_->extraOffset_;
+    if (wrapper_->ConstraintChanged()) {
+        PrepareJump(info_, postJumpOffset_);
     }
 }
 
 void WaterFlowSegmentLayoutBase::SegmentedInit(const std::vector<WaterFlowSections::Section>& options,
     const std::vector<PaddingPropertyF>& margins, const SizeF& frameSize)
 {
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
-    auto scale = props->GetLayoutConstraint()->scaleProperty;
+    auto scale = props_->GetLayoutConstraint()->scaleProperty;
     size_t n = options.size();
     crossGaps_.resize(n);
     mainGaps_.resize(n);
     itemsCrossSize_.resize(n);
     for (size_t i = 0; i < n; ++i) {
-        auto rowGap = options[i].rowsGap.value_or(props->GetRowsGap().value_or(0.0_vp));
-        auto columnGap = options[i].columnsGap.value_or(props->GetColumnsGap().value_or(0.0_vp));
+        auto rowGap = options[i].rowsGap.value_or(props_->GetRowsGap().value_or(0.0_vp));
+        auto columnGap = options[i].columnsGap.value_or(props_->GetColumnsGap().value_or(0.0_vp));
         mainGaps_[i] = ConvertToPx(rowGap, scale, frameSize.Height()).value_or(0.0f);
         crossGaps_[i] = ConvertToPx(columnGap, scale, frameSize.Width()).value_or(0.0f);
         if (axis_ == Axis::HORIZONTAL) {
@@ -223,12 +291,11 @@ void WaterFlowSegmentLayoutBase::SegmentedInit(const std::vector<WaterFlowSectio
 
 void WaterFlowSegmentedLayout::RegularInit(const SizeF& frameSize)
 {
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
-    auto rowsTemplate = props->GetRowsTemplate().value_or("1fr");
-    auto columnsTemplate = props->GetColumnsTemplate().value_or("1fr");
-    auto scale = props->GetLayoutConstraint()->scaleProperty;
-    auto rowsGap = ConvertToPx(props->GetRowsGap().value_or(0.0_vp), scale, frameSize.Height()).value_or(0);
-    auto columnsGap = ConvertToPx(props->GetColumnsGap().value_or(0.0_vp), scale, frameSize.Width()).value_or(0);
+    auto rowsTemplate = props_->GetRowsTemplate().value_or("1fr");
+    auto columnsTemplate = props_->GetColumnsTemplate().value_or("1fr");
+    auto scale = props_->GetLayoutConstraint()->scaleProperty;
+    auto rowsGap = ConvertToPx(props_->GetRowsGap().value_or(0.0_vp), scale, frameSize.Height()).value_or(0);
+    auto columnsGap = ConvertToPx(props_->GetColumnsGap().value_or(0.0_vp), scale, frameSize.Width()).value_or(0);
     mainGaps_ = { axis_ == Axis::HORIZONTAL ? columnsGap : rowsGap };
     crossGaps_ = { axis_ == Axis::VERTICAL ? columnsGap : rowsGap };
 
@@ -266,15 +333,17 @@ void WaterFlowSegmentedLayout::RegularInit(const SizeF& frameSize)
 
 void WaterFlowSegmentedLayout::InitFooter(float crossSize)
 {
-    mainGaps_.emplace_back(0.0f);
-    itemsCrossSize_.emplace_back(std::vector<float> { crossSize });
-
-    if (info_->items_.size() == 1) {
-        info_->items_.emplace_back();
-        info_->items_.back().try_emplace(0);
+    const bool footerSegmentExists = !info_->segmentTails_.empty() && info_->segmentTails_.back() == info_->childrenCount_ - 1;
+    if (footerSegmentExists) {
+        info_->segmentTails_.pop_back();
+        if (info_->items_.size() > info_->segmentTails_.size()) {
+            info_->items_.pop_back();
+        }
+        if (info_->margins_.size() > info_->segmentTails_.size()) {
+            info_->margins_.pop_back();
+        }
+        info_->segmentCache_.clear();
     }
-    info_->margins_.emplace_back();
-    info_->segmentTails_.emplace_back(info_->childrenCount_ - 1);
 
     if (info_->footerIndex_ != info_->childrenCount_ - 1) {
         info_->footerIndex_ = std::min(info_->footerIndex_, info_->childrenCount_ - 1);
@@ -285,17 +354,91 @@ void WaterFlowSegmentedLayout::InitFooter(float crossSize)
         waterFlow->RemoveChildAtIndex(info_->footerIndex_);
         footer->GetHostNode()->MountToParent(waterFlow);
         footer->SetActive(false);
-        info_->segmentCache_.erase(info_->footerIndex_);
+        info_->segmentCache_.clear();
         info_->footerIndex_ = info_->childrenCount_ - 1;
     }
 }
 
-namespace {
-inline float GetMeasuredHeight(const RefPtr<LayoutWrapper>& item, Axis axis)
+float WaterFlowSegmentedLayout::MeasureFooter() const
 {
-    return GetMainAxisSize(item->GetGeometryNode()->GetMarginFrameSize(), axis);
+    if (info_->footerIndex_ < 0) {
+        return 0.0f;
+    }
+    auto footer = wrapper_->GetOrCreateChildByIndex(info_->footerIndex_);
+    CHECK_NULL_RETURN(footer, 0.0f);
+    auto layoutProperty = wrapper_->GetLayoutProperty();
+    CHECK_NULL_RETURN(layoutProperty, 0.0f);
+    auto footerConstraint = layoutProperty->CreateChildConstraint();
+    footer->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_CONTENT);
+    footer->Measure(footerConstraint);
+    return GetMainAxisSize(footer->GetGeometryNode()->GetMarginFrameSize(), axis_);
 }
-} // namespace
+
+void WaterFlowSegmentedLayout::UpdateFooterState()
+{
+    if (info_->footerIndex_ < 0) {
+        return;
+    }
+    if (!info_->itemEnd_) {
+        info_->offsetEnd_ = false;
+        return;
+    }
+
+    footerMainStartPos_ = info_->GetMaxMainHeight();
+    footerMainSize_ = MeasureFooter();
+    const float maxHeight = footerMainStartPos_ + footerMainSize_;
+    info_->maxHeight_ = maxHeight;
+    if (info_->jumpIndex_ != EMPTY_JUMP_INDEX) {
+        if (info_->extraOffset_.has_value() && Negative(info_->extraOffset_.value())) {
+            info_->extraOffset_.reset();
+        }
+        info_->itemStart_ = false;
+        info_->JumpTo({ footerMainStartPos_, footerMainSize_ });
+    }
+
+    if (mainSize_ >= maxHeight) {
+        if ((NonNegative(info_->currentOffset_) && !canOverScrollStart_) ||
+            (NonPositive(info_->currentOffset_) && !canOverScrollEnd_)) {
+            info_->currentOffset_ = 0.0f;
+        }
+        info_->itemStart_ = GreatOrEqual(info_->currentOffset_, 0.0f);
+        info_->offsetEnd_ = LessOrEqual(info_->currentOffset_, 0.0f);
+        info_->startIndex_ = info_->FastSolveStartIndex();
+        return;
+    }
+
+    if (LessOrEqualCustomPrecision(info_->currentOffset_ + maxHeight, mainSize_, 0.1f)) {
+        info_->offsetEnd_ = true;
+        if (!canOverScrollEnd_) {
+            info_->currentOffset_ = mainSize_ - maxHeight;
+        }
+    } else {
+        info_->offsetEnd_ = false;
+    }
+    info_->startIndex_ = info_->FastSolveStartIndex();
+}
+
+void WaterFlowSegmentedLayout::LayoutFooter(const OffsetF& padding, bool isReverse)
+{
+    if (info_->footerIndex_ < 0) {
+        return;
+    }
+    if (info_->itemEnd_) {
+        auto footer = wrapper_->GetOrCreateChildByIndex(info_->footerIndex_);
+        CHECK_NULL_VOID(footer);
+        auto mainOffset = footerMainStartPos_ + info_->currentOffset_;
+        if (isReverse) {
+            mainOffset = mainSize_ - footerMainSize_ - mainOffset;
+        }
+        auto footerOffset = padding + ((axis_ == Axis::VERTICAL) ? OffsetF(0.0f, mainOffset) : OffsetF(mainOffset, 0.0f));
+        footer->GetGeometryNode()->SetMarginFrameOffset(footerOffset);
+        footer->Layout();
+        return;
+    }
+    auto footer = wrapper_->GetChildByIndex(info_->footerIndex_);
+    CHECK_NULL_VOID(footer);
+    footer->SetActive(false);
+}
 
 void WaterFlowSegmentedLayout::MeasureOnOffset()
 {
@@ -303,41 +446,54 @@ void WaterFlowSegmentedLayout::MeasureOnOffset()
     const bool forward = LessOrEqual(info_->currentOffset_, prevOffset) || info_->endIndex_ == -1;
     if (forward) {
         Fill(info_->endIndex_ + 1);
+        MeasureLazyChild(info_->startIndex_, info_->endIndex_);
     }
 
     const int32_t oldStart = info_->startIndex_;
-    info_->Sync(mainSize_, overScroll_);
+    info_->Sync(mainSize_, canOverScrollStart_, canOverScrollEnd_);
 
     if (!forward) {
         // measure appearing items when scrolling upwards
-        auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
         const int32_t bound = std::min(oldStart, info_->endIndex_);
+        bool heightChange = false;
         for (int32_t i = info_->startIndex_; i <= bound; ++i) {
-            auto item = MeasureItem(props, i, info_->itemInfos_[i].crossIdx,
-                WaterFlowLayoutUtils::GetUserDefHeight(sections_, info_->GetSegment(i), i));
+            auto item = MeasureItem(i, { info_->itemInfos_[i].crossIdx, info_->itemInfos_[i].mainOffset },
+                WaterFlowLayoutUtils::GetUserDefHeight(sections_, info_->GetSegment(i), i), false);
             CHECK_NULL_BREAK(item);
             if (!NearEqual(GetMeasuredHeight(item, axis_), info_->itemInfos_[i].mainSize)) {
                 // refill from [i] if height doesn't match record
                 info_->ClearCacheAfterIndex(i - 1);
                 Fill(i);
-                info_->Sync(mainSize_, overScroll_);
+                info_->Sync(mainSize_, canOverScrollStart_, canOverScrollEnd_);
+                heightChange = true;
                 break;
             }
+        }
+        if (!heightChange) {
+            MeasureLazyChild(bound + 1, info_->endIndex_);
         }
     }
 }
 
 void WaterFlowSegmentedLayout::MeasureOnJump(int32_t jumpIdx)
 {
-    if (jumpIdx >= info_->childrenCount_) {
+    if (postJumpOffset_) { // preemptively reset layout range
+        info_->startIndex_ = 0;
+        info_->endIndex_ = -1;
+    }
+    if (info_->extraOffset_) {
+        postJumpOffset_ = postJumpOffset_.value_or(0.0f) + *info_->extraOffset_;
+    }
+    const int32_t itemCount = GetItemCount(info_);
+    if (jumpIdx >= itemCount) {
         return;
     }
     if (jumpIdx == LAST_ITEM) {
-        jumpIdx = info_->childrenCount_ - 1;
+        jumpIdx = itemCount - 1;
     }
     if (jumpIdx >= static_cast<int32_t>(info_->itemInfos_.size())) {
         // prepare items
-        MeasureToTarget(jumpIdx);
+        MeasureToTarget(jumpIdx, std::nullopt);
     }
 
     if (jumpIdx < 0 || jumpIdx >= static_cast<int32_t>(info_->itemInfos_.size())) {
@@ -350,19 +506,19 @@ void WaterFlowSegmentedLayout::MeasureOnJump(int32_t jumpIdx)
     if (info_->align_ == ScrollAlign::AUTO) {
         info_->align_ = TransformAutoScroll(item);
     }
-    info_->currentOffset_ = SolveJumpOffset(item) + postJumpOffset_;
+    info_->currentOffset_ = SolveJumpOffset(item) + postJumpOffset_.value_or(0.0f);
 
     Fill(jumpIdx);
-    info_->Sync(mainSize_, false);
+    info_->Sync(mainSize_, false, false);
 
     // only if range [startIndex, jumpIdx) isn't measured (used user-defined size)
     if (!sections_) {
         return;
     }
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
     for (int32_t i = info_->startIndex_; i < jumpIdx; ++i) {
         auto seg = info_->GetSegment(i);
-        MeasureItem(props, i, info_->itemInfos_[i].crossIdx, WaterFlowLayoutUtils::GetUserDefHeight(sections_, seg, i));
+        MeasureItem(i, { info_->itemInfos_[i].crossIdx, info_->itemInfos_[i].mainOffset },
+            WaterFlowLayoutUtils::GetUserDefHeight(sections_, seg, i), false);
     }
 }
 
@@ -405,54 +561,81 @@ float WaterFlowSegmentedLayout::SolveJumpOffset(const WaterFlowLayoutInfo::ItemI
     return offset;
 }
 
-void WaterFlowSegmentedLayout::MeasureToTarget(int32_t targetIdx)
+void WaterFlowSegmentedLayout::MeasureToTarget(int32_t targetIdx, std::optional<int64_t> cacheDeadline, bool force)
 {
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
-    targetIdx = std::min(targetIdx, info_->childrenCount_ - 1);
+    targetIdx = std::min(targetIdx, GetItemCount(info_) - 1);
     for (int32_t i = static_cast<int32_t>(info_->itemInfos_.size()); i <= targetIdx; ++i) {
         int32_t seg = info_->GetSegment(i);
         auto position = WaterFlowLayoutUtils::GetItemPosition(info_, i, mainGaps_[seg]);
         float itemHeight = WaterFlowLayoutUtils::GetUserDefHeight(sections_, seg, i);
-        if (itemHeight < 0.0f) {
-            auto item = MeasureItem(props, i, position.crossIndex, -1.0f);
+        if (force || Negative(itemHeight)) {
+            auto item =
+                MeasureItem(i, { position.crossIndex, position.startMainPos }, itemHeight, cacheDeadline.has_value());
             if (item) {
                 itemHeight = GetMeasuredHeight(item, axis_);
             }
         }
         info_->RecordItem(i, position, itemHeight);
+        if (cacheDeadline && GetSysTimestamp() > *cacheDeadline) {
+            break;
+        }
     }
 }
 
 void WaterFlowSegmentedLayout::Fill(int32_t startIdx)
 {
-    auto props = DynamicCast<WaterFlowLayoutProperty>(wrapper_->GetLayoutProperty());
-    for (int32_t i = startIdx; i < info_->childrenCount_; ++i) {
+    const float expandMainSize = mainSize_ + info_->expandHeight_;
+    const int32_t itemCount = GetItemCount(info_);
+    for (int32_t i = startIdx; i < itemCount; ++i) {
         auto position = WaterFlowLayoutUtils::GetItemPosition(info_, i, mainGaps_[info_->GetSegment(i)]);
-        if (GreatOrEqual(position.startMainPos + info_->currentOffset_, mainSize_)) {
+        if (GreatOrEqual(position.startMainPos + info_->currentOffset_, expandMainSize)) {
             break;
         }
         float itemHeight = WaterFlowLayoutUtils::GetUserDefHeight(sections_, info_->GetSegment(i), i);
-        auto item = MeasureItem(props, i, position.crossIndex, itemHeight);
+        auto item = MeasureItem(i, { position.crossIndex, position.startMainPos }, itemHeight, false);
         if (!item) {
             continue;
         }
-        if (info_->itemInfos_.size() <= static_cast<size_t>(i)) {
+        if (info_->itemInfos_.size() == static_cast<size_t>(i)) {
             info_->RecordItem(i, position, GetMeasuredHeight(item, axis_));
+        }
+        if (info_->itemInfos_.size() < static_cast<size_t>(i)) {
+            TAG_LOGW(AceLogTag::ACE_WATERFLOW, "Fill index %{public}d is out of range, itemInfos_.size() = %{public}zu",
+                i, info_->itemInfos_.size());
+            break;
+        }
+        if (!NearEqual(GetMeasuredHeight(item, axis_), info_->itemInfos_[i].mainSize)) {
+            // refill from [i] if height doesn't match record
+            info_->ClearCacheAfterIndex(i - 1);
+            Fill(i);
+            break;
         }
     }
 }
 
 RefPtr<LayoutWrapper> WaterFlowSegmentedLayout::MeasureItem(
-    const RefPtr<WaterFlowLayoutProperty>& props, int32_t idx, int32_t crossIdx, float userDefMainSize) const
+    int32_t idx, std::pair<int32_t, float> position, float userDefMainSize, bool isCache) const
 {
-    auto item = wrapper_->GetOrCreateChildByIndex(idx);
+    auto item = wrapper_->GetOrCreateChildByIndex(idx, !isCache, isCache);
     CHECK_NULL_RETURN(item, nullptr);
     // override user-defined main size
-    if (userDefMainSize >= 0.0f) {
+    if (NonNegative(userDefMainSize)) {
         WaterFlowLayoutUtils::UpdateItemIdealSize(item, axis_, userDefMainSize);
     }
+    ViewPosReference ref {
+        .viewPosStart = 0,
+        .viewPosEnd = mainSize_ + info_->expandHeight_,
+        .referencePos = position.second + info_->currentOffset_,
+        .referenceEdge = ReferenceEdge::START,
+        .axis = Axis::VERTICAL,
+    };
     item->Measure(WaterFlowLayoutUtils::CreateChildConstraint(
-        { itemsCrossSize_[info_->GetSegment(idx)][crossIdx], mainSize_, axis_, userDefMainSize >= 0.0f }, props, item));
+        { itemsCrossSize_[info_->GetSegment(idx)][position.first], mainSize_, axis_, NonNegative(userDefMainSize) },
+        ref, props_, item));
+    if (isCache) {
+        item->Layout();
+        item->SetActive(false);
+    }
     return item;
 }
 
@@ -460,13 +643,13 @@ void WaterFlowSegmentedLayout::PostMeasureSelf(SizeF size)
 {
     mainSize_ = info_->maxHeight_;
     size.SetMainSize(mainSize_, axis_);
-    auto props = wrapper_->GetLayoutProperty();
-    AddPaddingToSize(props->CreatePaddingAndBorder(), size);
+    AddPaddingToSize(props_->CreatePaddingAndBorder(), size);
     wrapper_->GetGeometryNode()->SetFrameSize(size);
 }
 
 void WaterFlowSegmentedLayout::LayoutItem(int32_t idx, float crossPos, const OffsetF& padding, bool isReverse)
 {
+    const bool isCache = IsCache(info_, idx);
     const auto& item = info_->itemInfos_[idx];
     auto mainOffset = item.mainOffset + info_->currentOffset_;
     if (isReverse) {
@@ -474,10 +657,10 @@ void WaterFlowSegmentedLayout::LayoutItem(int32_t idx, float crossPos, const Off
     }
 
     OffsetF offset = (axis_ == Axis::VERTICAL) ? OffsetF(crossPos, mainOffset) : OffsetF(mainOffset, crossPos);
-    auto wrapper = wrapper_->GetOrCreateChildByIndex(idx);
+    auto wrapper = wrapper_->GetChildByIndex(idx, isCache);
     CHECK_NULL_VOID(wrapper);
     wrapper->GetGeometryNode()->SetMarginFrameOffset(offset + padding);
-    if (wrapper->CheckNeedForceMeasureAndLayout()) {
+    if (CheckNeedLayout(wrapper, isCache)) {
         wrapper->Layout();
     } else {
         wrapper->GetHostNode()->ForceSyncGeometryNode();
@@ -486,6 +669,50 @@ void WaterFlowSegmentedLayout::LayoutItem(int32_t idx, float crossPos, const Off
     // recode restore info
     if (idx == info_->startIndex_) {
         info_->storedOffset_ = mainOffset;
+    }
+}
+
+bool WaterFlowSegmentedLayout::PreloadItem(LayoutWrapper* host, int32_t itemIdx, int64_t deadline)
+{
+    InitEnv(host);
+    if (itemIdx < 0 || itemIdx >= GetItemCount(info_)) {
+        return false;
+    }
+    if (itemIdx < static_cast<int32_t>(info_->itemInfos_.size())) {
+        return host->GetOrCreateChildByIndex(itemIdx, false, true);
+    }
+    MeasureToTarget(itemIdx, deadline, true);
+    return true;
+}
+
+void WaterFlowSegmentedLayout::SyncPreloadItem(LayoutWrapper* host, int32_t itemIdx)
+{
+    if (itemIdx < 0 || itemIdx >= GetItemCount(info_)) {
+        return;
+    }
+    if (itemIdx >= static_cast<int32_t>(info_->itemInfos_.size())) {
+        MeasureToTarget(itemIdx, std::nullopt, true);
+    } else {
+        int32_t seg = info_->GetSegment(itemIdx);
+        MeasureItem(itemIdx, { info_->itemInfos_[itemIdx].crossIdx, info_->itemInfos_[itemIdx].mainOffset },
+            WaterFlowLayoutUtils::GetUserDefHeight(sections_, seg, itemIdx), false);
+    }
+}
+
+void WaterFlowSegmentedLayout::MeasureLazyChild(int32_t startIdx, int32_t endIdx) const
+{
+    const int32_t itemCount = GetItemCount(info_);
+    const int32_t end = std::min(endIdx, itemCount - 1);
+    for (int32_t idx = std::max(0, startIdx); idx <= end; idx++) {
+        auto item = wrapper_->GetChildByIndex(idx);
+        CHECK_NULL_CONTINUE(item);
+        auto itemLayoutProperty = item->GetLayoutProperty();
+        CHECK_NULL_CONTINUE(itemLayoutProperty);
+        if (itemLayoutProperty->GetNeedLazyLayout()) {
+            int32_t seg = info_->GetSegment(idx);
+            MeasureItem(idx, { info_->itemInfos_[idx].crossIdx, info_->itemInfos_[idx].mainOffset },
+                WaterFlowLayoutUtils::GetUserDefHeight(sections_, seg, idx), false);
+        }
     }
 }
 } // namespace Keels::Ace::NG
