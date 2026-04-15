@@ -19,17 +19,19 @@
 #include <memory>
 #include <mutex>
 
+#include "frameworks/base/utils/macros.h"
+
 namespace Keels::Ace {
 class WaterFlowItemModel {
 public:
-    static WaterFlowItemModel* GetInstance();
+    ACE_FORCE_EXPORT static WaterFlowItemModel* GetInstance();
     virtual ~WaterFlowItemModel() = default;
 
     virtual void Create() = 0;
 
 private:
     static std::unique_ptr<WaterFlowItemModel> instance_;
-    static std::mutex mutex_;
+    static std::once_flag onceFlag_;
 };
 } // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_ITEM_MODEL_H

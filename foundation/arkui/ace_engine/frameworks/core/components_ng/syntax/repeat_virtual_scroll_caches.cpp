@@ -16,6 +16,7 @@
 #include "core/components_ng/syntax/repeat_virtual_scroll_caches.h"
 
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <unordered_map>
 #include <unordered_set>
@@ -38,42 +39,93 @@ RepeatVirtualScrollCaches::RepeatVirtualScrollCaches(
     const std::function<void(uint32_t)>& onCreateNode,
     const std::function<void(const std::string&, uint32_t)>& onUpdateNode,
     const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetKeys4Range,
-    const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range)
+    const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range,
+    bool reusable)
     : cacheCountL24ttype_(cacheCountL24ttype), // each ttype incl default has own L2 cache size
                                                // request TS to create new sub-tree for given index or update existing
                                                // update subtree cached for (old) index
                                                // API might need to change to tell which old item to update
       onCreateNode_(onCreateNode), onUpdateNode_(onUpdateNode), onGetTypes4Range_(onGetTypes4Range),
-      onGetKeys4Range_(onGetKeys4Range)
+      onGetKeys4Range_(onGetKeys4Range), reusable_(reusable)
 {}
+
+void RepeatVirtualScrollCaches::UpdateConfig(
+    const std::map<std::string, std::pair<bool, uint32_t>>& cacheCountL24ttype,
+    const std::function<void(uint32_t)>& onCreateNode,
+    const std::function<void(const std::string&, uint32_t)>& onUpdateNode,
+    const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetKeys4Range,
+    const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range,
+    bool reusable)
+{
+    cacheCountL24ttype_ = cacheCountL24ttype;
+    onCreateNode_ = onCreateNode;
+    onUpdateNode_ = onUpdateNode;
+    onGetKeys4Range_ = onGetKeys4Range;
+    onGetTypes4Range_ = onGetTypes4Range;
+    reusable_ = reusable;
+    InvalidateKeyAndTTypeCaches();
+}
 
 std::optional<std::string> RepeatVirtualScrollCaches::GetKey4Index(uint32_t index, bool allowFetch)
 {
     auto it = key4index_.find(index);
-    if (it == key4index_.end()) {
-        // request more keys from TS key gen
-        if (!allowFetch || !FetchMoreKeysTTypes(index, index)) {
-            return std::nullopt;
-        }
+    if (it != key4index_.end()) {
+        return it->second;
     }
-    return key4index_[index];
+
+    if (!allowFetch) {
+        return std::nullopt;
+    }
+
+    const bool rebuildL1 = key4index_.empty() && HasOverlapWithLastActiveRange(index, index);
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "GetKey4Index key4index_.size():%{public}d, HasOverlap:%{public}d",
+        static_cast<int32_t>(key4index_.size()), static_cast<int32_t>(HasOverlapWithLastActiveRange(index, index)));
+
+    if (!FetchMoreKeysTTypes(index, index, rebuildL1)) {
+        return std::nullopt;
+    }
+
+    if (rebuildL1) {
+        isModified_ = RebuildL1WithKey([&](const std::string& key) { return index4Key_.find(key) != index4Key_.end(); });
+    }
+
+    it = key4index_.find(index);
+    if (it == key4index_.end()) {
+        return std::nullopt;
+    }
+    return it->second;
+}
+
+bool RepeatVirtualScrollCaches::HasOverlapWithLastActiveRange(uint32_t from, uint32_t to)
+{
+    const auto lastFrom = lastActiveRanges_[0].first;
+    const auto lastTo = lastActiveRanges_[0].second;
+    if (lastFrom <= lastTo) {
+        return to >= lastFrom && from <= lastTo;
+    }
+    return to <= lastTo || to >= lastFrom || from <= lastTo || from >= lastFrom;
 }
 
 /**
  * get more index -> key and index -> ttype from TS side
  */
-bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to)
+bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to, bool allowFetchMore)
 {
     if (from > to) {
         return false;
     }
 
-    const bool isRebuildingKeyCaches =
-        ((key4index_.size() == 0) && (to >= lastActiveRanges_[0].first) && (from <= lastActiveRanges_[0].second));
-
-    if (isRebuildingKeyCaches) {
+    if (allowFetchMore) {
         // following a key4index_/ttype4index_ purge fetch the whole range
-        to = (to < lastActiveRanges_[0].second) ? lastActiveRanges_[0].second : to;
+        const auto rangeStart = lastActiveRanges_[0].first;
+        const auto rangeEnd = lastActiveRanges_[0].second;
+        if (rangeStart <= rangeEnd) {
+            return FetchMoreKeysTTypes(reusable_ ? from : rangeStart, std::max(to, rangeEnd), false);
+        }
+
+        const bool fetchHead = FetchMoreKeysTTypes(0, rangeEnd, false);
+        const bool fetchTail = FetchMoreKeysTTypes(rangeStart, std::numeric_limits<uint32_t>::max(), false);
+        return fetchHead || fetchTail;
     }
 
     TAG_LOGD(
@@ -117,12 +169,6 @@ bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to)
         from1++;
     }
 
-    if (isRebuildingKeyCaches) {
-        // check for each L1 entry if its key is includes in newly received keys
-        // only keep these in L1
-        RebuildL1WithKey([&](const std::string& key) { return index4Key_.find(key) != index4Key_.end(); });
-    }
-
     // false when nothing was fetched
     return from1 > from;
 }
@@ -140,6 +186,9 @@ RefPtr<UINode> RepeatVirtualScrollCaches::GetCachedNode4Index(uint32_t index)
         TAG_LOGD(AceLogTag::ACE_REPEAT, "no CachedItem for index %{public}d", static_cast<int32_t>(index));
         return nullptr;
     }
+    if (!reusable_ && !IsInL1Cache(key.value())) {
+        return nullptr;
+    }
     auto uiNode = node4Key.value().item;
     const auto& node4Ttype = GetCachedNode4Key4Ttype(key, ttype);
     if (node4Ttype != uiNode) {
@@ -155,6 +204,9 @@ RefPtr<UINode> RepeatVirtualScrollCaches::GetCachedNode4Index(uint32_t index)
         // what to do with existing item?
         // STATE_MGMT_NOTE: Can not just del like this?
         // how to fix: call to RepeatVirtualScrollNode::DropFromL1
+        for (auto& [cachedTType, node4Key4TType] : node4key4ttype_) {
+            node4Key4TType.erase(key.value());
+        }
         node4key_.erase(key.value());
         activeNodeKeysInL1_.erase(key.value());
         return nullptr;
@@ -171,6 +223,81 @@ RefPtr<UINode> RepeatVirtualScrollCaches::GetCachedNode4Index(uint32_t index)
     }
 
     return node4Key.value().item;
+}
+
+void RepeatVirtualScrollCaches::AddKeyToL1(const std::string& key, bool shouldTriggerReuse)
+{
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "AddKeyToL1 key:%{public}s", key.c_str());
+    activeNodeKeysInL1_.emplace(key);
+
+    if (!shouldTriggerReuse) {
+        return;
+    }
+
+    RefPtr<UINode> child;
+    const auto& it = node4key_.find(key);
+    if (it != node4key_.end() && it->second.item) {
+        child = it->second.item->GetFrameChildByIndex(0, false);
+    }
+    CHECK_NULL_VOID(child);
+
+    if (reusedNodeIds_.emplace(child->GetId()).second == false) {
+        return;
+    }
+
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "OnReuse() nodeId:%{public}d key:%{public}s", child->GetId(), key.c_str());
+    child->OnReuse();
+}
+
+void RepeatVirtualScrollCaches::AddKeyToL1WithNodeUpdate(
+    const std::string& key, uint32_t index, bool shouldUpdateNode, bool shouldTriggerReuse)
+{
+    if (shouldUpdateNode) {
+        NG::ScopedViewStackProcessor scopedViewStackProcessor;
+        onUpdateNode_(key, index);
+    }
+    AddKeyToL1(key, shouldTriggerReuse);
+}
+
+void RepeatVirtualScrollCaches::RemoveKeyFromL1(const std::string& key, bool shouldTriggerRecycle)
+{
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "RemoveKeyFromL1 key:%{public}s", key.c_str());
+    activeNodeKeysInL1_.erase(key);
+
+    if (!shouldTriggerRecycle) {
+        return;
+    }
+
+    RefPtr<UINode> child;
+    const auto& it = node4key_.find(key);
+    if (it != node4key_.end() && it->second.item) {
+        child = it->second.item->GetFrameChildByIndex(0, false);
+    }
+    CHECK_NULL_VOID(child);
+
+    if (reusedNodeIds_.erase(child->GetId()) == 0) {
+        return;
+    }
+
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "OnRecycle() nodeId:%{public}d key:%{public}s", child->GetId(), key.c_str());
+    child->OnRecycle();
+}
+
+bool RepeatVirtualScrollCaches::CheckTTypeChanged(uint32_t index)
+{
+    std::string oldTType;
+    if (auto iter = ttype4index_.find(index); iter != ttype4index_.end()) {
+        oldTType = iter->second;
+    }
+
+    FetchMoreKeysTTypes(index, index, false);
+
+    std::string newTType;
+    if (auto iter = ttype4index_.find(index); iter != ttype4index_.end()) {
+        newTType = iter->second;
+    }
+
+    return oldTType != newTType;
 }
 
 /** scenario:
@@ -242,6 +369,7 @@ RefPtr<UINode> RepeatVirtualScrollCaches::UpdateFromL2(uint32_t forIndex)
         static_cast<int32_t>(forIndex), oldKey.value().c_str());
 
     // call TS to do the RepeatItem update
+    NG::ScopedViewStackProcessor scopedViewStackProcessor;
     onUpdateNode_(oldKey.value(), forIndex);
 
     TAG_LOGD(AceLogTag::ACE_REPEAT,
@@ -254,6 +382,7 @@ RefPtr<UINode> RepeatVirtualScrollCaches::UpdateFromL2(uint32_t forIndex)
 void RepeatVirtualScrollCaches::UpdateSameKeyItem(const std::string& key, uint32_t index)
 {
     // call TS to do the RepeatItem update
+    NG::ScopedViewStackProcessor scopedViewStackProcessor;
     onUpdateNode_(key, index);
 }
 
@@ -352,7 +481,7 @@ void RepeatVirtualScrollCaches::RecycleItemsByIndex(int32_t index)
         ACE_SCOPED_TRACE(
             "RepeatVirtualScrollCaches::RecycleItemsByIndex index[%d] -> key [%s]", index, keyIter->second.c_str());
 
-        activeNodeKeysInL1_.erase(keyIter->second);
+        RemoveKeyFromL1(keyIter->second);
     }
 }
 
@@ -375,10 +504,15 @@ bool RepeatVirtualScrollCaches::RebuildL1(const std::function<bool(int32_t index
         const auto& cacheItem = node4key_[key];
         int32_t index = static_cast<int32_t>(indexIter->second);
         if (cbFunc(index, cacheItem.item)) {
-            activeNodeKeysInL1_.emplace(key);
+            AddKeyToL1(key, false);
         } else {
+            RemoveKeyFromL1(key);
             modified = true;
         }
+    }
+    if (isModified_) {
+        modified = isModified_;
+        isModified_ = false;
     }
     return modified;
 }
@@ -390,8 +524,9 @@ bool RepeatVirtualScrollCaches::RebuildL1WithKey(const std::function<bool(const 
     bool modified = false;
     for (const auto& key : l1Copy) {
         if (cbFunc(key)) {
-            activeNodeKeysInL1_.emplace(key);
+            AddKeyToL1(key, false);
         } else {
+            RemoveKeyFromL1(key);
             modified = true;
         }
     }
@@ -405,7 +540,7 @@ RefPtr<UINode> RepeatVirtualScrollCaches::DropFromL1(const std::string& key)
         return nullptr;
     }
     auto uiNode = cacheItem4Key.value().item;
-    activeNodeKeysInL1_.erase(key);
+    RemoveKeyFromL1(key);
     return uiNode;
 }
 
@@ -570,7 +705,7 @@ void RepeatVirtualScrollCaches::FindUnusedKeys(std::set<std::pair<bool, std::str
         if (indexIter == index4Key_.end()) {
             // key is no longer used
             // is it in L1 ?
-            const bool keyInL1 = (index4Key_.find(key) != index4Key_.end());
+            const bool keyInL1 = (activeNodeKeysInL1_.find(key) != activeNodeKeysInL1_.end());
             result.emplace(keyInL1, key);
         }
     }
@@ -745,7 +880,12 @@ uint32_t RepeatVirtualScrollCaches::GetDistanceFromRange(uint32_t index) const
  */
 bool RepeatVirtualScrollCaches::CompareKeyByIndexDistance(const std::string& key1, const std::string& key2) const
 {
-    return GetDistanceFromRange(GetIndex4Key(key1)) < GetDistanceFromRange(GetIndex4Key(key2));
+    const auto distance1 = GetDistanceFromRange(GetIndex4Key(key1));
+    const auto distance2 = GetDistanceFromRange(GetIndex4Key(key2));
+    if (distance1 != distance2) {
+        return distance1 < distance2;
+    }
+    return key1 < key2;
 }
 
 /**
