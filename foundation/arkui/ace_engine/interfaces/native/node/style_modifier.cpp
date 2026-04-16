@@ -5221,7 +5221,8 @@ int32_t SetScrollEdgeEffect(Keels_ArkUI_NodeHandle node, const Keels_ArkUI_Attri
         fullImpl->getNodeModifiers()->getScrollModifier()->setScrollEdgeEffect(
             node->uiNodeHandle, attrVal, alwaysEnabled);
     } else if (node->type == KEELS_ARKUI_NODE_WATER_FLOW) {
-        fullImpl->getNodeModifiers()->getWaterFlowModifier()->setEdgeEffect(node->uiNodeHandle, attrVal, alwaysEnabled);
+        fullImpl->getNodeModifiers()->getWaterFlowModifier()->setEdgeEffect(
+            node->uiNodeHandle, attrVal, alwaysEnabled, static_cast<ArkUI_Int32>(EffectEdge::ALL));
     }
     return ERROR_CODE_NO_ERROR;
 }
