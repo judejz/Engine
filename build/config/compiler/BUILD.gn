@@ -142,11 +142,11 @@ declare_args() {
   #
   # lld doesn't have the bug.
   use_icf = is_posix && !using_sanitizer && !use_clang_coverage &&
-            !((is_ohos || is_android || is_ohos_keels) && use_order_profiling) &&
-            (use_lld ||
-             (use_gold &&
-              ((!(is_ohos || is_android || is_ohos_keels) && linux_use_bundled_binutils) ||
-               is_chromeos || !(current_cpu == "x86" || current_cpu == "x64"))))
+      !((is_ohos || is_android || is_ohos_keels) && use_order_profiling) &&
+      (use_lld ||
+       (use_gold &&
+        ((!(is_ohos || is_android || is_ohos_keels) && linux_use_bundled_binutils) ||
+         is_chromeos || !(current_cpu == "x86" || current_cpu == "x64"))))
 }
 
 # Apply the default logic for these values if they were not set explicitly.
@@ -373,6 +373,10 @@ config("compiler") {
       # by shrinking the alignment gap between segments. This also causes all
       # segments to be mapped adjacently, which breakpad relies on.
       ldflags += [ "-Wl,-z,max-page-size=16384" ]
+    } else if (is_android && current_cpu == "x86_64") {
+      # Android 16 KB page-size devices also require x86_64 DSOs to have
+      # 16 KB-aligned LOAD segments.
+      ldflags += [ "-Wl,-z,max-page-size=16384" ]
     }
   } else if (use_gold) {
     ldflags += [ "-fuse-ld=gold" ]
@@ -559,9 +563,7 @@ config("compiler") {
   # that reason, we cannot allow targets to enable or disable these flags, for
   # example by disabling the optimize configuration.
   if (!is_debug && use_thin_lto &&
-      (current_toolchain == default_toolchain ||
-       ((is_ohos || is_android) && defined(ohoa_secondary_abi_toolchain) &&
-        current_toolchain == ohos_secondary_abi_toolchain))) {
+      (current_toolchain == default_toolchain || is_ohos || is_android)) {
     assert(use_lld || target_os == "chromeos" || target_os == "ohos",
            "gold plugin only supported with ChromeOS")
 
@@ -1266,7 +1268,7 @@ config("optimize") {
   } else {
     cflags = [ "-Oz" ] + common_optimize_on_cflags
   }
-  
+
   if (enable_profiler_support || symbol_level >= 2) {
     cflags += [
       "-funwind-tables",
@@ -1280,8 +1282,10 @@ config("optimize") {
     cflags += [
       "-fno-unwind-tables",
       "-fno-asynchronous-unwind-tables",
-      "-flto=thin",
     ]
+    if (!(is_ohos || is_android)) {
+      cflags += [ "-flto=thin" ]
+    }
   }
 
   ldflags = common_optimize_on_ldflags
