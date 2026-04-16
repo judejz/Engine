@@ -29,7 +29,9 @@ config("keels_warning") {
     "-Wno-error=unused-but-set-variable",
     "-Wno-error=unused-but-set-parameter",
     "-Wno-error=option-ignored",
-    "-mno-outline-atomics",
     "-Wno-deprecated-declarations",
   ]
+  if (current_cpu == "arm64") {
+    cflags += [ "-mno-outline-atomics" ]  # only suitable for arm64
+  }
 }

@@ -23,8 +23,8 @@ public_sdk_releases = [ "q" ]
 # early.
 declare_args() {
   # AOSP API level
-  # ndk_api_level = 31
-  ndk_api_level = 27
+  # aosp_api_level = 31
+  aosp_api_level = 26
 }
 
 # set Android Env used to build Android Library.
@@ -38,8 +38,8 @@ declare_args() {
 
 if (!defined(default_aosp_ndk_root)) {
   default_aosp_ndk_root = "${ANDROID_HOME}/ndk/27.2.12479018"
-  default_aosp_ndk_version = "r26d"
-  default_aosp_ndk_major_version = 26
+  default_aosp_ndk_version = "r27c"
+  default_aosp_ndk_major_version = 27
 } else {
   assert(defined(default_aosp_ndk_version))
   assert(defined(default_aosp_ndk_major_version))
