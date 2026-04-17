@@ -628,4 +628,29 @@ void FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin(int32_t (*callback)(C
     };
     ViewAbstractModel::GetInstance()->SetOnGestureJudgeBegin(std::move(onGestureJudgeFunc));
 }
+
+void FfiOHOSAceFrameworkGestureHandlerSetTag(int64_t id, const char* tag)
+{
+    (void)id;
+    (void)tag;
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetGestureHandler(int64_t elemId, int64_t gestureId, int32_t priority, int32_t mask)
+{
+    (void)elemId;
+    (void)gestureId;
+    (void)priority;
+    (void)mask;
+}
+
+void FfiOHOSAceFrameworkViewAbstractClearGestureHandlers(int64_t elemId)
+{
+    (void)elemId;
+}
+
+void FfiOHOSAceFrameworkViewAbstractRemoveGestureHandlerByTag(int64_t elemId, const char* tag)
+{
+    (void)elemId;
+    (void)tag;
+}
 }

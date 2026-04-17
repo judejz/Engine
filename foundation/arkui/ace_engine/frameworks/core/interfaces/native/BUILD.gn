@@ -29,6 +29,10 @@ template("ace_core_interfaces_native_node") {
       defines += [ "POINT_LIGHT_ENABLE" ]
     }
 
+    if (defined(waterflow_components_support) && waterflow_components_support) {
+      defines += [ "WATERFLOW_SUPPORTED" ]
+    }
+
     # add common source file needed by all product platform here
     sources = [
       "node/blank_modifier.cpp",
@@ -84,7 +88,6 @@ template("ace_core_interfaces_native_node") {
       # "node/tab_content_modifier.cpp",
       "node/util_modifier.cpp",
       "node/view_model.cpp",
-      "node/water_flow_modifier.cpp",
     ]
     
     if (defined(indexer_components_support) && indexer_components_support) {
@@ -116,6 +119,11 @@ template("ace_core_interfaces_native_node") {
     if (defined(datapanel_components_support) && datapanel_components_support) {
       sources += [
         # "node/data_panel_modifier.cpp",
+      ]
+    }
+    if (defined(waterflow_components_support) && waterflow_components_support) {
+      sources += [
+        "node/water_flow_modifier.cpp",
       ]
     }
     if (defined(dialog_components_support) && dialog_components_support) {
