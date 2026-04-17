@@ -36,6 +36,23 @@ const float GRAY_COLOR_MATRIX[20] = { 0.30f, 0.59f, 0.11f, 0, 0, // red
     0.30f, 0.59f, 0.11f, 0, 0,                                   // green
     0.30f, 0.59f, 0.11f, 0, 0,                                   // blue
     0, 0, 0, 1.0f, 0 };                                          // alpha transparency
+
+#ifdef OHOS_FUSION_MODE
+OH_Drawing_SamplingOptions* CreateNativeSamplingOptions(Keels::Ace::ImageInterpolation interpolation)
+{
+    switch (interpolation) {
+        case Keels::Ace::ImageInterpolation::LOW:
+            return OH_Drawing_SamplingOptionsCreate(FILTER_MODE_LINEAR, MIPMAP_MODE_NONE);
+        case Keels::Ace::ImageInterpolation::MEDIUM:
+            return OH_Drawing_SamplingOptionsCreate(FILTER_MODE_LINEAR, MIPMAP_MODE_LINEAR);
+        case Keels::Ace::ImageInterpolation::HIGH:
+            // Native drawing C APIs do not expose the Mitchell cubic resampler.
+            return OH_Drawing_SamplingOptionsCreate(FILTER_MODE_LINEAR, MIPMAP_MODE_LINEAR);
+        default:
+            return nullptr;
+    }
+}
+#endif
 } // namespace
 
 namespace Keels::Ace::NG {
@@ -148,6 +165,39 @@ void ImagePainterUtils::AddFilter(RSBrush& brush, RSSamplingOptions& options, co
     }
     brush.SetFilter(filter);
 }
+
+#ifdef OHOS_FUSION_MODE
+void ImagePainterUtils::AddFilter(OH_Drawing_Brush* brush, OH_Drawing_SamplingOptions*& options,
+    OH_Drawing_Filter*& filter, OH_Drawing_ColorFilter*& colorFilter, const ImagePaintConfig& config)
+{
+    options = CreateNativeSamplingOptions(config.imageInterpolation_);
+    filter = nullptr;
+    colorFilter = nullptr;
+    if (brush == nullptr) {
+        return;
+    }
+
+    if (config.colorFilter_.colorFilterMatrix_) {
+        colorFilter = OH_Drawing_ColorFilterCreateMatrix(config.colorFilter_.colorFilterMatrix_->data());
+    } else if (ImageRenderMode::TEMPLATE == config.renderMode_) {
+        colorFilter = OH_Drawing_ColorFilterCreateMatrix(GRAY_COLOR_MATRIX);
+    }
+
+    // drawingColorFilter_ is backed by RSColorFilter in Engine and currently has no native drawing C bridge.
+    if (colorFilter == nullptr) {
+        return;
+    }
+
+    filter = OH_Drawing_FilterCreate();
+    if (filter == nullptr) {
+        OH_Drawing_ColorFilterDestroy(colorFilter);
+        colorFilter = nullptr;
+        return;
+    }
+    OH_Drawing_FilterSetColorFilter(filter, colorFilter);
+    OH_Drawing_BrushSetFilter(brush, filter);
+}
+#endif
 #endif
 
 void ImagePainterUtils::ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const BorderRadiusArray& radiusXY)

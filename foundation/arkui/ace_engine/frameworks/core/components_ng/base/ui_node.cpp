@@ -862,7 +862,8 @@ bool UINode::NeedRequestAutoSave()
     return false;
 }
 
-void UINode::LogTreeWithDepth(uint32_t depth) const {
+void UINode::LogTreeWithDepth(uint32_t depth) const
+{
     LOGD("UINode depth %{public}d id %{public}d, tag %{public}s", depth, nodeId_, tag_.c_str());
     for (const auto& item : GetChildren()) {
         item->LogTreeWithDepth(depth + 1);

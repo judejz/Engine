@@ -365,8 +365,8 @@ int32_t AbilityContextAdapter::StartAbilityForResult(
         LOGE("jBundleName or jActivityName or jParams is nullptr");
         return AAFwk::INNER_ERR;
     }
-    auto result = env->CallIntMethod(
-        activity, startActivityForResultMethod, jBundleName, jActivityName, jParams, requestCode);
+    auto result =
+        env->CallIntMethod(activity, startActivityForResultMethod, jBundleName, jActivityName, jParams, requestCode);
     env->DeleteLocalRef(jBundleName);
     env->DeleteLocalRef(jActivityName);
     env->DeleteLocalRef(jParams);

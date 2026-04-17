@@ -66,7 +66,7 @@ public:
 } // namespace Keels
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options)
+Image_ErrorCode Keels_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options)
 {
     if (nullptr == options) {
         IMAGE_LOGE("Invalid parameter: options=null.");
@@ -83,7 +83,7 @@ Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options, Image_Size* size)
+Image_ErrorCode Keels_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options, Image_Size* size)
 {
     if (nullptr == options) {
         IMAGE_LOGE("Invalid parameter: options=null.");
@@ -95,7 +95,7 @@ Image_ErrorCode OH_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options, Image_Size size)
+Image_ErrorCode Keels_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options, Image_Size size)
 {
     if (nullptr == options) {
         IMAGE_LOGE("Invalid parameter: options=null.");
@@ -107,7 +107,7 @@ Image_ErrorCode OH_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* options, int32_t* capacity)
+Image_ErrorCode Keels_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* options, int32_t* capacity)
 {
     if (nullptr == options) {
         IMAGE_LOGE("Invalid parameter: options=null.");
@@ -118,7 +118,7 @@ Image_ErrorCode OH_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* opt
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* options, int32_t capacity)
+Image_ErrorCode Keels_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* options, int32_t capacity)
 {
     if (nullptr == options) {
         IMAGE_LOGE("Invalid parameter: options=null.");
@@ -129,7 +129,7 @@ Image_ErrorCode OH_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* opt
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options)
+Image_ErrorCode Keels_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options)
 {
     if (nullptr != options) {
         IMAGE_LOGI("OH_ImageReceiverOptions 0x%{public}p has been deleted.", options);
@@ -139,7 +139,7 @@ Image_ErrorCode OH_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, OH_ImageReceiverNative** receiver)
+Image_ErrorCode Keels_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, OH_ImageReceiverNative** receiver)
 {
     if (nullptr == options || nullptr == receiver) {
         IMAGE_LOGE("Invalid parameter: options=0x%{public}p, receiver=0x%{public}p", options, receiver);
@@ -166,7 +166,7 @@ Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, 
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative* receiver, uint64_t* surfaceId)
+Image_ErrorCode Keels_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative* receiver, uint64_t* surfaceId)
 {
     if (nullptr == receiver) {
         IMAGE_LOGE("Invalid parameter: receiver=null.");
@@ -182,14 +182,14 @@ Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNat
         IMAGE_LOGE("Bad data: key string empty.");
         return IMAGE_UNKNOWN_ERROR;
     }
-    IMAGE_LOGI("OH_ImageReceiverNative_GetReceivingSurfaceId Receiver key = %{public}s", strKey.c_str());
+    IMAGE_LOGI("Keels_ImageReceiverNative_GetReceivingSurfaceId Receiver key = %{public}s", strKey.c_str());
 
     *surfaceId = std::stoull(strKey);
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)
+Image_ErrorCode Keels_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)
 {
     if (nullptr == receiver) {
         IMAGE_LOGE("Invalid parameter: receiver=null.");
@@ -232,7 +232,7 @@ Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* r
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)
+Image_ErrorCode Keels_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)
 {
     if (nullptr == receiver) {
         IMAGE_LOGE("Invalid parameter: receiver=null.");
@@ -275,7 +275,7 @@ Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* rec
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback)
+Image_ErrorCode Keels_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback)
 {
     if (nullptr == receiver || nullptr == callback) {
         IMAGE_LOGE("Invalid parameter: receiver=0x%{public}p, callback=0x%{public}p", receiver, callback);
@@ -293,7 +293,7 @@ Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_I
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver)
+Image_ErrorCode Keels_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver)
 {
     if (nullptr == receiver) {
         IMAGE_LOGE("Invalid parameter: receiver=null.");
@@ -309,7 +309,7 @@ Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver, Image_Size* size)
+Image_ErrorCode Keels_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver, Image_Size* size)
 {
     if (nullptr == receiver || nullptr == size) {
         IMAGE_LOGE("Invalid parameter: receiver=0x%{public}p, size=0x%{public}p", receiver, size);
@@ -326,7 +326,7 @@ Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* receiver, int32_t* capacity)
+Image_ErrorCode Keels_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* receiver, int32_t* capacity)
 {
     if (nullptr == receiver || nullptr == capacity) {
         IMAGE_LOGE("Invalid parameter: receiver=0x%{public}p, capacity=0x%{public}p", receiver, capacity);
@@ -342,7 +342,7 @@ Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* recei
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageReceiverNative_Release(OH_ImageReceiverNative* receiver)
+Image_ErrorCode Keels_ImageReceiverNative_Release(OH_ImageReceiverNative* receiver)
 {
     if (nullptr == receiver) {
         IMAGE_LOGE("Invalid parameter: receiver=null.");
