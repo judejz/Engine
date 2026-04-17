@@ -221,9 +221,17 @@ RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, b
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeC();
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        }
     } else {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI())  {
+            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNodeC(this);
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        }
     }
 #endif
 }
@@ -234,9 +242,17 @@ RSRenderNode::RSRenderNode(
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeC();
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        }
     } else {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI())  {
+            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNodeC(this);
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        }
     }
 #endif
 }
@@ -248,7 +264,11 @@ void RSRenderNode::AddChild(SharedPtr child, int index)
         return;
     }
  #ifdef OHOS_FUSION_MODE
-    Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+    if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChildC(capiRenderNode, child->capiRenderNode);
+    } else {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+    }
  #endif
     // if child already has a parent, remove it from its previous parent
     if (auto prevParent = child->GetParent().lock()) {
@@ -309,7 +329,11 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
         return;
     }
 #ifdef OHOS_FUSION_MODE
-    Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+    if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChildC(capiRenderNode, child->capiRenderNode);
+    } else {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+    }
  #endif
     // break parent-child relationship
     auto it = std::find_if(
@@ -1088,8 +1112,13 @@ void RSRenderNode::InternalRemoveSelfFromDisappearingChildren()
 RSRenderNode::~RSRenderNode()
 {
 #ifdef OHOS_FUSION_MODE
-    Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeRef(arkTsRenderNodeRef);
-    arkTsRenderNodeRef = nullptr;
+    if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeC(capiRenderNode);
+        capiRenderNode = nullptr;
+    } else {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeRef(arkTsRenderNodeRef);
+        arkTsRenderNodeRef = nullptr;
+    }
 #endif
     if (appPid_ != 0) {
         RSSingleFrameComposer::AddOrRemoveAppPidToMap(false, appPid_);

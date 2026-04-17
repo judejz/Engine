@@ -43,6 +43,7 @@
 #include "pipeline/rs_single_frame_composer.h"
 #include "property/rs_properties.h"
 #include "drawable/rs_render_node_drawable_adapter.h"
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/capi_ohrender.h"
 
 #ifdef OHOS_FUSION_MODE
 #include <napi/native_api.h>
@@ -72,6 +73,7 @@ public:
 
 #ifdef OHOS_FUSION_MODE
  	napi_ref arkTsRenderNodeRef = nullptr;
+    Keels::Ace::Platform::CApiOhRender *capiRenderNode = nullptr;
 #endif
 
     virtual RSRenderNodeType GetType() const
