@@ -15,11 +15,17 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_gesture_ffi.h"
 
+#include <limits>
+#include <string>
+
 #include "bridge/cj_frontend/cppview/gesture.h"
 #include "cj_lambda.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_gesture_native.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "frameworks/core/components_ng/base/frame_node.h"
 #include "frameworks/core/components_ng/base/view_abstract_model.h"
 #include "frameworks/core/components_ng/base/view_stack_processor.h"
+#include "frameworks/core/components_ng/event/gesture_event_hub.h"
 #include "frameworks/core/components_ng/gestures/gesture_group.h"
 #include "frameworks/core/components_ng/gestures/long_press_gesture.h"
 #include "frameworks/core/components_ng/gestures/pan_gesture.h"
@@ -29,6 +35,7 @@
 #include "frameworks/core/components_ng/gestures/rotation_gesture.h"
 #include "frameworks/core/components_ng/gestures/swipe_gesture.h"
 #include "frameworks/core/components_ng/gestures/tap_gesture.h"
+#include "frameworks/core/pipeline/base/element_register.h"
 
 using namespace Keels::FFI;
 using namespace Keels::Ace;
@@ -48,6 +55,7 @@ constexpr int32_t MAX_ROTATION_FINGER = 5;
 constexpr double DEFAULT_ROTATION_ANGLE = 1.0;
 constexpr int32_t MAX_PAN_FINGER = 10;
 constexpr int32_t MAX_SLIDE_FINGER = 10;
+constexpr double DEFAULT_TAP_DISTANCE = std::numeric_limits<double>::infinity();
 
 const std::vector<GesturePriority> GESTURE_PRIORITY = { GesturePriority::Low, GesturePriority::High,
     GesturePriority::Parallel };
@@ -306,9 +314,195 @@ void HandlerOnGestureEvent(
             gesture->SetOnActionEndId(onActionFunc);
             break;
         default:
-            LOGW("Gesture: Unknown gesture action %{public}d", action);
+            LOGW("Gesture: Unknown gesture action %{public}d", static_cast<int32_t>(action));
             break;
     }
+}
+
+ArkUIGesture* CreateArkUIGesture(const RefPtr<NG::Gesture>& gesture)
+{
+    if (!gesture) {
+        return nullptr;
+    }
+    gesture->IncRefCount();
+    return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(gesture));
+}
+
+void DisposeArkUIGesture(ArkUIGesture* gesture)
+{
+    if (!gesture) {
+        return;
+    }
+    auto* gestureRef = reinterpret_cast<NG::Gesture*>(gesture);
+    gestureRef->SetDisposeTag(true);
+    gestureRef->DecRefCount();
+}
+
+RefPtr<NG::FrameNode> GetFrameNodeById(int64_t elemId, const char* functionName)
+{
+    auto frameNode = ElementRegister::GetInstance()->GetSpecificItemById<NG::FrameNode>(elemId);
+    if (!frameNode) {
+        LOGE("%{public}s: invalid element id", functionName);
+    }
+    return frameNode;
+}
+
+int64_t CreateNativeGesture(ArkUIGesture* gesture, const char* functionName)
+{
+    if (!gesture) {
+        LOGE("%{public}s: create gesture failed", functionName);
+        return FFI_ERROR_CODE;
+    }
+    auto nativeGesture = FFIData::Create<NativeGesture>();
+    if (!nativeGesture) {
+        LOGE("%{public}s: create native gesture failed", functionName);
+        DisposeArkUIGesture(gesture);
+        return FFI_ERROR_CODE;
+    }
+    nativeGesture->SetArkUIGesture(gesture);
+    return nativeGesture->GetID();
+}
+
+int64_t CreateNativeGestureGroup(ArkUIGesture* gesture, const char* functionName)
+{
+    if (!gesture) {
+        LOGE("%{public}s: create gesture group failed", functionName);
+        return FFI_ERROR_CODE;
+    }
+    auto nativeGestureGroup = FFIData::Create<NativeGestureGroup>();
+    if (!nativeGestureGroup) {
+        LOGE("%{public}s: create native gesture group failed", functionName);
+        DisposeArkUIGesture(gesture);
+        return FFI_ERROR_CODE;
+    }
+    nativeGestureGroup->SetArkUIGesture(gesture);
+    return nativeGestureGroup->GetID();
+}
+
+ArkUIGesture* GetArkUIGestureFromHandler(int64_t id, const char* functionName)
+{
+    auto nativeGesture = FFIData::GetData<NativeGesture>(id);
+    if (nativeGesture) {
+        auto gesture = nativeGesture->GetArkUIGesture();
+        if (!gesture) {
+            LOGE("%{public}s: native gesture is null", functionName);
+        }
+        return gesture;
+    }
+
+    auto nativeGestureGroup = FFIData::GetData<NativeGestureGroup>(id);
+    if (nativeGestureGroup) {
+        auto gesture = nativeGestureGroup->GetArkUIGesture();
+        if (!gesture) {
+            LOGE("%{public}s: native gesture group is null", functionName);
+        }
+        return gesture;
+    }
+
+    LOGE("%{public}s: invalid gesture handler id", functionName);
+    return nullptr;
+}
+
+ArkUIGesture* GetArkUIGestureFromGroupHandler(int64_t id, const char* functionName)
+{
+    auto nativeGestureGroup = FFIData::GetData<NativeGestureGroup>(id);
+    if (!nativeGestureGroup) {
+        LOGE("%{public}s: invalid gesture group handler id", functionName);
+        return nullptr;
+    }
+    auto gesture = nativeGestureGroup->GetArkUIGesture();
+    if (!gesture) {
+        LOGE("%{public}s: native gesture group is null", functionName);
+    }
+    return gesture;
+}
+
+NG::Gesture* GetGestureFromHandler(int64_t id, const char* functionName)
+{
+    auto gesture = reinterpret_cast<NG::Gesture*>(GetArkUIGestureFromHandler(id, functionName));
+    if (!gesture) {
+        LOGE("%{public}s: gesture is null", functionName);
+    }
+    return gesture;
+}
+
+void SetGestureHandlerEvent(
+    int64_t id, void (*onActionCallback)(CJGestureEventV2), GestureEventType action, const char* functionName)
+{
+    if (!onActionCallback) {
+        LOGE("%{public}s: callback is null", functionName);
+        return;
+    }
+    auto gesture = GetGestureFromHandler(id, functionName);
+    if (!gesture) {
+        return;
+    }
+
+    auto eventFunc = FormatGestureEvenFunctionV2(onActionCallback);
+    auto onActionFunc = [eventFunc](GestureEvent& info) { eventFunc(info); };
+    switch (action) {
+        case GestureEventType::ACTION:
+            gesture->SetOnActionId(onActionFunc);
+            break;
+        case GestureEventType::START:
+            gesture->SetOnActionStartId(onActionFunc);
+            break;
+        case GestureEventType::UPDATE:
+            gesture->SetOnActionUpdateId(onActionFunc);
+            break;
+        case GestureEventType::END:
+            gesture->SetOnActionEndId(onActionFunc);
+            break;
+        default:
+            LOGW("%{public}s: Unknown gesture action %{public}d", functionName, static_cast<int32_t>(action));
+            break;
+    }
+}
+
+void SetGestureHandlerCancelEvent(int64_t id, void (*onCancel)(), const char* functionName)
+{
+    if (!onCancel) {
+        LOGE("%{public}s: callback is null", functionName);
+        return;
+    }
+    auto gesture = GetGestureFromHandler(id, functionName);
+    if (!gesture) {
+        return;
+    }
+    auto eventFunc = FormatGestureEvenFunction(onCancel);
+    gesture->SetOnActionCancelId([eventFunc]() {
+        auto info = GestureEvent();
+        eventFunc(info);
+    });
+}
+
+void SetGestureToFrameNode(
+    int64_t elemId, ArkUIGesture* gesture, int32_t priority, int32_t mask, const char* functionName)
+{
+    auto frameNode = GetFrameNodeById(elemId, functionName);
+    if (!frameNode || !gesture) {
+        return;
+    }
+    auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+    if (!gestureHub) {
+        LOGE("%{public}s: gesture hub is null", functionName);
+        return;
+    }
+    auto gesturePtr = Referenced::Claim(reinterpret_cast<NG::Gesture*>(gesture));
+
+    GesturePriority gesturePriority = GesturePriority::Low;
+    if (priority > static_cast<int32_t>(GesturePriority::Begin) &&
+        priority < static_cast<int32_t>(GesturePriority::End)) {
+        gesturePriority = static_cast<GesturePriority>(priority);
+    }
+    gesturePtr->SetPriority(gesturePriority);
+
+    GestureMask gestureMask = GestureMask::Normal;
+    if (mask > static_cast<int32_t>(GestureMask::Begin) && mask < static_cast<int32_t>(GestureMask::End)) {
+        gestureMask = static_cast<GestureMask>(mask);
+    }
+    gesturePtr->SetGestureMask(gestureMask);
+    gestureHub->AttachGesture(gesturePtr);
 }
 
 } // namespace
@@ -590,17 +784,110 @@ void FfiOHOSAceFrameworkPanGestureOptionsSetDistance(int64_t selfID, double dist
     }
 }
 
-void FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin(int32_t (*callback)(CJGestureInfo, CJBaseGestureEvent))
+int64_t FfiOHOSAceFrameworkTapGestureHandlerCtor(int32_t count, int32_t fingers)
 {
+    auto gesture = AceType::MakeRefPtr<NG::TapGesture>(count, fingers, DEFAULT_TAP_DISTANCE);
+    return CreateNativeGesture(CreateArkUIGesture(gesture), __func__);
+}
+
+int64_t FfiOHOSAceFrameworkLongPressGestureHandlerCtor(int32_t fingers, bool repeat, int32_t duration)
+{
+    auto gesture = AceType::MakeRefPtr<NG::LongPressGesture>(fingers, repeat, duration);
+    return CreateNativeGesture(CreateArkUIGesture(gesture), __func__);
+}
+
+int64_t FfiOHOSAceFrameworkPinchGestureHandlerCtor(int32_t fingers, double distance)
+{
+    auto gesture = AceType::MakeRefPtr<NG::PinchGesture>(fingers, distance);
+    return CreateNativeGesture(CreateArkUIGesture(gesture), __func__);
+}
+
+int64_t FfiOHOSAceFrameworkSwipeGestureHandlerCtor(int32_t fingers, uint32_t direction, double speed)
+{
+    SwipeDirection swipeDirection { SwipeDirection::NONE };
+    switch (direction) {
+        case ArkUI_SWIPE_GESTURE_DIRECTION_HORIZONTAL:
+            swipeDirection.type = SwipeDirection::HORIZONTAL;
+            break;
+        case ArkUI_SWIPE_GESTURE_DIRECTION_VERTICAL:
+            swipeDirection.type = SwipeDirection::VERTICAL;
+            break;
+        case ArkUI_SWIPE_GESTURE_DIRECTION_ALL:
+            swipeDirection.type = SwipeDirection::ALL;
+            break;
+        case ArkUI_SWIPE_GESTURE_DIRECTION_NONE:
+        default:
+            swipeDirection.type = SwipeDirection::NONE;
+            break;
+    }
+    auto gesture = AceType::MakeRefPtr<NG::SwipeGesture>(fingers, swipeDirection, speed);
+    return CreateNativeGesture(CreateArkUIGesture(gesture), __func__);
+}
+
+int64_t FfiOHOSAceFrameworkRotationGestureHandlerCtor(int32_t fingers, double angle)
+{
+    auto gesture = AceType::MakeRefPtr<NG::RotationGesture>(fingers, angle);
+    return CreateNativeGesture(CreateArkUIGesture(gesture), __func__);
+}
+
+int64_t FfiOHOSAceFrameworkPanGestureHandlerCtor(int32_t fingers, uint32_t direction, double distance)
+{
+    PanDirection panDirection;
+    panDirection.type = direction;
+    auto gesture = AceType::MakeRefPtr<NG::PanGesture>(fingers, panDirection, distance);
+    return CreateNativeGesture(CreateArkUIGesture(gesture), __func__);
+}
+
+int64_t FfiOHOSAceFrameworkGestureGroupHandlerCtor(int32_t mode, VectorInt64Handle vectorHandle)
+{
+    if (!Utils::CheckParamsValid(mode, GROUP_GESTURE_MODE.size())) {
+        LOGE("FfiOHOSAceFrameworkGestureGroupHandlerCtor: invalid value for gesture group mode");
+        return FFI_ERROR_CODE;
+    }
+    auto group = AceType::MakeRefPtr<NG::GestureGroup>(GROUP_GESTURE_MODE[mode]);
+    auto groupGesture = CreateArkUIGesture(group);
+    if (!groupGesture) {
+        LOGE("FfiOHOSAceFrameworkGestureGroupHandlerCtor: create group gesture failed");
+        return FFI_ERROR_CODE;
+    }
+    auto nativeGroupId = CreateNativeGestureGroup(groupGesture, __func__);
+    if (nativeGroupId == FFI_ERROR_CODE) {
+        return FFI_ERROR_CODE;
+    }
+
+    auto children = reinterpret_cast<std::vector<int64_t>*>(vectorHandle);
+    if (!children) {
+        return nativeGroupId;
+    }
+    for (auto childId : *children) {
+        auto childGesture = GetArkUIGestureFromHandler(childId, __func__);
+        if (!childGesture) {
+            continue;
+        }
+        group->AddGesture(Referenced::Claim(reinterpret_cast<NG::Gesture*>(childGesture)));
+    }
+    return nativeGroupId;
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin(int64_t callback)
+{
+    if (callback == 0) {
+        LOGE("FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin: callback is null");
+        return;
+    }
+    auto callbackFunc = reinterpret_cast<int32_t (*)(CJGestureInfo, CJBaseGestureEvent)>(callback);
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onGestureJudgeFunc = [ffiCallback = CJLambda::Create(callback), node = frameNode](
+    auto onGestureJudgeFunc = [ffiCallback = CJLambda::Create(callbackFunc), node = frameNode](
                                   const RefPtr<NG::GestureInfo>& gestureInfo,
                                   const std::shared_ptr<BaseGestureEvent>& info) -> GestureJudgeResult {
-        CJGestureInfo cjGestureInfo;
-        CJBaseGestureEvent baseGestureEvent;
-        if (gestureInfo->GetTag()) {
-            cjGestureInfo.tag = gestureInfo->GetTag().value().c_str();
+        CJGestureInfo cjGestureInfo {};
+        CJBaseGestureEvent baseGestureEvent {};
+        std::string gestureTag;
+        auto tag = gestureInfo->GetTag();
+        if (tag.has_value()) {
+            gestureTag = tag.value();
         }
+        cjGestureInfo.tag = gestureTag.c_str();
         cjGestureInfo.type = static_cast<int32_t>(gestureInfo->GetType());
         cjGestureInfo.isSystemGesture = gestureInfo->IsSystemGesture();
 
@@ -627,5 +914,103 @@ void FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin(int32_t (*callback)(C
         return static_cast<GestureJudgeResult>(result);
     };
     ViewAbstractModel::GetInstance()->SetOnGestureJudgeBegin(std::move(onGestureJudgeFunc));
+}
+
+void FfiOHOSAceFrameworkGestureHandlerSetTag(int64_t id, const char* tag)
+{
+    if (!tag) {
+        LOGE("FfiOHOSAceFrameworkGestureHandlerSetTag: tag is null");
+        return;
+    }
+    auto gesture = GetGestureFromHandler(id, __func__);
+    if (!gesture) {
+        return;
+    }
+    gesture->SetTag(tag);
+}
+
+void FfiOHOSAceFrameworkGestureGroupHandlerSetOnCancel(int64_t id, int64_t callback)
+{
+    SetGestureHandlerCancelEvent(id, reinterpret_cast<void (*)()>(callback), __func__);
+}
+
+void FfiOHOSAceFrameworkGestureHandlerSetOnAction(int64_t id, int64_t callback)
+{
+    SetGestureHandlerEvent(id, reinterpret_cast<void (*)(CJGestureEventV2)>(callback), GestureEventType::ACTION,
+        __func__);
+}
+
+void FfiOHOSAceFrameworkGestureHandlerSetOnActionStart(int64_t id, int64_t callback)
+{
+    SetGestureHandlerEvent(id, reinterpret_cast<void (*)(CJGestureEventV2)>(callback), GestureEventType::START,
+        __func__);
+}
+
+void FfiOHOSAceFrameworkGestureHandlerSetOnActionUpdate(int64_t id, int64_t callback)
+{
+    SetGestureHandlerEvent(id, reinterpret_cast<void (*)(CJGestureEventV2)>(callback), GestureEventType::UPDATE,
+        __func__);
+}
+
+void FfiOHOSAceFrameworkGestureHandlerSetOnActionEnd(int64_t id, int64_t callback)
+{
+    SetGestureHandlerEvent(id, reinterpret_cast<void (*)(CJGestureEventV2)>(callback), GestureEventType::END,
+        __func__);
+}
+
+void FfiOHOSAceFrameworkGestureHandlerSetOnActionCancel(int64_t id, int64_t callback)
+{
+    SetGestureHandlerCancelEvent(id, reinterpret_cast<void (*)()>(callback), __func__);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetGestureHandler(int64_t elemId, int64_t gestureId, int32_t priority, int32_t mask)
+{
+    auto gesture = GetArkUIGestureFromHandler(gestureId, __func__);
+    if (!gesture) {
+        return;
+    }
+    SetGestureToFrameNode(elemId, gesture, priority, mask, __func__);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetGestureGroupHandler(
+    int64_t elemId, int64_t gestureId, int32_t priority, int32_t mask)
+{
+    auto gesture = GetArkUIGestureFromGroupHandler(gestureId, __func__);
+    if (!gesture) {
+        return;
+    }
+    SetGestureToFrameNode(elemId, gesture, priority, mask, __func__);
+}
+
+void FfiOHOSAceFrameworkViewAbstractClearGestureHandlers(int64_t elemId)
+{
+    auto frameNode = GetFrameNodeById(elemId, __func__);
+    if (!frameNode) {
+        return;
+    }
+    auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+    if (!gestureHub) {
+        LOGE("FfiOHOSAceFrameworkViewAbstractClearGestureHandlers: gesture hub is null");
+        return;
+    }
+    gestureHub->ClearModifierGesture();
+}
+
+void FfiOHOSAceFrameworkViewAbstractRemoveGestureHandlerByTag(int64_t elemId, const char* tag)
+{
+    if (!tag) {
+        LOGE("FfiOHOSAceFrameworkViewAbstractRemoveGestureHandlerByTag: tag is null");
+        return;
+    }
+    auto frameNode = GetFrameNodeById(elemId, __func__);
+    if (!frameNode) {
+        return;
+    }
+    auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+    if (!gestureHub) {
+        LOGE("FfiOHOSAceFrameworkViewAbstractRemoveGestureHandlerByTag: gesture hub is null");
+        return;
+    }
+    gestureHub->RemoveGesturesByTag(tag);
 }
 }

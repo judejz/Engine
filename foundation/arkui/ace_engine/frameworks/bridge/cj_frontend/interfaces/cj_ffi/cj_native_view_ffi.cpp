@@ -17,6 +17,7 @@
 
 #include <cinttypes>
 
+#include "cj_lambda.h"
 #include "bridge/cj_frontend/cppview/native_view.h"
 #include "ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
@@ -225,5 +226,28 @@ void FFICJVectorCJInt64Delete(VectorCJInt64Handle vec)
 {
     auto actualVec = reinterpret_cast<std::vector<int64_t>*>(vec);
     delete actualVec;
+}
+
+void FfiOHOSAceFrameworkNativeViewCreateRecycle(
+    int64_t nativeViewId, bool isRecycling, const char* name, void (*callback)())
+{
+    auto view = FFIData::GetData<NativeView>(nativeViewId);
+    if (!view) {
+        LOGE("FfiOHOSAceFrameworkNativeViewCreateRecycle fail, no NativeView of %{public}" PRId64, nativeViewId);
+        return;
+    }
+    auto func = CJLambda::Create(callback);
+    NativeView::CreateRecycle(view, isRecycling, name, std::move(func));
+}
+
+void FfiOHOSAceFrameworkNativeViewResetRecycleCustomNode(int64_t nativeViewId)
+{
+    auto view = FFIData::GetData<NativeView>(nativeViewId);
+    if (!view) {
+        LOGE("FfiOHOSAceFrameworkNativeViewResetRecycleCustomNode fail, no NativeView of %{public}" PRId64,
+            nativeViewId);
+        return;
+    }
+    view->ResetRecycleCustomNode();
 }
 }
