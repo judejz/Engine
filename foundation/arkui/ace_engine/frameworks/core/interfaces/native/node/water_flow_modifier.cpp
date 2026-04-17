@@ -14,6 +14,7 @@
  */
 #include "core/interfaces/native/node/water_flow_modifier.h"
 
+#include "base/utils/utils.h"
 #include "interfaces/native/node/node_model.h"
 #include "interfaces/native/node/waterflow_section_option.h"
 
@@ -485,9 +486,9 @@ void ResetWaterFlowSectionOptions(ArkUINodeHandle node)
     WaterFlowModelNG::ResetSections(frameNode);
 }
 
-ArkUI_WaterFlowSectionOption GetWaterFlowSectionOptions(ArkUINodeHandle node)
+Keels_ArkUI_WaterFlowSectionOption GetWaterFlowSectionOptions(ArkUINodeHandle node)
 {
-    ArkUI_WaterFlowSectionOption option;
+    Keels_ArkUI_WaterFlowSectionOption option;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, option);
     auto newSection = WaterFlowModelNG::GetOrCreateWaterFlowSections(frameNode)->GetSectionInfo();
