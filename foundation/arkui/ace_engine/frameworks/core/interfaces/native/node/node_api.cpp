@@ -164,6 +164,13 @@ int CheckEvent(ArkUINodeEvent* event)
 
 static EventReceiver globalEventReceiver = nullptr;
 
+void SendArkUISyncEvent(ArkUINodeEvent* event)
+{
+    if (globalEventReceiver) {
+        globalEventReceiver(event);
+    }
+}
+
 void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
     if (globalEventReceiver) {
@@ -2252,6 +2259,11 @@ const ArkUIFullNodeAPI* GetArkUIFullNodeAPI()
 void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
     Keels::Ace::NG::NodeEvent::SendArkUIAsyncEvent(event);
+}
+
+void SendArkUISyncEvent(ArkUINodeEvent* event)
+{
+    Keels::Ace::NG::NodeEvent::SendArkUISyncEvent(event);
 }
 
 void SendArkUIAsyncCustomEvent(ArkUICustomNodeEvent* event)

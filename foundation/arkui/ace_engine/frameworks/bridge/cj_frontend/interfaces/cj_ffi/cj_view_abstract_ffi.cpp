@@ -23,11 +23,13 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_pixel_unit_convert_ffi.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/container.h"
+#include "core/components/common/properties/border_image.h"
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include "core/pipeline/pipeline_base.h"
 #include "core/components_ng/pattern/overlay/modal_style.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
@@ -49,6 +51,8 @@ constexpr int SHEET_HEIGHT_LARGE = 1;
 constexpr int SHEET_HEIGHT_FITCONTENT = 2;
 constexpr uint32_t COLOR_ALPHA_OFFSET = 24;
 constexpr uint32_t COLOR_ALPHA_VALUE = 0xFF000000;
+constexpr float DEFAULT_SCALE_LIGHT = 0.9f;
+constexpr float DEFAULT_SCALE_MIDDLE_OR_HEAVY = 0.95f;
 constexpr Dimension ARROW_ZERO_PERCENT_VALUE = 0.0_pct;
 constexpr Dimension ARROW_HALF_PERCENT_VALUE = 0.5_pct;
 constexpr Dimension ARROW_FULL_PERCENT_VALUE = 1.0_pct;
@@ -97,6 +101,8 @@ const std::vector<RenderFit> RENDERFITS = { RenderFit::CENTER, RenderFit::TOP, R
     RenderFit::RESIZE_CONTAIN_BOTTOM_RIGHT, RenderFit::RESIZE_COVER, RenderFit::RESIZE_COVER_TOP_LEFT,
     RenderFit::RESIZE_COVER_BOTTOM_RIGHT };
 
+const std::vector<PixelRoundCalcPolicy> PIXEL_ROUND_CALC_POLICIES = { PixelRoundCalcPolicy::NO_FORCE_ROUND,
+    PixelRoundCalcPolicy::FORCE_CEIL, PixelRoundCalcPolicy::FORCE_FLOOR };
 // Regex for match the placeholder.
 const std::regex RESOURCE_APP_STRING_PLACEHOLDER(R"(\%((\d+)(\$)){0,1}([dsf]))", std::regex::icase);
 
@@ -371,6 +377,44 @@ void ReplaceHolder(std::string& originStr, const std::string& param)
         end = originStr.end();
     }
 }
+
+void ParseBorderImageParam(RefPtr<BorderImage>& borderImage, uint8_t& bitset, CBorderImageOption& option)
+{
+    borderImage->SetEdgeOutset(
+        BorderImageDirection::LEFT, Dimension(option.outset.left, static_cast<DimensionUnit>(option.outset.leftUnit)));
+    borderImage->SetEdgeOutset(BorderImageDirection::RIGHT,
+        Dimension(option.outset.right, static_cast<DimensionUnit>(option.outset.rightUnit)));
+    borderImage->SetEdgeOutset(
+        BorderImageDirection::TOP, Dimension(option.outset.top, static_cast<DimensionUnit>(option.outset.topUnit)));
+    borderImage->SetEdgeOutset(BorderImageDirection::BOTTOM,
+        Dimension(option.outset.bottom, static_cast<DimensionUnit>(option.outset.bottomUnit)));
+    bitset |= BorderImage::OUTSET_BIT;
+
+    borderImage->SetEdgeWidth(
+        BorderImageDirection::LEFT, Dimension(option.width.left, static_cast<DimensionUnit>(option.width.leftUnit)));
+    borderImage->SetEdgeWidth(
+        BorderImageDirection::RIGHT, Dimension(option.width.right, static_cast<DimensionUnit>(option.width.rightUnit)));
+    borderImage->SetEdgeWidth(
+        BorderImageDirection::TOP, Dimension(option.width.top, static_cast<DimensionUnit>(option.width.topUnit)));
+    borderImage->SetEdgeWidth(BorderImageDirection::BOTTOM,
+        Dimension(option.width.bottom, static_cast<DimensionUnit>(option.width.bottomUnit)));
+    bitset |= BorderImage::WIDTH_BIT;
+
+    borderImage->SetEdgeSlice(
+        BorderImageDirection::LEFT, Dimension(option.slice.left, static_cast<DimensionUnit>(option.slice.leftUnit)));
+    borderImage->SetEdgeSlice(
+        BorderImageDirection::RIGHT, Dimension(option.slice.right, static_cast<DimensionUnit>(option.slice.rightUnit)));
+    borderImage->SetEdgeSlice(
+        BorderImageDirection::TOP, Dimension(option.slice.top, static_cast<DimensionUnit>(option.slice.topUnit)));
+    borderImage->SetEdgeSlice(
+        BorderImageDirection::BOTTOM, Dimension(option.slice.bottom, static_cast<DimensionUnit>(option.slice.bottomUnit)));
+    bitset |= BorderImage::SLICE_BIT;
+
+    borderImage->SetRepeatMode(static_cast<BorderImageRepeat>(option.repeat));
+    bitset |= BorderImage::REPEAT_BIT;
+    borderImage->SetNeedFillCenter(option.fill);
+}
+
 } // namespace
 
 extern "C" {
@@ -461,6 +505,78 @@ void FfiOHOSAceFrameworkViewAbstractSetLayoutPriority(int32_t value)
 void FfiOHOSAceFrameworkViewAbstractSetLayoutWeight(int32_t value)
 {
     ViewAbstractModel::GetInstance()->SetLayoutWeight(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetPixelRound(CJPixelRoundPolicy cjValue)
+{
+    uint16_t value = 0;
+    int32_t startValue = cjValue.start;
+    if (Utils::CheckParamsValid(startValue, PIXEL_ROUND_CALC_POLICIES.size())) {
+        if (PixelRoundCalcPolicy::FORCE_CEIL == static_cast<PixelRoundCalcPolicy>(startValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_CEIL_START);
+        } else if (PixelRoundCalcPolicy::FORCE_FLOOR == static_cast<PixelRoundCalcPolicy>(startValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_FLOOR_START);
+        } else if (PixelRoundCalcPolicy::NO_FORCE_ROUND == static_cast<PixelRoundCalcPolicy>(startValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::NO_FORCE_ROUND_START);
+        }
+    }
+
+
+    int32_t topValue = cjValue.top;
+    if (Utils::CheckParamsValid(topValue, PIXEL_ROUND_CALC_POLICIES.size())) {
+        if (PixelRoundCalcPolicy::FORCE_CEIL == static_cast<PixelRoundCalcPolicy>(topValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_CEIL_TOP);
+        } else if (PixelRoundCalcPolicy::FORCE_FLOOR == static_cast<PixelRoundCalcPolicy>(topValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_FLOOR_TOP);
+        } else if (PixelRoundCalcPolicy::NO_FORCE_ROUND == static_cast<PixelRoundCalcPolicy>(topValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::NO_FORCE_ROUND_TOP);
+        }
+    }
+
+    int32_t endValue = cjValue.end;
+    if (Utils::CheckParamsValid(endValue, PIXEL_ROUND_CALC_POLICIES.size())) {
+        if (PixelRoundCalcPolicy::FORCE_CEIL == static_cast<PixelRoundCalcPolicy>(endValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_CEIL_END);
+        } else if (PixelRoundCalcPolicy::FORCE_FLOOR == static_cast<PixelRoundCalcPolicy>(endValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_FLOOR_END);
+        } else if (PixelRoundCalcPolicy::NO_FORCE_ROUND == static_cast<PixelRoundCalcPolicy>(endValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::NO_FORCE_ROUND_END);
+        }
+    }
+
+    int32_t bottomValue = cjValue.bottom;
+    if (Utils::CheckParamsValid(bottomValue, PIXEL_ROUND_CALC_POLICIES.size())) {
+        if (PixelRoundCalcPolicy::FORCE_CEIL == static_cast<PixelRoundCalcPolicy>(bottomValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_CEIL_BOTTOM);
+        } else if (PixelRoundCalcPolicy::FORCE_FLOOR == static_cast<PixelRoundCalcPolicy>(bottomValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::FORCE_FLOOR_BOTTOM);
+        } else if (PixelRoundCalcPolicy::NO_FORCE_ROUND == static_cast<PixelRoundCalcPolicy>(bottomValue)) {
+            value |= static_cast<uint16_t>(PixelRoundPolicy::NO_FORCE_ROUND_BOTTOM);
+        }
+    }
+
+    ViewAbstractModel::GetInstance()->SetPixelRound(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetMotionBlur(CJMotionBlurOptions value)
+{
+    MotionBlurOption option;
+    double radius = value.radius;
+    double x = value.anchor.x;
+    double y = value.anchor.y;
+    if (radius < 0.0) {
+        radius = 0.0;
+    }
+    if (x < 0.0) {
+        x = 0.0;
+    }
+    if (y < 0.0) {
+        y = 0.0;
+    }
+    option.radius = radius;
+    option.anchor.x = std::clamp(x, 0.0, 1.0);
+    option.anchor.y = std::clamp(y, 0.0, 1.0);
+    ViewAbstractModel::GetInstance()->SetMotionBlur(option);
 }
 
 void FfiOHOSAceFrameworkViewAbstractSetBorder(CJBorder params)
@@ -713,33 +829,33 @@ void FfiOHOSAceFrameworkViewAbstractSetBackgroundImagePositionAlign(int32_t alig
     ViewAbstractModel::GetInstance()->SetBackgroundImagePosition(bgImgPosition);
 }
 
-// void FfiOHOSAceFrameworkViewAbstractSetBackgroundImagePositionXY(double x, int32_t xUnit, double y, int32_t yUnit)
-// {
-//     Dimension xDime(x, static_cast<DimensionUnit>(xUnit));
-//     Dimension yDime(y, static_cast<DimensionUnit>(yUnit));
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundImagePositionXY(double x, int32_t xUnit, double y, int32_t yUnit)
+{
+    Dimension xDime(x, static_cast<DimensionUnit>(xUnit));
+    Dimension yDime(y, static_cast<DimensionUnit>(yUnit));
 
-//     BackgroundImagePosition bgImgPosition;
+    BackgroundImagePosition bgImgPosition;
 
-//     DimensionUnit typeX = xDime.Unit();
-//     DimensionUnit typeY = yDime.Unit();
-//     double valueX = xDime.ConvertToPx();
-//     double valueY = yDime.ConvertToPx();
-//     if (xDime.Unit() == DimensionUnit::LPX) {
-//         valueX = FfiOHOSAceFrameworkLpx2Px(xDime.Value());
-//     }
-//     if (yDime.Unit() == DimensionUnit::LPX) {
-//         valueY = FfiOHOSAceFrameworkLpx2Px(yDime.Value());
-//     }
-//     if (xDime.Unit() == DimensionUnit::PERCENT) {
-//         valueX = xDime.Value();
-//     }
-//     if (yDime.Unit() == DimensionUnit::PERCENT) {
-//         valueY = yDime.Value();
-//     }
-//     UpdateBackgroundImagePosition(typeX, typeY, valueX, valueY, bgImgPosition);
+    DimensionUnit typeX = xDime.Unit();
+    DimensionUnit typeY = yDime.Unit();
+    double valueX = xDime.ConvertToPx();
+    double valueY = yDime.ConvertToPx();
+    if (xDime.Unit() == DimensionUnit::LPX) {
+        valueX = FfiOHOSAceFrameworkLpx2Px(xDime.Value());
+    }
+    if (yDime.Unit() == DimensionUnit::LPX) {
+        valueY = FfiOHOSAceFrameworkLpx2Px(yDime.Value());
+    }
+    if (xDime.Unit() == DimensionUnit::PERCENT) {
+        valueX = xDime.Value();
+    }
+    if (yDime.Unit() == DimensionUnit::PERCENT) {
+        valueY = yDime.Value();
+    }
+    UpdateBackgroundImagePosition(typeX, typeY, valueX, valueY, bgImgPosition);
 
-//     ViewAbstractModel::GetInstance()->SetBackgroundImagePosition(bgImgPosition);
-// }
+    ViewAbstractModel::GetInstance()->SetBackgroundImagePosition(bgImgPosition);
+}
 
 void FfiOHOSAceFrameworkViewAbstractSetScale(CJSetScale value)
 {
@@ -826,8 +942,23 @@ void FfiOHOSAceFrameworkViewAbstractSetTransition()
 void FfiOHOSAceFrameworkViewAbstractTransition(int64_t id)
 {
     auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(id);
+    if (nativeTransitionEffect == nullptr) {
+        return;
+    }
     auto chainedEffect = nativeTransitionEffect->effect;
     ViewAbstractModel::GetInstance()->SetChainedTransition(chainedEffect);
+}
+
+void FfiOHOSAceFrameworkViewAbstractTransitionWithBack(int64_t id, void (*onFinish)(bool transitionIn))
+{
+    auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(id);
+    if (nativeTransitionEffect == nullptr) {
+        return;
+    }
+    auto chainedEffect = nativeTransitionEffect->effect;
+    auto lambda = CJLambda::Create(onFinish);
+    auto finishCallback = [lambda](bool isTransitionIn) { lambda(isTransitionIn); };
+    ViewAbstractModel::GetInstance()->SetChainedTransition(chainedEffect, std::move(finishCallback));
 }
 
 void FfiOHOSAceFrameworkViewAbstractSetTransform(int64_t id)
@@ -936,6 +1067,14 @@ void FfiOHOSAceFrameworkViewAbstractSetAlignRules(CJAlignRuleOption option)
     ViewAbstractModel::GetInstance()->SetBias(biasPair);
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetChainMode(CJChainInfo option)
+{
+    ChainInfo chainInfo;
+    chainInfo.direction = static_cast<LineDirection>(option.direction);
+    chainInfo.style = static_cast<ChainStyle>(option.style);
+    ViewAbstractModel::GetInstance()->SetChainStyle(chainInfo);
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetEnabled(bool value)
 {
     ViewAbstractModel::GetInstance()->SetEnabled(value);
@@ -1015,6 +1154,31 @@ void FfiOHOSAceFrameworkViewAbstractSetColorBlend(uint32_t color)
     ViewAbstractModel::GetInstance()->SetColorBlend(Color(color));
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetLinearGradientBlur(
+    double radius, int32_t direction, VectorFloat64Ptr blurVec, VectorFloat64Ptr positionVec)
+{
+    std::vector<std::pair<float, float>> fractionStops;
+    const auto& blurVector = *reinterpret_cast<std::vector<double>*>(blurVec);
+    const auto& positionVector = *reinterpret_cast<std::vector<double>*>(positionVec);
+    if (blurVector.size() <= 1 || positionVector.size() < blurVector.size()) {
+        return;
+    }
+    float tmpPos = -1.0f;
+    for (size_t i = 0; i < blurVector.size(); i++) {
+        std::pair<float, float> fractionStop;
+        fractionStop.first = static_cast<float>(std::clamp(blurVector[i], 0.0, 1.0));
+        fractionStop.second = static_cast<float>(std::clamp(positionVector[i], 0.0, 1.0));
+        if (fractionStop.second <= tmpPos) {
+            return;
+        }
+        tmpPos = fractionStop.second;
+        fractionStops.push_back(fractionStop);
+    }
+    CalcDimension dimensionRadius(static_cast<float>(radius), DimensionUnit::PX);
+    NG::LinearGradientBlurPara blurPara(dimensionRadius, fractionStops, static_cast<NG::GradientDirection>(direction));
+    ViewAbstractModel::GetInstance()->SetLinearGradientBlur(blurPara);
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetBackdropBlur(double value)
 {
     Dimension radius(value, DimensionUnit::PX);
@@ -1092,6 +1256,19 @@ void FfiOHOSAceFrameworkViewAbstractSetInvert(double value)
     ViewAbstractModel::GetInstance()->SetInvert(invert);
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetInvertWithOptions(
+    double low, double high, double threshold, double thresholdRange)
+{
+    InvertVariant invert = 0.0f;
+    InvertOption option;
+    option.low_ = std::clamp(low, 0.0, 1.0);
+    option.high_ = std::clamp(high, 0.0, 1.0);
+    option.threshold_ = std::clamp(threshold, 0.0, 1.0);
+    option.thresholdRange_ = std::clamp(thresholdRange, 0.0, 1.0);
+    invert = option;
+    ViewAbstractModel::GetInstance()->SetInvert(invert);
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetSepia(double value)
 {
     Dimension dValue(value, DimensionUnit::VP);
@@ -1108,6 +1285,198 @@ void FfiOHOSAceFrameworkViewAbstractSetHueRotate(float deg)
         deg += ROUND_UNIT;
     }
     ViewAbstractModel::GetInstance()->SetHueRotate(deg);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetUseShadowBatching(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetUseShadowBatching(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBlendMode(int32_t value, int32_t type)
+{
+    BlendMode blendMode = BlendMode::NONE;
+    BlendApplyType blendApplyType = BlendApplyType::FAST;
+    constexpr int backwardCompatMagicNumberOffscreen = 1000;
+    constexpr int backwardCompatSourceInNumberOffscreen = 2000;
+    constexpr int backwardCompatDestinationInNumberOffscreen = 3000;
+    constexpr int backwardCompatMagicNumberSrcIn = 5000;
+
+    if (value >= 0 && value < static_cast<int>(BlendMode::MAX)) {
+        blendMode = static_cast<BlendMode>(value);
+    } else if (value == backwardCompatMagicNumberOffscreen) {
+        blendMode = BlendMode::SRC_OVER;
+        blendApplyType = BlendApplyType::OFFSCREEN;
+    } else if (value == backwardCompatSourceInNumberOffscreen) {
+        blendMode = BlendMode::SRC_IN;
+        blendApplyType = BlendApplyType::OFFSCREEN;
+    } else if (value == backwardCompatDestinationInNumberOffscreen) {
+        blendMode = BlendMode::DST_IN;
+        blendApplyType = BlendApplyType::OFFSCREEN;
+    } else if (value == backwardCompatMagicNumberSrcIn) {
+        blendMode = BlendMode::BACK_COMPAT_SOURCE_IN;
+    }
+    blendApplyType = static_cast<BlendApplyType>(type);
+    ViewAbstractModel::GetInstance()->SetBlendMode(blendMode);
+    ViewAbstractModel::GetInstance()->SetBlendApplyType(blendApplyType);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetSphericalEffect(double value)
+{
+    ViewAbstractModel::GetInstance()->SetSphericalEffect(std::clamp(value, 0.0, 1.0));
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetLightUpEffect(double value)
+{
+    ViewAbstractModel::GetInstance()->SetLightUpEffect(std::clamp(value, 0.0, 1.0));
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetRenderGroup(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetRenderGroup(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetSystemBarEffect()
+{
+    ViewAbstractModel::GetInstance()->SetSystemBarEffect(true);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetPixelStretchEffect(CJEdge params)
+{
+    Dimension top(params.top, static_cast<DimensionUnit>(params.topUnit));
+    Dimension right(params.right, static_cast<DimensionUnit>(params.rightUnit));
+    Dimension bottom(params.bottom, static_cast<DimensionUnit>(params.bottomUnit));
+    Dimension left(params.left, static_cast<DimensionUnit>(params.leftUnit));
+
+    PixStretchEffectOption option;
+    if ((left.IsNonNegative() && top.IsNonNegative() && right.IsNonNegative() && bottom.IsNonNegative()) ||
+        (left.IsNonPositive() && top.IsNonPositive() && right.IsNonPositive() && bottom.IsNonPositive())) {
+        option.top = top;
+        option.right = right;
+        option.bottom = bottom;
+        option.left = left;
+    } else {
+        option.ResetValue();
+    }
+    ViewAbstractModel::GetInstance()->SetPixelStretchEffect(option);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetFreeze(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetFreeze(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineStyle(int32_t style)
+{
+    if (!Utils::CheckParamsValid(style, BORDER_STYLES.size())) {
+        LOGE("invalid value for outline style");
+        return;
+    }
+    ViewAbstractModel::GetInstance()->SetOuterBorderStyle(BORDER_STYLES[style]);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineStyles(
+    int32_t styleTop, int32_t styleRight, int32_t styleBottom, int32_t styleLeft)
+{
+    if (!Utils::CheckParamsValid(styleTop, BORDER_STYLES.size()) ||
+        !Utils::CheckParamsValid(styleRight, BORDER_STYLES.size()) ||
+        !Utils::CheckParamsValid(styleBottom, BORDER_STYLES.size()) ||
+        !Utils::CheckParamsValid(styleLeft, BORDER_STYLES.size())) {
+        LOGE("invalid value for outline styles");
+        return;
+    }
+    ViewAbstractModel::GetInstance()->SetOuterBorderStyle(
+        BORDER_STYLES[styleLeft], BORDER_STYLES[styleRight], BORDER_STYLES[styleTop], BORDER_STYLES[styleBottom]);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineWidth(double width, int32_t unit)
+{
+    Dimension value(width, static_cast<DimensionUnit>(unit));
+    CalcDimension outlineWidth = CalcDimension(value);
+    if (!outlineWidth.IsNegative() && outlineWidth.Unit() != DimensionUnit::PERCENT) {
+        ViewAbstractModel::GetInstance()->SetOuterBorderWidth(value);
+    }
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineWidths(CJEdge params)
+{
+    Dimension topDimen(params.top, static_cast<DimensionUnit>(params.topUnit));
+    CalcDimension top = CalcDimension(topDimen);
+    if (top.IsNegative() || top.Unit() == DimensionUnit::PERCENT) {
+        topDimen = Dimension(0);
+    }
+    Dimension rightDimen(params.right, static_cast<DimensionUnit>(params.rightUnit));
+    CalcDimension right = CalcDimension(rightDimen);
+    if (right.IsNegative() || right.Unit() == DimensionUnit::PERCENT) {
+        rightDimen = Dimension(0);
+    }
+    Dimension bottomDimen(params.bottom, static_cast<DimensionUnit>(params.bottomUnit));
+    CalcDimension bottom = CalcDimension(bottomDimen);
+    if (bottom.IsNegative() || bottom.Unit() == DimensionUnit::PERCENT) {
+        bottomDimen = Dimension(0);
+    }
+    Dimension leftDimen(params.left, static_cast<DimensionUnit>(params.leftUnit));
+    CalcDimension left = CalcDimension(leftDimen);
+    if (left.IsNegative() || left.Unit() == DimensionUnit::PERCENT) {
+        leftDimen = Dimension(0);
+    }
+    ViewAbstractModel::GetInstance()->SetOuterBorderWidth(leftDimen, rightDimen, topDimen, bottomDimen);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineColor(uint32_t value)
+{
+    ViewAbstractModel::GetInstance()->SetOuterBorderColor(Color(value));
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineColors(
+    uint32_t colorTop, uint32_t colorRight, uint32_t colorBottom, uint32_t colorLeft)
+{
+    ViewAbstractModel::GetInstance()->SetOuterBorderColor(
+        Color(colorLeft), Color(colorRight), Color(colorTop), Color(colorBottom));
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineRadius(double radius, int32_t unit)
+{
+    Dimension value(radius, static_cast<DimensionUnit>(unit));
+    CalcDimension outlineRadius = CalcDimension(value);
+    if (outlineRadius.Unit() != DimensionUnit::PERCENT) {
+        ViewAbstractModel::GetInstance()->SetOuterBorderRadius(value);
+    }
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutlineRadiuses(CJBorderRadius params)
+{
+    CalcDimension topLeft(params.topLeft, static_cast<DimensionUnit>(params.topLeftUnit));
+    CalcDimension topRight(params.topRight, static_cast<DimensionUnit>(params.topRightUnit));
+    CalcDimension bottomLeft(params.bottomLeft, static_cast<DimensionUnit>(params.bottomLeftUnit));
+    CalcDimension bottomRight(params.bottomRight, static_cast<DimensionUnit>(params.bottomRightUnit));
+    ViewAbstractModel::GetInstance()->SetOuterBorderRadius(topLeft, topRight, bottomLeft, bottomRight);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOutline(CJOutline params)
+{
+    Dimension widthDime(params.width, static_cast<DimensionUnit>(params.widthUnit));
+    Dimension radiusDime(params.radius, static_cast<DimensionUnit>(params.radiusUnit));
+    if (!Utils::CheckParamsValid(params.style, BORDER_STYLES.size())) {
+        LOGE("invalid value for outline style");
+        return;
+    }
+
+    ViewAbstractModel::GetInstance()->SetOuterBorderStyle(BORDER_STYLES[params.style]);
+    ViewAbstractModel::GetInstance()->SetOuterBorderWidth(widthDime);
+    ViewAbstractModel::GetInstance()->SetOuterBorderColor(Color(params.color));
+    ViewAbstractModel::GetInstance()->SetOuterBorderRadius(radiusDime);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetClickEffect(int32_t level, float scale)
+{
+    if (level < static_cast<int32_t>(ClickEffectLevel::LIGHT) ||
+        level > static_cast<int32_t>(ClickEffectLevel::HEAVY)) {
+        level = 0;
+    }
+    if (scale < 0.0 || scale > 1.0) {
+        scale = (level == 0) ? DEFAULT_SCALE_LIGHT : DEFAULT_SCALE_MIDDLE_OR_HEAVY;
+    }
+    ViewAbstractModel::GetInstance()->SetClickEffectLevel(static_cast<ClickEffectLevel>(level), scale);
 }
 
 void FfiOHOSAceFrameworkViewAbstractSetFlexBasis(double value, int32_t unit)
@@ -1164,6 +1533,125 @@ void FfiOHOSAceFrameworkViewAbstractSetClipByShape(int64_t shapeId)
     }
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetBackground(void (*builder)(), int32_t align)
+{
+    auto buildFunc = CJLambda::Create(builder);
+    WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto buildCallback = [func = std::move(buildFunc), node = frameNode]() {
+        PipelineBase::SetCallBackNode(node);
+        func();
+    };
+
+    if (!Utils::CheckParamsValid(align, ALIGNMENT_LIST.size())) {
+        LOGE("set align error, invalid value for alignment");
+        return;
+    }
+    ViewAbstractModel::GetInstance()->BindBackground(std::move(buildCallback), ALIGNMENT_LIST[align]);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundBlurStyleOption(
+    int32_t blurStyle, CJBackgroundBlurStyleOptions options)
+{
+    BlurStyleOption styleOption;
+    if (blurStyle >= static_cast<int32_t>(BlurStyle::NO_MATERIAL) &&
+        blurStyle <= static_cast<int32_t>(BlurStyle::COMPONENT_ULTRA_THICK)) {
+        styleOption.blurStyle = static_cast<BlurStyle>(blurStyle);
+    }
+    if (options.colorMode >= static_cast<int32_t>(ThemeColorMode::SYSTEM) &&
+        options.colorMode <= static_cast<int32_t>(ThemeColorMode::DARK)) {
+        styleOption.colorMode = static_cast<ThemeColorMode>(options.colorMode);
+    }
+    if (options.adaptiveColor >= static_cast<int32_t>(AdaptiveColor::DEFAULT) &&
+        options.adaptiveColor <= static_cast<int32_t>(AdaptiveColor::AVERAGE)) {
+        styleOption.adaptiveColor = static_cast<AdaptiveColor>(options.adaptiveColor);
+    }
+    if (options.policy >= static_cast<int32_t>(BlurStyleActivePolicy::FOLLOWS_WINDOW_ACTIVE_STATE) &&
+        options.policy <= static_cast<int32_t>(BlurStyleActivePolicy::ALWAYS_INACTIVE)) {
+        styleOption.policy = static_cast<BlurStyleActivePolicy>(options.policy);
+    }
+    styleOption.inactiveColor = Color(options.inactiveColor);
+    styleOption.isValidColor = true;
+    styleOption.scale = std::clamp(options.scale, 0.0f, 1.0f);
+    BlurOption blurOption;
+    std::vector<float> greyVec(2);
+    greyVec[0] = options.blurOptions.grayscale[0];
+    greyVec[1] = options.blurOptions.grayscale[1];
+    blurOption.grayscale = greyVec;
+    styleOption.blurOption = blurOption;
+    ViewAbstractModel::GetInstance()->SetBackgroundBlurStyle(styleOption);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundBlurStyle(int32_t blurStyle)
+{
+    BlurStyleOption styleOption;
+    if (blurStyle >= static_cast<int32_t>(BlurStyle::NO_MATERIAL) &&
+        blurStyle <= static_cast<int32_t>(BlurStyle::COMPONENT_ULTRA_THICK)) {
+        styleOption.blurStyle = static_cast<BlurStyle>(blurStyle);
+    }
+    ViewAbstractModel::GetInstance()->SetBackgroundBlurStyle(styleOption);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundBrightness(double rate, double lightUpDegree)
+{
+    if (rate < 0.0) {
+        rate = 0.0;
+    }
+    lightUpDegree = std::clamp(lightUpDegree, -1.0, 1.0);
+    ViewAbstractModel::GetInstance()->SetDynamicLightUp(rate, lightUpDegree);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundImageResizable(CJEdge slice)
+{
+    ImageResizableSlice sliceResult;
+    Dimension leftDim(slice.left, static_cast<DimensionUnit>(slice.leftUnit));
+    Dimension rightDim(slice.right, static_cast<DimensionUnit>(slice.rightUnit));
+    Dimension topDim(slice.top, static_cast<DimensionUnit>(slice.topUnit));
+    Dimension bottomDim(slice.bottom, static_cast<DimensionUnit>(slice.bottomUnit));
+    if (LessNotEqual(leftDim.Value(), 0.0)) {
+        leftDim.SetValue(0.0);
+    }
+    if (LessNotEqual(rightDim.Value(), 0.0)) {
+        rightDim.SetValue(0.0);
+    }
+    if (LessNotEqual(topDim.Value(), 0.0)) {
+        topDim.SetValue(0.0);
+    }
+    if (LessNotEqual(bottomDim.Value(), 0.0)) {
+        bottomDim.SetValue(0.0);
+    }
+    sliceResult.left = leftDim;
+    sliceResult.right = rightDim;
+    sliceResult.top = topDim;
+    sliceResult.bottom = bottomDim;
+    ViewAbstractModel::GetInstance()->SetBackgroundImageResizableSlice(sliceResult);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundEffect(CJBackgroundEffectOptions value)
+{
+    EffectOption option;
+    option.radius = CalcDimension(value.radius, DimensionUnit::VP);
+    option.saturation = (value.saturation > 0.0f || NearZero(value.saturation)) ? value.saturation : 1.0f;
+    option.brightness = (value.brightness > 0.0f || NearZero(value.brightness)) ? value.brightness : 1.0f;
+    option.color = Color(value.color);
+    if (value.adaptiveColor >= static_cast<int32_t>(AdaptiveColor::DEFAULT) &&
+        value.adaptiveColor <= static_cast<int32_t>(AdaptiveColor::AVERAGE)) {
+        option.adaptiveColor = static_cast<AdaptiveColor>(value.adaptiveColor);
+    }
+    if (value.policy >= static_cast<int32_t>(BlurStyleActivePolicy::FOLLOWS_WINDOW_ACTIVE_STATE) &&
+        value.policy <= static_cast<int32_t>(BlurStyleActivePolicy::ALWAYS_INACTIVE)) {
+        option.policy = static_cast<BlurStyleActivePolicy>(value.policy);
+    }
+    option.inactiveColor = Color(value.inactiveColor);
+    option.isValidColor = true;
+    BlurOption blurOption;
+    std::vector<float> greyVec(2);
+    greyVec[0] = value.blurOptions.grayscale[0];
+    greyVec[1] = value.blurOptions.grayscale[1];
+    blurOption.grayscale = greyVec;
+    option.blurOption = blurOption;
+    ViewAbstractModel::GetInstance()->SetBackgroundEffect(option);
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetMaskByShape(int64_t shapeId)
 {
     auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
@@ -1174,6 +1662,36 @@ void FfiOHOSAceFrameworkViewAbstractSetMaskByShape(int64_t shapeId)
     }
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetAccessibilityText(const char* value)
+{
+    ViewAbstractModel::GetInstance()->SetAccessibilityText(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetAccessibilityDescription(const char* value)
+{
+    ViewAbstractModel::GetInstance()->SetAccessibilityDescription(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetAccessibilityGroup(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetAccessibilityGroup(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetAccessibilityLevel(const char* value)
+{
+    ViewAbstractModel::GetInstance()->SetAccessibilityImportance(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetAccessibilityTextHint(const char* value)
+{
+    ViewAbstractModel::GetInstance()->SetAccessibilityTextHint(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetAccessibilityVirtualNode(void (*builder)())
+{
+    ViewAbstractModel::GetInstance()->SetAccessibilityVirtualNode(CJLambda::Create(builder));
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetMaskByProgressMask(int64_t progressId)
 {
     auto nativeMask = FFIData::GetData<NativeProgressMask>(progressId);
@@ -1182,6 +1700,28 @@ void FfiOHOSAceFrameworkViewAbstractSetMaskByProgressMask(int64_t progressId)
         return;
     }
     ViewAbstractModel::GetInstance()->SetProgressMask(nativeMask->GetProgressMask());
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetMotionPath(CJMotionPathOptions options)
+{
+    MotionPathOption motionPathOption;
+    if (options.path != nullptr && strlen(options.path) > 0) {
+        motionPathOption.SetPath(std::string(options.path));
+        double from = options.from;
+        double to = options.to;
+        if (from > 1.0 || from < 0.0) {
+            from = 0.0;
+        }
+        if (to > 1.0 || to < 0.0) {
+            from = 1.0;
+        } else if (to < from) {
+            to = from;
+        }
+        motionPathOption.SetBegin(static_cast<float>(from));
+        motionPathOption.SetEnd(static_cast<float>(to));
+        motionPathOption.SetRotate(options.rotatable);
+    }
+    ViewAbstractModel::GetInstance()->SetMotionPath(motionPathOption);
 }
 
 void FfiOHOSAceFrameworkViewAbstractPop()
@@ -1345,6 +1885,16 @@ void FfiOHOSAceFrameworkViewAbstractBindCustomPopupV2(CJBindCustomPopupV2 value)
     } else {
         ViewAbstractModel::GetInstance()->BindPopup(popupParam, nullptr);
     }
+}
+
+void GetMenuShowInSubwindow(NG::MenuParam& menuParam)
+{
+    menuParam.isShowInSubWindow = false;
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto theme = pipeline->GetTheme<SelectTheme>();
+    CHECK_NULL_VOID(theme);
+    menuParam.isShowInSubWindow = theme->GetExpandDisplay();
 }
 
 void FfiOHOSAceFrameworkViewAbstractBindMenu(
@@ -1635,6 +2185,16 @@ void FfiOHOSAceFrameworkViewAbstractExpandSafeArea(uint32_t types, uint32_t edge
     ViewAbstractModel::GetInstance()->UpdateSafeAreaExpandOpts(opts);
 }
 
+void FfiOHOSAceFrameworkViewAbstractDismiss()
+{
+    ViewAbstractModel::GetInstance()->DismissSheet();
+}
+
+void FfiOHOSAceFrameworkViewAbstractSpringBack()
+{
+    ViewAbstractModel::GetInstance()->SheetSpringBack();
+}
+
 void ParseSheetCallback(CJSheetOptions options, std::function<void()>& onAppear, std::function<void()>& onDisappear,
     std::function<void()>& shouldDismiss, std::function<void()>& onWillAppear, std::function<void()>& onWillDisappear)
 {
@@ -1802,6 +2362,35 @@ void FFIOHOSAceFrameworkFocusOnTouch(bool isFocusOnTouch)
 {
     ViewAbstractModel::GetInstance()->SetFocusOnTouch(isFocusOnTouch);
 }
+
+void FFIOHOSAceFrameworkFocusScopePriority(const char* scopeId, int32_t priority)
+{
+    ViewAbstractModel::GetInstance()->SetFocusScopePriority(scopeId, priority);
+}
+
+void FFIOHOSAceFrameworkFocusBox(CJFocusBoxStyle cjStyle)
+{
+    NG::FocusBoxStyle style;
+    if (cjStyle.hasMargin) {
+        CalcDimension margin(cjStyle.margin, static_cast<DimensionUnit>(cjStyle.marginUnit));
+        style.margin = margin;
+    }
+    if (cjStyle.hasStrokeColor) {
+        style.strokeColor = Color(cjStyle.strokeColor);
+    }
+    if (cjStyle.hasStrokeWidth && GreatOrEqual(cjStyle.strokeWidth, 0.0f)) {
+        CalcDimension strokeWidth(cjStyle.strokeWidth, static_cast<DimensionUnit>(cjStyle.strokeWidthUnit));
+        style.strokeWidth = strokeWidth;
+    }
+    ViewAbstractModel::GetInstance()->SetFocusBoxStyle(style);
+}
+
+void FFIOHOSAceFrameworkFocusScopeId(const char* id, bool isGroup, bool arrowStepOut)
+{
+    (void)arrowStepOut;
+    ViewAbstractModel::GetInstance()->SetFocusScopeId(id, isGroup);
+}
+
 bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
 {
     bool result = false;
@@ -1818,6 +2407,93 @@ bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
         [pipelineContext, inspectorKey, &result]() { result = pipelineContext->RequestFocus(inspectorKey); },
         TaskExecutor::TaskType::UI, "ArkUICjRequestFocus");
     return result;
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDraggable(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetDraggable(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithBuilder(void (*builder)())
+{
+    NG::DragDropInfo dragPreviewInfo;
+    auto buildFunc = CJLambda::Create(builder);
+    RefPtr<AceType> customNode;
+    {
+        ViewStackModel::GetInstance()->NewScope();
+        buildFunc();
+        customNode = ViewStackModel::GetInstance()->Finish();
+    }
+    dragPreviewInfo.customNode = AceType::DynamicCast<NG::UINode>(customNode);
+    ViewAbstractModel::GetInstance()->SetDragPreview(dragPreviewInfo);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithDragItemInfo(CJDragItemInfo value)
+{
+    NG::DragDropInfo dragPreviewInfo;
+    if (value.builder == nullptr) {
+        dragPreviewInfo.customNode = nullptr;
+    } else {
+        auto buildFunc = CJLambda::Create(value.builder);
+        RefPtr<AceType> customNode;
+        {
+            ViewStackModel::GetInstance()->NewScope();
+            buildFunc();
+            customNode = ViewStackModel::GetInstance()->Finish();
+        }
+        dragPreviewInfo.customNode = AceType::DynamicCast<NG::UINode>(customNode);
+    }
+    dragPreviewInfo.pixelMap = nullptr;
+    dragPreviewInfo.extraInfo = value.extraInfo ? std::string(value.extraInfo) : std::string();
+    ViewAbstractModel::GetInstance()->SetDragPreview(dragPreviewInfo);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithString(const char* value)
+{
+    NG::DragDropInfo dragPreviewInfo;
+    dragPreviewInfo.inspectorId = value ? std::string(value) : std::string();
+    ViewAbstractModel::GetInstance()->SetDragPreview(dragPreviewInfo);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBorderImageWithString(const char* source, CBorderImageOption option)
+{
+    RefPtr<BorderImage> borderImage = AceType::MakeRefPtr<BorderImage>();
+    uint8_t imageBorderBitsets = 0;
+    borderImage->SetSrc(source ? std::string(source) : std::string());
+    imageBorderBitsets |= BorderImage::SOURCE_BIT;
+    ParseBorderImageParam(borderImage, imageBorderBitsets, option);
+    ViewAbstractModel::GetInstance()->SetBorderImage(borderImage, imageBorderBitsets);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBorderImageWithLinearGradient(
+    LinearGradientParam source, CBorderImageOption option)
+{
+    RefPtr<BorderImage> borderImage = AceType::MakeRefPtr<BorderImage>();
+    uint8_t imageBorderBitsets = 0;
+    NG::Gradient lineGradient;
+    NewCjLinearGradient(source, lineGradient);
+    ViewAbstractModel::GetInstance()->SetBorderImageGradient(lineGradient);
+    imageBorderBitsets |= BorderImage::GRADIENT_BIT;
+    ParseBorderImageParam(borderImage, imageBorderBitsets, option);
+    ViewAbstractModel::GetInstance()->SetBorderImage(borderImage, imageBorderBitsets);
+}
+
+void FfiOHOSAceFrameworkViewAbstractbindSheetParamV2(bool isShow, void (*builder)(), ...)
+{
+    // Fallback shim: keep symbol/ABI available on branches that do not yet carry full Sheet V2 structs.
+    // Reuse v1 bind path with default options.
+    CJSheetOptions option {};
+    FfiOHOSAceFrameworkViewAbstractbindSheetParam(isShow, builder, option);
+}
+
+void FfiOHOSAceFrameworkViewAbstractHitTestBehavior(int32_t hitTestMode)
+{
+    ViewAbstractModel::GetInstance()->SetHitTestMode(static_cast<NG::HitTestMode>(hitTestMode));
+}
+
+void FFIOHOSAceFrameworkMonopolizeEvents(bool monopolize)
+{
+    ViewAbstractModel::GetInstance()->SetMonopolizeEvents(monopolize);
 }
 
 void ParseModalTransition(uint32_t transVal, NativeOptionUInt32 bgColor, NG::ModalStyle& modalStyle)
@@ -2057,4 +2733,244 @@ void ParseVectorStringPtr(VectorStringPtr vecContent, std::vector<DimensionRect>
     }
 }
 
+void ParseContentPreviewAnimationOptionsParam(NativeOptionCallBack preview,
+    NativeOptionCJContextMenuAnimationOptions previewAnimationOptions, NG::MenuParam& menuParam,
+    std::function<void()>& previewBuildFunc)
+{
+    // Parse preview
+    if (preview.hasValue) {
+        menuParam.previewMode = MenuPreviewMode::CUSTOM;
+        previewBuildFunc = CJLambda::Create(preview.value);
+    } else {
+        menuParam.previewMode = MenuPreviewMode::NONE;
+        previewBuildFunc = ([]() -> void {});
+    }
+    if (previewAnimationOptions.hasValue) {
+        CJContextMenuAnimationOptions animationOptions = previewAnimationOptions.value;
+        menuParam.previewAnimationOptions.scaleFrom = -1.0f;
+        menuParam.previewAnimationOptions.scaleTo = -1.0f;
+        if (animationOptions.scaleFrom.hasValue) {
+            double scaleFromVal = animationOptions.scaleFrom.value;
+            double scaleToVal = animationOptions.scaleTo.value;
+            menuParam.previewAnimationOptions.scaleFrom = LessOrEqual(scaleFromVal, 0.0) ? -1.0f : scaleFromVal;
+            menuParam.previewAnimationOptions.scaleTo = LessOrEqual(scaleToVal, 0.0) ? -1.0f : scaleToVal;
+        }
+        menuParam.hasPreviewTransitionEffect = false;
+        if (animationOptions.transition.hasValue) {
+            menuParam.hasPreviewTransitionEffect = true;
+            auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(animationOptions.transition.value);
+            if (nativeTransitionEffect) {
+                menuParam.previewTransition = nativeTransitionEffect->effect;
+            }
+        }
+        if (menuParam.previewMode != MenuPreviewMode::CUSTOM || menuParam.hasPreviewTransitionEffect ||
+            menuParam.hasTransitionEffect ||
+            menuParam.contextMenuRegisterType == NG::ContextMenuRegisterType::CUSTOM_TYPE) {
+            return;
+        }
+        menuParam.hoverImageAnimationOptions.scaleFrom = -1.0f;
+        menuParam.hoverImageAnimationOptions.scaleTo = -1.0f;
+        menuParam.isShowHoverImage = false;
+        if (animationOptions.hoverScaleFrom.hasValue) {
+            double hoverScaleFromVal = animationOptions.hoverScaleFrom.value;
+            double hoverScaleToVal = animationOptions.hoverScaleTo.value;
+            menuParam.hoverImageAnimationOptions.scaleFrom =
+                LessOrEqual(hoverScaleFromVal, 0.0) ? -1.0f : hoverScaleFromVal;
+            menuParam.hoverImageAnimationOptions.scaleTo =
+                LessOrEqual(hoverScaleToVal, 0.0) ? -1.0f : hoverScaleToVal;
+            menuParam.isShowHoverImage = true;
+        }
+    }
+}
+
+void ParseMenuCallback(NativeOptionCallBack onAppear, NativeOptionCallBack onDisappear,
+    NativeOptionCallBack aboutToAppear, NativeOptionCallBack aboutToDisappear, NG::MenuParam& menuParam)
+{
+    // Parse onAppear
+    std::function<void()> onAppearCallback;
+    if (onAppear.hasValue) {
+        onAppearCallback = CJLambda::Create(onAppear.value);
+        menuParam.onAppear = std::move(onAppearCallback);
+    }
+    // Parse onDisappear
+    std::function<void()> onDisappearCallback;
+    if (onDisappear.hasValue) {
+        onDisappearCallback = CJLambda::Create(onDisappear.value);
+        menuParam.onDisappear = std::move(onDisappearCallback);
+    }
+    // Parse aboutToAppear
+    std::function<void()> aboutToAppearCallback;
+    if (aboutToAppear.hasValue) {
+        aboutToAppearCallback = CJLambda::Create(aboutToAppear.value);
+        menuParam.aboutToAppear = std::move(aboutToAppearCallback);
+    }
+    // Parse aboutToDisappear
+    std::function<void()> aboutToDisappearCallback;
+    if (aboutToDisappear.hasValue) {
+        aboutToDisappearCallback = CJLambda::Create(aboutToDisappear.value);
+        menuParam.aboutToDisappear = std::move(aboutToDisappearCallback);
+    }
+}
+
+// Parse transition
+void ParseMenuTransition(NativeOptionInt64 transition, NG::MenuParam& menuParam)
+{
+    menuParam.hasTransitionEffect = false;
+    if (transition.hasValue) {
+        auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(transition.value);
+        if (nativeTransitionEffect) {
+            menuParam.hasTransitionEffect = true;
+            menuParam.transition = nativeTransitionEffect->effect;
+        }
+    }
+}
+
+void ParseMenuArrowParam(bool enableArrow, NativeLength arrowOffset, NG::MenuParam& menuParam)
+{
+    // Parse enableArrow
+    menuParam.enableArrow = enableArrow;
+    // Parse arrowOffsetDime
+    menuParam.arrowOffset = Dimension(arrowOffset.value, static_cast<DimensionUnit>(arrowOffset.unitType));
+    // if enableArrow is true and placement not set, set placement default value to top.
+    if (menuParam.enableArrow.has_value() && !menuParam.placement.has_value() && menuParam.enableArrow.value()) {
+        menuParam.placement = Placement::TOP;
+    }
+}
+
+// Parse borderRadius
+void ParseMenuBorderRadius(NativeOptionRadius borderRadius, NG::MenuParam& menuParam)
+{
+    if (borderRadius.hasValue) {
+        NativeBorderRadiuses nativeBorderRadiuses = borderRadius.value;
+        NG::BorderRadiusProperty radius;
+        CalcDimension topLeft(
+            nativeBorderRadiuses.topLeftRadiuses, static_cast<DimensionUnit>(nativeBorderRadiuses.topLeftUnit));
+        CalcDimension topRight(
+            nativeBorderRadiuses.topRightRadiuses, static_cast<DimensionUnit>(nativeBorderRadiuses.topRightUnit));
+        CalcDimension bottomLeft(
+            nativeBorderRadiuses.bottomLeftRadiuses, static_cast<DimensionUnit>(nativeBorderRadiuses.bottomLeftUnit));
+        CalcDimension bottomRight(
+            nativeBorderRadiuses.bottomRightRadiuses,
+            static_cast<DimensionUnit>(nativeBorderRadiuses.bottomRightUnit));
+        radius.radiusTopLeft = topLeft;
+        radius.radiusTopRight = topRight;
+        radius.radiusBottomLeft = bottomLeft;
+        radius.radiusBottomRight = bottomRight;
+        radius.multiValued = true;
+        menuParam.borderRadius = radius;
+    }
+}
+
+// Parse layoutRegionMargin
+void ParseMenuLayoutRegionMarginParam(NativeOptionMargin layoutRegionMargin, NG::MenuParam& menuParam)
+{
+    if (layoutRegionMargin.hasValue) {
+        NativeMargin margin = layoutRegionMargin.value;
+        NG::PaddingProperty margins;
+        Dimension top(margin.top, static_cast<DimensionUnit>(margin.topUnit));
+        Dimension left(margin.left, static_cast<DimensionUnit>(margin.leftUnit));
+        Dimension right(margin.right, static_cast<DimensionUnit>(margin.rightUnit));
+        Dimension bottom(margin.bottom, static_cast<DimensionUnit>(margin.bottomUnit));
+        margins.top = NG::CalcLength(top);
+        margins.left = NG::CalcLength(left);
+        margins.right = NG::CalcLength(right);
+        margins.bottom = NG::CalcLength(bottom);
+        menuParam.layoutRegionMargin = margins;
+    }
+}
+
+void ParseMenuParam(CJMenuOptions options, NG::MenuParam& menuParam, std::function<void()>& previewBuildFunc)
+{
+    // Parse offset
+    Dimension dx = Dimension(options.offset.x, DimensionUnit::VP);
+    Dimension dy = Dimension(options.offset.y, DimensionUnit::VP);
+    menuParam.positionOffset.SetX(dx.ConvertToPx());
+    menuParam.positionOffset.SetY(dy.ConvertToPx());
+    // Parse placement
+    if (options.placement.hasValue) {
+        menuParam.placement = static_cast<Placement>(options.placement.value);
+    }
+    // Parse backgroundColor
+    menuParam.backgroundColor = Color(options.backgroundColor);
+    // Parse backgroundBlurStyle
+    menuParam.backgroundBlurStyle = options.backgroundBlurStyle;
+    ParseMenuCallback(options.onAppear, options.onDisappear, options.aboutToAppear, options.aboutToDisappear,
+        menuParam);
+    ParseMenuTransition(options.transition, menuParam);
+    GetMenuShowInSubwindow(menuParam);
+    if (menuParam.isShowInSubWindow) {
+        if (options.showInSubWindow.hasValue) {
+            menuParam.isShowInSubWindow = options.showInSubWindow.value;
+        }
+    }
+    ParseMenuArrowParam(options.enableArrow, options.arrowOffset, menuParam);
+    ParseMenuBorderRadius(options.borderRadius, menuParam);
+    ParseMenuLayoutRegionMarginParam(options.layoutRegionMargin, menuParam);
+    ParseContentPreviewAnimationOptionsParam(options.preview, options.previewAnimationOptions, menuParam,
+        previewBuildFunc);
+}
+
+void ParseMenuParam(CJContextMenuOptions options, NG::MenuParam& menuParam, std::function<void()>& previewBuildFunc)
+{
+    CJMenuOptions menuOptions {};
+    menuOptions.offset = options.offset;
+    menuOptions.placement = options.placement;
+    menuOptions.enableArrow = options.enableArrow;
+    menuOptions.arrowOffset = options.arrowOffset;
+    menuOptions.preview = options.preview;
+    menuOptions.previewAnimationOptions = options.previewAnimationOptions;
+    menuOptions.onAppear = options.onAppear;
+    menuOptions.onDisappear = options.onDisappear;
+    menuOptions.aboutToAppear = options.aboutToAppear;
+    menuOptions.aboutToDisappear = options.aboutToDisappear;
+    menuOptions.backgroundColor = options.backgroundColor;
+    menuOptions.backgroundBlurStyle = options.backgroundBlurStyle;
+    menuOptions.transition = options.transition;
+    menuOptions.borderRadius = options.borderRadius;
+    menuOptions.layoutRegionMargin = options.layoutRegionMargin;
+    menuOptions.title = NativeOptionCString { false, nullptr };
+    menuOptions.showInSubWindow = NativeOptionBool { false, false };
+    ParseMenuParam(menuOptions, menuParam, previewBuildFunc);
+}
+
+extern "C" void FfiOHOSAceFrameworkViewAbstractBindMenuElement(CArrNativeMenuElement elements, CJMenuOptions options)
+{
+    std::vector<NG::OptionParam> params(elements.size);
+    for (size_t i = 0; i < static_cast<size_t>(elements.size); ++i) {
+        auto element = elements.head[i];
+        params[i].value = element.value.value;
+        params[i].action = CJLambda::Create(element.action.value);
+        params[i].enabled = element.enabled.value;
+        if (element.icon.hasValue) {
+            params[i].icon = element.icon.value;
+        }
+    }
+    NG::MenuParam menuParam;
+    if (options.title.hasValue) {
+        menuParam.title = std::string(options.title.value);
+    }
+    std::function<void()> previewBuildFunc;
+    ParseMenuParam(options, menuParam, previewBuildFunc);
+    ViewAbstractModel::GetInstance()->BindMenu(std::move(params), nullptr, menuParam);
+}
+
+extern "C" void FfiOHOSAceFrameworkViewAbstractBindContextMenuOption(
+    void (*builder)(), int32_t responseType, CJContextMenuOptions options)
+{
+    if (!Utils::CheckParamsValid(responseType, RESPONSE_TYPES.size())) {
+        LOGE("bindContextMenuOption error, invalid value for responseType");
+        return;
+    }
+    NG::MenuParam menuParam { .type = NG::MenuType::CONTEXT_MENU };
+    std::function<void()> previewBuildFunc = []() {};
+    ParseMenuParam(options, menuParam, previewBuildFunc);
+    auto buildFunc = CJLambda::Create(builder);
+    ViewAbstractModel::GetInstance()->BindContextMenu(
+        static_cast<Keels::Ace::ResponseType>(responseType), buildFunc, menuParam, previewBuildFunc);
+}
+
+extern "C" uint32_t FFIOHOSAceFrameworkBlendColor(uint32_t color, uint32_t overlayColor)
+{
+    return Color(color).BlendColor(Color(overlayColor)).GetValue();
+}
 } // namespace Keels::Ace

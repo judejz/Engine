@@ -15,6 +15,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/matrix4/cj_matrix4_ffi.h"
 
+#include <algorithm>
+#include <vector>
+
 #include "base/utils/utils.h"
 
 namespace Keels::Matrix4 {
@@ -44,7 +47,7 @@ int64_t FfiOHOSMatrix4Init(VectorFloat32Ptr array)
     }
     for (int32_t i = 0; i < Matrix4::DIMENSION; i++) {
         for (int32_t j = 0; j < Matrix4::DIMENSION; j++) {
-            auto index = i * Matrix4::DIMENSION + j;
+            size_t index = static_cast<size_t>(i * Matrix4::DIMENSION + j);
             if (index < vector.size()) {
                 matrix.Set(j, i, vector[index]);
             }
@@ -72,7 +75,7 @@ int64_t FfiOHOSMatrix4Copy(int64_t id)
         return result->GetID();
     } else {
         LOGE("FfiOHOSMatrix4Copy: invalid id of Matrix");
-        return ERR_INVALID_INSTANCE_CODE;
+        return FFI_ERROR_CODE;
     }
 }
 
@@ -166,5 +169,55 @@ FfiPoint FfiOHOSMatrix4TransformPoint(int64_t id, FfiPoint ffiPoint)
         LOGE("FfiOHOSMatrix4TransformPoint: invalid id of Matrix4");
         return result;
     }
+}
+ 
+void FfiOHOSMatrix4Skew(int64_t id, float x, float y)
+{
+    auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
+    if (nativeMatrix != nullptr) {
+        auto result = Matrix4::CreateSkew(x, y) * nativeMatrix->GetMatrix4();
+        nativeMatrix->SetMatrix4(std::move(result));
+    } else {
+        LOGE("FfiOHOSMatrix4Skew: invalid id of Matrix4");
+    }
+}
+
+void FfiOHOSMatrix4SetPolyToPoly(int64_t id, FfiPolyToPolyOptions option)
+{
+    auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
+    if (nativeMatrix == nullptr) {
+        LOGE("FfiOHOSMatrix4SetPolyToPoly: invalid id of Matrix4");
+        return;
+    }
+
+    const auto& srcX = *reinterpret_cast<std::vector<int32_t>*>(option.srcX);
+    const auto& srcY = *reinterpret_cast<std::vector<int32_t>*>(option.srcY);
+    const auto& dstX = *reinterpret_cast<std::vector<int32_t>*>(option.dstX);
+    const auto& dstY = *reinterpret_cast<std::vector<int32_t>*>(option.dstY);
+    int32_t srcIndex = std::max(option.srcIndex, 0);
+    int32_t dstIndex = std::max(option.dstIndex, 0);
+    int32_t pointCount = std::clamp(option.pointCount, 0, 4);
+    if (pointCount <= 0) {
+        return;
+    }
+
+    auto srcNeed = static_cast<size_t>(srcIndex + pointCount);
+    auto dstNeed = static_cast<size_t>(dstIndex + pointCount);
+    if (srcX.size() < srcNeed || srcY.size() < srcNeed || dstX.size() < dstNeed || dstY.size() < dstNeed) {
+        LOGE("FfiOHOSMatrix4SetPolyToPoly: invalid source or target points");
+        return;
+    }
+
+    // Minimal viable mapping: when 1 point is given, map source point to target point by translation.
+    if (pointCount == 1) {
+        float tx = static_cast<float>(dstX[dstIndex] - srcX[srcIndex]);
+        float ty = static_cast<float>(dstY[dstIndex] - srcY[srcIndex]);
+        auto result = Matrix4::CreateTranslate(tx, ty, 0.0f) * nativeMatrix->GetMatrix4();
+        nativeMatrix->SetMatrix4(std::move(result));
+        return;
+    }
+
+    // For 2-4 points, keep ABI and symbol compatibility; full perspective fitting is not available here yet.
+    LOGW("FfiOHOSMatrix4SetPolyToPoly: pointCount %{public}d currently uses no-op fallback", pointCount);
 }
 }
