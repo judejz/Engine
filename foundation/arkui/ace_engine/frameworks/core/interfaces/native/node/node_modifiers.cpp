@@ -190,7 +190,11 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetMenuItemModifier,
     nullptr, // NodeModifier::GetMenuModifier,
     nullptr, // NodeModifier::GetDatePickerModifier,
+#ifdef WATERFLOW_SUPPORTED
     NodeModifier::GetWaterFlowModifier,
+#else
+    nullptr, // NodeModifier::GetWaterFlowModifier,
+#endif
     nullptr, // NodeModifier::GetAlphabetIndexerModifier,
     nullptr, // NodeModifier::GetDataPanelModifier,
     nullptr, // NodeModifier::GetGaugeModifier,
@@ -337,7 +341,11 @@ const CJUINodeModifiers* GetCJUINodeModifiers()
         nullptr,
         Keels::Ace::NG::NodeModifier::GetCJUIMenuModifier,
         Keels::Ace::NG::NodeModifier::GetCJUIDatePickerModifier,
+#ifdef WATERFLOW_SUPPORTED
         Keels::Ace::NG::NodeModifier::GetCJUIWaterFlowModifier,
+#else
+        nullptr,
+#endif
         Keels::Ace::NG::NodeModifier::GetCJUIAlphabetIndexerModifier,
         Keels::Ace::NG::NodeModifier::GetCJUIDataPanelModifier,
         Keels::Ace::NG::NodeModifier::GetCJUIGaugeModifier,
