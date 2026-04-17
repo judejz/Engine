@@ -24,7 +24,7 @@
 namespace Keels::Rosen {
 class RSRenderModifier;
 class RSRenderNode;
-}
+} // namespace Keels::Rosen
 
 namespace Keels::Ace::Platform {
 class ACE_EXPORT KeelsNapiOhRender {
@@ -33,11 +33,15 @@ public:
 
     static napi_value Init(napi_env env, napi_callback_info info);
 
+    static napi_value InitC(napi_env env, napi_callback_info info);
+
+    static napi_value DisposeC(napi_env env, napi_callback_info info);
+
     static void MountingNode(void* node, uint64_t width, uint64_t height, float density);
 
     static napi_value NativeCanvasRenderNodeDraw(napi_env env, napi_callback_info info);
 
-    napi_ref CreateCanvasRenderNode(void *rsnode);
+    napi_ref CreateCanvasRenderNode(void* rsnode);
 
     napi_value GetRenderNodeValue(napi_ref ref);
 

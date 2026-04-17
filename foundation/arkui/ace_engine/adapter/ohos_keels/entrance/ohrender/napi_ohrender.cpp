@@ -18,16 +18,18 @@
 #include <native_drawing/drawing_canvas.h>
 #include <unistd.h>
 #include "base/log/log.h"
+#include "capi_ohrender.h"
 #include "virtual_rs_window.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 
 extern std::thread::id g_mainThreadId;
 
 namespace Keels::Ace {
-    void OhosSetLocal();
+void OhosSetLocal();
 }
 
 namespace Keels::Ace::Platform {
+
 KeelsNapiOhRender& KeelsNapiOhRender::GetInstance()
 {
     static KeelsNapiOhRender instance;
@@ -42,6 +44,7 @@ napi_value KeelsNapiOhRender::Init(napi_env env, napi_callback_info info)
     napi_status status;
 
     auto& instance = GetInstance();
+    KeelsCapiOhRender::SetEnabled(false);
     if (instance.nodeEnv && instance.rootRenderNodeRef) {
         napi_delete_reference(instance.nodeEnv, instance.rootRenderNodeRef);
         instance.rootRenderNodeRef = nullptr;
@@ -55,40 +58,50 @@ napi_value KeelsNapiOhRender::Init(napi_env env, napi_callback_info info)
         instance.nodeModifyInstRef = nullptr;
     }
     instance.nodeEnv = env;
- 	 
- 	status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
- 	if (status != napi_ok || argc < ARGS) {
- 	    napi_throw_type_error(env, nullptr, "Expected 2 argument");
- 	    return nullptr;
- 	}
- 	 
+
+    status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+    if (status != napi_ok || argc < ARGS) {
+        napi_throw_type_error(env, nullptr, "Expected 2 argument");
+        return nullptr;
+    }
+
     status = napi_create_reference(env, argv[0], 1, &instance.rootRenderNodeRef);
- 	if(status != napi_ok) {
+    if (status != napi_ok) {
         LOGE("createRef for rootRenderNode failed, status = %{public}d", status);
- 	    return nullptr;
- 	}
- 	 
+        return nullptr;
+    }
+
     status = napi_create_reference(env, argv[1], 1, &instance.nodeConstructorRef);
- 	if(status != napi_ok) {
+    if (status != napi_ok) {
         LOGE("createRef for nodeConstructorRef failed, status = %{public}d", status);
         return nullptr;
- 	}
- 	 
- 	napi_value modifyInst;
+    }
+
+    napi_value modifyInst;
     status = napi_new_instance(env, argv[2], 0, nullptr, &modifyInst);
- 	if (status != napi_ok) {
- 	    LOGE("create NodeStatusModify instance failed, status=%{public}d", status);
- 	    return nullptr;
- 	}
- 	 
+    if (status != napi_ok) {
+        LOGE("create NodeStatusModify instance failed, status=%{public}d", status);
+        return nullptr;
+    }
+
     status = napi_create_reference(env, modifyInst, 1, &instance.nodeModifyInstRef);
     if (status != napi_ok || instance.nodeModifyInstRef == nullptr) {
         LOGE("createRef for nodeModifyInstRef failed, status = %{public}d", status);
         return nullptr;
- 	}
- 	 	 
- 	LOGI("KeelsNapiOhRenderInit successfully.");
- 	return nullptr;
+    }
+
+    LOGI("KeelsNapiOhRenderInit successfully.");
+    return nullptr;
+}
+
+napi_value KeelsNapiOhRender::InitC(napi_env env, napi_callback_info info)
+{
+    return KeelsCapiOhRender::Init(env, info);
+}
+
+napi_value KeelsNapiOhRender::DisposeC(napi_env env, napi_callback_info info)
+{
+    return KeelsCapiOhRender::Dispose(env, info);
 }
 
 void KeelsNapiOhRender::MountingNode(void* node, uint64_t width, uint64_t height, float density)
@@ -109,7 +122,8 @@ void KeelsNapiOhRender::MountingNode(void* node, uint64_t width, uint64_t height
     ohosWindow->GetUIContent()->MountThirdPartyUIRoot(node);
 }
 
-napi_value KeelsNapiOhRender::NativeCanvasRenderNodeDraw(napi_env env, napi_callback_info info) {
+napi_value KeelsNapiOhRender::NativeCanvasRenderNodeDraw(napi_env env, napi_callback_info info)
+{
     size_t argc = 2;
     napi_value argv[2];
     napi_status status;
@@ -120,19 +134,19 @@ napi_value KeelsNapiOhRender::NativeCanvasRenderNodeDraw(napi_env env, napi_call
         return nullptr;
     }
 
-    void *canvasPtr = nullptr;
+    void* canvasPtr = nullptr;
     napi_unwrap(env, argv[0], &canvasPtr);
 
     void* rsNodePtr = nullptr;
     napi_value napi_ptr = nullptr;
     status = napi_get_named_property(env, argv[1], "RsRenderNodePtr", &napi_ptr);
-    if(status != napi_ok || napi_ptr == nullptr) {
+    if (status != napi_ok || napi_ptr == nullptr) {
         LOGE("get RsRenderNodePtr failed, status = %{public}d", status);
         return nullptr;
     }
 
     status = napi_get_value_external(env, napi_ptr, &rsNodePtr);
-    if(status != napi_ok || rsNodePtr == nullptr) {
+    if (status != napi_ok || rsNodePtr == nullptr) {
         LOGE("get napi_get_value_external failed, status = %{public}d", status);
         return nullptr;
     }
@@ -141,14 +155,17 @@ napi_value KeelsNapiOhRender::NativeCanvasRenderNodeDraw(napi_env env, napi_call
     return nullptr;
 }
 
-napi_value KeelsNapiOhRender::GetRenderNodeValue(napi_ref ref) {
-    if (!ref || !nodeEnv) return nullptr;
+napi_value KeelsNapiOhRender::GetRenderNodeValue(napi_ref ref)
+{
+    if (!ref || !nodeEnv)
+        return nullptr;
     napi_value val = nullptr;
     napi_get_reference_value(nodeEnv, ref, &val);
     return val;
 }
 
-napi_ref KeelsNapiOhRender::GetRootRenderNodeRef() {
+napi_ref KeelsNapiOhRender::GetRootRenderNodeRef()
+{
     // rootRenderNodeRef is already a napi_ref, increase refcount and return a new ref
     napi_value root = nullptr;
     napi_status status = napi_get_reference_value(nodeEnv, rootRenderNodeRef, &root);
@@ -161,7 +178,8 @@ napi_ref KeelsNapiOhRender::GetRootRenderNodeRef() {
     return ref;
 }
 
-napi_ref KeelsNapiOhRender::CreateCanvasRenderNode(void *rsnode) {
+napi_ref KeelsNapiOhRender::CreateCanvasRenderNode(void* rsnode)
+{
     napi_value constructor;
     napi_status status = napi_get_reference_value(nodeEnv, nodeConstructorRef, &constructor);
     if (status != napi_ok) {
@@ -199,7 +217,8 @@ napi_ref KeelsNapiOhRender::CreateCanvasRenderNode(void *rsnode) {
     return ref;
 }
 
-void KeelsNapiOhRender::AddRenderNodeChild(napi_ref parentRef, napi_ref childRef) {
+void KeelsNapiOhRender::AddRenderNodeChild(napi_ref parentRef, napi_ref childRef)
+{
     if (!childRef || !nodeEnv) {
         LOGE("AddRenderNodeChild failed, childRef or nodeEnv is null");
         return;
@@ -234,7 +253,8 @@ void KeelsNapiOhRender::AddRenderNodeChild(napi_ref parentRef, napi_ref childRef
     }
 }
 
-void KeelsNapiOhRender::RemoveRenderNodeChild(napi_ref parentRef, napi_ref childRef) {
+void KeelsNapiOhRender::RemoveRenderNodeChild(napi_ref parentRef, napi_ref childRef)
+{
     if (!childRef || !parentRef || !nodeEnv) {
         LOGE("RemoveRenderNodeChild failed, childRef or parentRef or nodeEnv is null");
         return;
@@ -269,13 +289,15 @@ void KeelsNapiOhRender::RemoveRenderNodeChild(napi_ref parentRef, napi_ref child
     }
 }
 
-void KeelsNapiOhRender::ReleaseRenderNodeRef(napi_ref ref) {
+void KeelsNapiOhRender::ReleaseRenderNodeRef(napi_ref ref)
+{
     if (ref && nodeEnv) {
         napi_delete_reference(nodeEnv, ref);
     }
 }
 
-void KeelsNapiOhRender::SyncNodeBounds(napi_ref nodeRef, float x, float y, float w, float h) {
+void KeelsNapiOhRender::SyncNodeBounds(napi_ref nodeRef, float x, float y, float w, float h)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeBounds failed, nodeRef or nodeEnv is null");
         return;
@@ -314,7 +336,8 @@ void KeelsNapiOhRender::SyncNodeBounds(napi_ref nodeRef, float x, float y, float
     }
 }
 
-void KeelsNapiOhRender::SyncNodeAlpha(napi_ref nodeRef, float alpha) {
+void KeelsNapiOhRender::SyncNodeAlpha(napi_ref nodeRef, float alpha)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeAlpha failed, nodeRef or nodeEnv is null");
         return;
@@ -330,7 +353,8 @@ void KeelsNapiOhRender::SyncNodeAlpha(napi_ref nodeRef, float alpha) {
     napi_set_named_property(nodeEnv, node, "opacity", napi_alpha);
 }
 
-void KeelsNapiOhRender::SyncNodeScale(napi_ref nodeRef, float scaleX, float scaleY) {
+void KeelsNapiOhRender::SyncNodeScale(napi_ref nodeRef, float scaleX, float scaleY)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeAlpha failed, nodeRef or nodeEnv is null");
         return;
@@ -351,7 +375,8 @@ void KeelsNapiOhRender::SyncNodeScale(napi_ref nodeRef, float scaleX, float scal
     napi_set_named_property(nodeEnv, node, "scale", scale);
 }
 
-void KeelsNapiOhRender::SyncNodeRotation(napi_ref nodeRef, float rotationX, float rotationY, float rotationZ) {
+void KeelsNapiOhRender::SyncNodeRotation(napi_ref nodeRef, float rotationX, float rotationY, float rotationZ)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeRotation failed, nodeRef or nodeEnv is null");
         return;
@@ -374,7 +399,8 @@ void KeelsNapiOhRender::SyncNodeRotation(napi_ref nodeRef, float rotationX, floa
     napi_set_named_property(nodeEnv, node, "rotation", rotation);
 }
 
-void KeelsNapiOhRender::SyncNodeTranslation(napi_ref nodeRef, float translateX, float translateY) {
+void KeelsNapiOhRender::SyncNodeTranslation(napi_ref nodeRef, float translateX, float translateY)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeTranslation failed, nodeRef or nodeEnv is null");
         return;
@@ -395,7 +421,8 @@ void KeelsNapiOhRender::SyncNodeTranslation(napi_ref nodeRef, float translateX, 
     napi_set_named_property(nodeEnv, node, "translation", translation);
 }
 
-void KeelsNapiOhRender::SyncNodePivot(napi_ref nodeRef, float pivotX, float pivotY) {
+void KeelsNapiOhRender::SyncNodePivot(napi_ref nodeRef, float pivotX, float pivotY)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodePivot failed, nodeRef or nodeEnv is null");
         return;
@@ -416,7 +443,8 @@ void KeelsNapiOhRender::SyncNodePivot(napi_ref nodeRef, float pivotX, float pivo
     napi_set_named_property(nodeEnv, node, "pivot", pivot);
 }
 
-void KeelsNapiOhRender::SyncNodeClipToFrame(napi_ref nodeRef, bool clipToFrame) {
+void KeelsNapiOhRender::SyncNodeClipToFrame(napi_ref nodeRef, bool clipToFrame)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeClipToFrame failed, nodeRef or nodeEnv is null");
         return;
@@ -432,12 +460,14 @@ void KeelsNapiOhRender::SyncNodeClipToFrame(napi_ref nodeRef, bool clipToFrame) 
     napi_set_named_property(nodeEnv, node, "clipToFrame", val);
 }
 
-void KeelsNapiOhRender::SyncNodeClipToBounds(napi_ref nodeRef, bool clipToBounds) {
+void KeelsNapiOhRender::SyncNodeClipToBounds(napi_ref nodeRef, bool clipToBounds)
+{
     // ArkTS RenderNode: clipToFrame covers this case
     SyncNodeClipToFrame(nodeRef, clipToBounds);
 }
 
-void KeelsNapiOhRender::SyncNodeBackgroundColor(napi_ref nodeRef, uint32_t color) {
+void KeelsNapiOhRender::SyncNodeBackgroundColor(napi_ref nodeRef, uint32_t color)
+{
     if (!nodeRef || !nodeEnv) {
         LOGE("SyncNodeBackgroundColor failed, nodeRef or nodeEnv is null");
         return;
@@ -453,10 +483,13 @@ void KeelsNapiOhRender::SyncNodeBackgroundColor(napi_ref nodeRef, uint32_t color
     napi_set_named_property(nodeEnv, node, "backgroundColor", napi_color);
 }
 
-void KeelsNapiOhRender::InvalidateRenderNode(napi_ref nodeRef) {
-    if (!nodeRef || !nodeEnv) return;
+void KeelsNapiOhRender::InvalidateRenderNode(napi_ref nodeRef)
+{
+    if (!nodeRef || !nodeEnv)
+        return;
     napi_value node = GetRenderNodeValue(nodeRef);
-    if (!node) return;
+    if (!node)
+        return;
 
     napi_value invalidateFunc;
     napi_status status = napi_get_named_property(nodeEnv, node, "invalidate", &invalidateFunc);
@@ -482,15 +515,17 @@ void KeelsNapiOhRender::SyncModifierToOHNode(napi_ref nodeRef, const std::shared
         return;
     }
 
-     Rosen::RSModifierType type = modifier->GetType();
+    Rosen::RSModifierType type = modifier->GetType();
 
     switch (type) {
         case Rosen::RSModifierType::BOUNDS: {
             // Bounds property is Vector4f {x, y, w, h}
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Rosen::Vector4f>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             const auto& bounds = typedProp->Get();
             SyncNodeBounds(nodeRef, bounds.x_, bounds.y_, bounds.z_, bounds.w_);
             break;
@@ -498,27 +533,33 @@ void KeelsNapiOhRender::SyncModifierToOHNode(napi_ref nodeRef, const std::shared
         case Rosen::RSModifierType::FRAME: {
             // Frame is also Vector4f {x, y, w, h}
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Rosen::Vector4f>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             const auto& frame = typedProp->Get();
             SyncNodeBounds(nodeRef, frame.x_, frame.y_, frame.z_, frame.w_);
             break;
         }
         case Rosen::RSModifierType::ALPHA: {
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<float>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             SyncNodeAlpha(nodeRef, typedProp->Get());
             break;
         }
         case Rosen::RSModifierType::SCALE: {
             // Scale is Vector2f {scaleX, scaleY}
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Rosen::Vector2f>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             const auto& scale = typedProp->Get();
             SyncNodeScale(nodeRef, scale.x_, scale.y_);
             break;
@@ -526,34 +567,42 @@ void KeelsNapiOhRender::SyncModifierToOHNode(napi_ref nodeRef, const std::shared
         case Rosen::RSModifierType::ROTATION: {
             // Rotation Z-axis, float
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<float>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             SyncNodeRotation(nodeRef, 0.0f, 0.0f, typedProp->Get());
             break;
         }
         case Rosen::RSModifierType::ROTATION_X: {
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<float>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             SyncNodeRotation(nodeRef, typedProp->Get(), 0.0f, 0.0f);
             break;
         }
         case Rosen::RSModifierType::ROTATION_Y: {
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<float>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             SyncNodeRotation(nodeRef, 0.0f, typedProp->Get(), 0.0f);
             break;
         }
         case Rosen::RSModifierType::TRANSLATE: {
             // Translate is Vector2f {tx, ty}
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Rosen::Vector2f>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             const auto& translate = typedProp->Get();
             SyncNodeTranslation(nodeRef, translate.x_, translate.y_);
             break;
@@ -561,34 +610,42 @@ void KeelsNapiOhRender::SyncModifierToOHNode(napi_ref nodeRef, const std::shared
         case Rosen::RSModifierType::PIVOT: {
             // Pivot is Vector2f {px, py}
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Rosen::Vector2f>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             const auto& pivot = typedProp->Get();
             SyncNodePivot(nodeRef, pivot.x_, pivot.y_);
             break;
         }
         case Rosen::RSModifierType::CLIP_TO_FRAME: {
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderProperty<bool>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             SyncNodeClipToFrame(nodeRef, typedProp->Get());
             break;
         }
         case Rosen::RSModifierType::CLIP_TO_BOUNDS: {
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderProperty<bool>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             SyncNodeClipToBounds(nodeRef, typedProp->Get());
             break;
         }
         case Rosen::RSModifierType::BACKGROUND_COLOR: {
             auto prop = modifier->GetProperty();
-            if (!prop) break;
+            if (!prop)
+                break;
             auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Color>>(prop);
-            if (!typedProp) break;
+            if (!typedProp)
+                break;
             const auto& color = typedProp->Get();
             // Convert Color to ARGB uint32
             uint32_t argb = color.AsArgbInt();
