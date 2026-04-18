@@ -49,31 +49,48 @@ config("compiler") {
 
   if (current_cpu == "arm") {
     abi_target = "arm-linux-androideabi"
+    clang_target = "armv7a-linux-androideabi$aosp_api_level"
   } else if (current_cpu == "x86") {
     abi_target = "i686-linux-android"
+    clang_target = "i686-linux-android$aosp_api_level"
   } else if (current_cpu == "arm64") {
     abi_target = "aarch64-linux-android"
+    clang_target = "aarch64-linux-android$aosp_api_level"
   } else if (current_cpu == "x86_64") {
     # Place holder for x64 support, not tested.
     abi_target = "x86_64-linux-android"
+    clang_target = "x86_64-linux-android$aosp_api_level"
   } else if (current_cpu == "mipsel") {
     abi_target = "mipsel-linux-android"
+    clang_target = "mipsel-linux-android$aosp_api_level"
   } else if (current_cpu == "mips64el") {
     # Place holder for mips64 support, not tested.
     abi_target = "mips64el-linux-android"
+    clang_target = "mips64el-linux-android$aosp_api_level"
   } else {
     assert(false, "Architecture not supported")
   }
   cflags += [
-    "--target=$abi_target",
+    "--target=$clang_target",
     "-isystem" + rebase_path("$aosp_ndk_root/$aosp_sysroot_subdir/usr/include/$abi_target",
-                             root_build_dir),
-    "-D__ANDROID_API__=$ndk_api_level",
+            root_build_dir),
   ]
-  ldflags += [ "--target=$abi_target" ]
+  ldflags += [ "--target=$clang_target" ]
 
-  if (ndk_api_level < 20) {
+  if (aosp_api_level < 20) {
     cflags += [ "-DHAVE_PTHREAD_COND_TIMEDWAIT_MONOTONIC=1" ]
+  }
+
+  # Android supports native ELF TLS from API 29 onward. For older API levels,
+  # keep thread_local on emutls even when ThinLTO runs code generation at link
+  # time.
+  if (aosp_api_level < 29) {
+    cflags += [ "-femulated-tls" ]
+    ldflags += [ "-femulated-tls" ]
+  }
+
+  if (!is_debug && use_thin_lto && current_toolchain != default_toolchain) {
+    ldflags += [ "-flto=thin" ]
   }
 
   # Assign any flags set for the C compiler to asmflags so that they are sent
