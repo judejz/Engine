@@ -72,8 +72,8 @@ public:
     std::atomic<int32_t> cacheCnt_ = -1;
 
 #ifdef OHOS_FUSION_MODE
- 	napi_ref arkTsRenderNodeRef = nullptr;
-    Keels::Ace::Platform::CApiOhRender *capiRenderNode = nullptr;
+    napi_ref arkTsRenderNodeRef = nullptr;
+    Keels::Ace::Platform::CApiOhRender* capiRenderNode = nullptr;
 #endif
 
     virtual RSRenderNodeType GetType() const

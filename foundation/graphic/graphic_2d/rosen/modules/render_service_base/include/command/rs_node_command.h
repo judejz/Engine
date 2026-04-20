@@ -113,7 +113,7 @@ public:
                 break;
         }
 #ifdef OHOS_FUSION_MODE
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()){
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNodeC(node->capiRenderNode, modifier);
         } else {
             Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
@@ -139,8 +139,8 @@ public:
             value->UpdateNodeIdToPicture(nodeId);
         }
 #ifdef OHOS_FUSION_MODE
-	    // DrawCmdList updated — invalidate the native RenderNode to trigger redraw
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        // DrawCmdList updated — invalidate the native RenderNode to trigger redraw
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNodeC(node->capiRenderNode);
         } else {
             Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);

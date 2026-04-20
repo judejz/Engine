@@ -221,13 +221,13 @@ RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, b
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeC();
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
         }
     } else {
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI())  {
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNodeC(this);
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
@@ -242,13 +242,13 @@ RSRenderNode::RSRenderNode(
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeC();
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
         }
     } else {
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI())  {
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNodeC(this);
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
@@ -263,13 +263,14 @@ void RSRenderNode::AddChild(SharedPtr child, int index)
     if (child == nullptr || child->GetId() == GetId()) {
         return;
     }
- #ifdef OHOS_FUSION_MODE
-    if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+#ifdef OHOS_FUSION_MODE
+    if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
         Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChildC(capiRenderNode, child->capiRenderNode);
     } else {
-        Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+        Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(
+            arkTsRenderNodeRef, child->arkTsRenderNodeRef);
     }
- #endif
+#endif
     // if child already has a parent, remove it from its previous parent
     if (auto prevParent = child->GetParent().lock()) {
         prevParent->RemoveChild(child, true);
@@ -329,12 +330,13 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
         return;
     }
 #ifdef OHOS_FUSION_MODE
-    if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+    if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
         Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChildC(capiRenderNode, child->capiRenderNode);
     } else {
-        Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+        Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(
+            arkTsRenderNodeRef, child->arkTsRenderNodeRef);
     }
- #endif
+#endif
     // break parent-child relationship
     auto it = std::find_if(
         children_.begin(), children_.end(), [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
@@ -1112,7 +1114,7 @@ void RSRenderNode::InternalRemoveSelfFromDisappearingChildren()
 RSRenderNode::~RSRenderNode()
 {
 #ifdef OHOS_FUSION_MODE
-    if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+    if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
         Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeC(capiRenderNode);
         capiRenderNode = nullptr;
     } else {

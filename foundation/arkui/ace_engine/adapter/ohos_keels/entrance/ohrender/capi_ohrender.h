@@ -26,6 +26,6 @@ struct CApiOhRender {
     uint32_t invalidatePropertyValue = 0;
 };
 
-}
+} // namespace Keels::Ace::Platform
 
 #endif

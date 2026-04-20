@@ -69,7 +69,7 @@ void RSCanvasNodeCommandHelper::UpdateRecording(
         drawCmds->UpdateNodeIdToPicture(id);
 #ifdef OHOS_FUSION_MODE
         // DrawCmdList updated — invalidate the native RenderNode to trigger redraw
-        if(Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
+        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
             Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNodeC(node->capiRenderNode);
         } else {
             Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);
