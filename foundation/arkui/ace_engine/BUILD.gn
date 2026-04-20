@@ -14,6 +14,10 @@
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
+ace_enable_llvm_coverage =
+    (defined(enable_coverage) && enable_coverage) ||
+    ace_engine_feature_enable_coverage
+
 # Common config for Ability Cross-platform Environment(ACE) source
 config("ace_config") {
   include_dirs = [
@@ -79,7 +83,7 @@ config("ace_config") {
   }
 
   ldflags = []
-  if (ace_engine_feature_enable_coverage) {
+  if (ace_enable_llvm_coverage) {
     cflags += [ "--coverage" ]
     ldflags += [ "--coverage" ]
   }
@@ -123,7 +127,7 @@ config("ace_test_config") {
   cflags_cc += [ "-fvisibility-inlines-hidden" ]
   ldflags = [ "-Wl,-gc-sections" ]
 
-  if (ace_engine_feature_enable_coverage) {
+  if (ace_enable_llvm_coverage) {
     cflags += [ "--coverage" ]
     ldflags += [ "--coverage" ]
   }
@@ -132,7 +136,7 @@ config("ace_test_config") {
 config("ace_coverage_config") {
   cflags = []
   ldflags = []
-  if (ace_engine_feature_enable_coverage) {
+  if (ace_enable_llvm_coverage) {
     cflags += [ "--coverage" ]
     ldflags += [ "--coverage" ]
   }
