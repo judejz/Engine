@@ -25,7 +25,11 @@ void RSNodeCommandHelper::AddModifier(
     if (node) {
         node->AddModifier(modifier);
 #ifdef OHOS_FUSION_MODE
-        Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            Ace::Platform::KeelsCapiOhRender::GetInstance().SyncModifierToOHNode(node->capiRenderNode, modifier);
+        } else {
+            Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
+        }
 #endif
     }
 }

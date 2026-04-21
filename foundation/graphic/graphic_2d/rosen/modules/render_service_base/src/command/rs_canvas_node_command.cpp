@@ -19,6 +19,7 @@
 #include "pipeline/rs_render_node_gc.h"
 
 #ifdef OHOS_FUSION_MODE
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/capi_ohrender.h"
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
 #endif
 
@@ -68,8 +69,12 @@ void RSCanvasNodeCommandHelper::UpdateRecording(
         }
         drawCmds->UpdateNodeIdToPicture(id);
 #ifdef OHOS_FUSION_MODE
-        // DrawCmdList updated — invalidate the ArkTS node to trigger redraw
-        Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);
+        // DrawCmdList updated — invalidate the native RenderNode to trigger redraw
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            Ace::Platform::KeelsCapiOhRender::GetInstance().InvalidateRenderNode(node->capiRenderNode);
+        } else {
+            Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);
+        }
 #endif
     }
 }
