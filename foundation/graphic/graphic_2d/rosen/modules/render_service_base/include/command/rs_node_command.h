@@ -23,6 +23,7 @@
 #include "property/rs_properties.h"
 
 #ifdef OHOS_FUSION_MODE
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/capi_ohrender.h"
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
 #endif
 
@@ -113,8 +114,8 @@ public:
                 break;
         }
 #ifdef OHOS_FUSION_MODE
-        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-            Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNodeC(node->capiRenderNode, modifier);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            Ace::Platform::KeelsCapiOhRender::GetInstance().SyncModifierToOHNode(node->capiRenderNode, modifier);
         } else {
             Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
         }
@@ -140,8 +141,8 @@ public:
         }
 #ifdef OHOS_FUSION_MODE
         // DrawCmdList updated — invalidate the native RenderNode to trigger redraw
-        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-            Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNodeC(node->capiRenderNode);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            Ace::Platform::KeelsCapiOhRender::GetInstance().InvalidateRenderNode(node->capiRenderNode);
         } else {
             Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);
         }

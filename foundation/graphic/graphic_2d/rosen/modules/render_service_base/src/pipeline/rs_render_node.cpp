@@ -52,6 +52,7 @@
 
 #ifdef OHOS_FUSION_MODE
 #include <napi/native_api.h>
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/capi_ohrender.h"
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
 #endif
 
@@ -221,14 +222,14 @@ RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, b
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeC();
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().GetRootRenderNode();
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
         }
     } else {
-        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNodeC(this);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().CreateCanvasRenderNode(this);
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
         }
@@ -242,14 +243,14 @@ RSRenderNode::RSRenderNode(
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeC();
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().GetRootRenderNode();
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
         }
     } else {
-        if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-            capiRenderNode = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNodeC(this);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().CreateCanvasRenderNode(this);
         } else {
             arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
         }
@@ -264,8 +265,8 @@ void RSRenderNode::AddChild(SharedPtr child, int index)
         return;
     }
 #ifdef OHOS_FUSION_MODE
-    if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-        Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChildC(capiRenderNode, child->capiRenderNode);
+    if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+        Ace::Platform::KeelsCapiOhRender::GetInstance().AddRenderNodeChild(capiRenderNode, child->capiRenderNode);
     } else {
         Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(
             arkTsRenderNodeRef, child->arkTsRenderNodeRef);
@@ -330,8 +331,8 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
         return;
     }
 #ifdef OHOS_FUSION_MODE
-    if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-        Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChildC(capiRenderNode, child->capiRenderNode);
+    if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+        Ace::Platform::KeelsCapiOhRender::GetInstance().RemoveRenderNodeChild(capiRenderNode, child->capiRenderNode);
     } else {
         Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(
             arkTsRenderNodeRef, child->arkTsRenderNodeRef);
@@ -1114,8 +1115,8 @@ void RSRenderNode::InternalRemoveSelfFromDisappearingChildren()
 RSRenderNode::~RSRenderNode()
 {
 #ifdef OHOS_FUSION_MODE
-    if (Ace::Platform::KeelsNapiOhRender::GetInstance().GetEnableCAPI()) {
-        Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeC(capiRenderNode);
+    if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+        Ace::Platform::KeelsCapiOhRender::GetInstance().ReleaseRenderNode(capiRenderNode);
         capiRenderNode = nullptr;
     } else {
         Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeRef(arkTsRenderNodeRef);
