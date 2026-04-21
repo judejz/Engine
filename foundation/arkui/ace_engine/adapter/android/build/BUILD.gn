@@ -20,6 +20,9 @@ import("config.gni")
 
 # libace target
 ohos_shared_library("libkeels_android") {
+  ldflags = []
+  defines = []
+  sources = []
   deps = [
     "$ace_root/build:libace_static_android",
     "//foundation/appframework/icu_data:static_icudata",
@@ -36,13 +39,19 @@ ohos_shared_library("libkeels_android") {
       "$ace_root/interfaces/native:ace_static_ndk",
       "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
     ]
-    ldflags = [
+    ldflags += [
       "-Wl,--undefined=OH_Drawing_TypographyPaint",
     ]
     version_script = "libthird_party_build_android.map"
   }
   part_name = "keels"
   subsystem_name = "arkui"
+
+  if (ace_engine_feature_enable_coverage) {
+    sources += [ "$ace_root/adapter/common/coverage/gcov_dump_engine.c" ]
+    defines += [ "ENABLE_ENGINE_COVERAGE_DUMP" ]
+    ldflags += [ "--coverage" ]
+  }
 }
 
 # Install final jar

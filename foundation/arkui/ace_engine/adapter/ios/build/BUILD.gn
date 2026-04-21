@@ -47,6 +47,8 @@ ohos_shared_library("keels_ios") {
     "-install_name",
     "@rpath/libkeels_ios.framework/libkeels_ios",
   ]
+  defines = []
+  sources = []
 
   deps = [
     "$ace_root/build:libace_static_ios",
@@ -76,6 +78,12 @@ ohos_shared_library("keels_ios") {
 
   part_name = "keels"
   subsystem_name = "arkui"
+
+  if (ace_engine_feature_enable_coverage) {
+    sources += [ "$ace_root/adapter/common/coverage/gcov_dump_engine.c" ]
+    defines += [ "ENABLE_ENGINE_COVERAGE_DUMP" ]
+    ldflags += [ "--coverage" ]
+  }
 }
 
 

@@ -63,6 +63,12 @@ declare_args() {
   ace_engine_feature_enable_split_mode = false
 }
 
+# Keep compatibility with the common build argument while using the Ace
+# feature flag as the single switch for Ace coverage logic.
+if (defined(enable_coverage) && enable_coverage) {
+  ace_engine_feature_enable_coverage = true
+}
+
 enable_dump_drawcmd = false
 is_ohos_standard_system = false
 use_mingw_win = "${current_os}_${current_cpu}" == "mingw_x86_64"
