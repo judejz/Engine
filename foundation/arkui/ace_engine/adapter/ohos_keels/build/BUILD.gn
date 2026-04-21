@@ -17,6 +17,9 @@ import("config.gni")
 
 # libace target
 ohos_shared_library("libkeels_ohos") {
+  ldflags = []
+  defines = []
+  sources = []
   deps = [
     "$ace_root/build:libace_static_ohos_keels",
     "//foundation/appframework/icu_data:static_icudata",
@@ -37,6 +40,12 @@ ohos_shared_library("libkeels_ohos") {
   }
   part_name = "keels"
   subsystem_name = "arkui"
+
+  if (ace_engine_feature_enable_coverage) {
+    sources += [ "$ace_root/adapter/common/coverage/gcov_dump_engine.c" ]
+    defines += [ "ENABLE_ENGINE_COVERAGE_DUMP" ]
+    ldflags += [ "--coverage" ]
+  }
 }
 
 # Install packages
