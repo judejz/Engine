@@ -114,8 +114,8 @@ napi_value KeelsCapiOhRender::Init(napi_env env, napi_callback_info info)
     ArkUI_AttributeItem heightItem = { &heightValue, 1 };
     GetNDKNodeApi()->setAttribute(instance.rootCustomNode_, NODE_HEIGHT, &heightItem);
 
-    OH_ArkUI_RenderNodeUtils_SetSize(instance.rootRenderNode_->renderNode, static_cast<int32_t>(widthPx),
-        static_cast<int32_t>(heightPx));
+    OH_ArkUI_RenderNodeUtils_SetSize(
+        instance.rootRenderNode_->renderNode, static_cast<int32_t>(widthPx), static_cast<int32_t>(heightPx));
     OH_ArkUI_RenderNodeUtils_SetPosition(instance.rootRenderNode_->renderNode, 0, 0);
     OH_ArkUI_RenderNodeUtils_SetDrawRegion(instance.rootRenderNode_->renderNode, 0, 0, widthPx, heightPx);
     OH_ArkUI_RenderNodeUtils_SetClipToFrame(instance.rootRenderNode_->renderNode, 0);
@@ -139,7 +139,8 @@ napi_value KeelsCapiOhRender::Init(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    errCode = static_cast<ArkUI_ErrorCode>(OH_ArkUI_NodeContent_AddNode(instance.rootContentHandle_, instance.rootCustomNode_));
+    errCode = static_cast<ArkUI_ErrorCode>(
+        OH_ArkUI_NodeContent_AddNode(instance.rootContentHandle_, instance.rootCustomNode_));
     if (errCode != ARKUI_ERROR_CODE_NO_ERROR) {
         LOGE("OH_ArkUI_NodeContent_AddNode, error code = %{public}d", errCode);
         return nullptr;
@@ -276,8 +277,8 @@ void KeelsCapiOhRender::SyncNodeBounds(CApiOhRender* node, float x, float y, flo
         OH_ArkUI_RenderNodeUtils_SetPosition(node->renderNode, static_cast<int32_t>(x), static_cast<int32_t>(y)));
     LogRenderNodeError("OH_ArkUI_RenderNodeUtils_SetSize",
         OH_ArkUI_RenderNodeUtils_SetSize(node->renderNode, static_cast<int32_t>(w), static_cast<int32_t>(h)));
-    LogRenderNodeError("OH_ArkUI_RenderNodeUtils_SetDrawRegion",
-        OH_ArkUI_RenderNodeUtils_SetDrawRegion(node->renderNode, x, y, w, h));
+    LogRenderNodeError(
+        "OH_ArkUI_RenderNodeUtils_SetDrawRegion", OH_ArkUI_RenderNodeUtils_SetDrawRegion(node->renderNode, x, y, w, h));
 }
 
 void KeelsCapiOhRender::SyncNodeAlpha(CApiOhRender* node, float alpha)
