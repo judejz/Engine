@@ -513,7 +513,7 @@ void KeelsCapiOhRender::SyncModifierToOHNode(
             if (!prop) {
                 break;
             }
-            auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Rosen::Color>>(prop);
+            auto typedProp = std::static_pointer_cast<Rosen::RSRenderAnimatableProperty<Color>>(prop);
             if (!typedProp) {
                 break;
             }
