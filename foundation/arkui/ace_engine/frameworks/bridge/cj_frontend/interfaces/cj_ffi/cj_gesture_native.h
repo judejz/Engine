@@ -23,42 +23,97 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "ffi_remote_data.h"
 #include "cj_animate_param_ffi.h"
+#include "core/components_ng/gestures/gesture_info.h"
 #include "core/interfaces/native/node/node_api.h"
 
 class NativeGesture : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeGesture, Keels::FFI::FFIData)
 public:
     NativeGesture() : FFIData() {}
 
-    void setArkUIGesture(ArkUIGesture* gesture)
+    ~NativeGesture() override
+    {
+        Dispose();
+    }
+
+    void SetArkUIGesture(ArkUIGesture* gesture)
     {
         gesture_ = gesture;
     }
 
-    ArkUIGesture* getArkUIGesture()
+    void setArkUIGesture(ArkUIGesture* gesture)
+    {
+        SetArkUIGesture(gesture);
+    }
+
+    ArkUIGesture* GetArkUIGesture() const
     {
         return gesture_;
     }
 
+    ArkUIGesture* getArkUIGesture() const
+    {
+        return GetArkUIGesture();
+    }
+
+    void Dispose()
+    {
+        if (!gesture_) {
+            return;
+        }
+        auto* gesture = reinterpret_cast<Keels::Ace::NG::Gesture*>(gesture_);
+        gesture->SetDisposeTag(true);
+        gesture->DecRefCount();
+        gesture_ = nullptr;
+    }
+
 private:
-    ArkUIGesture* gesture_;
+    ArkUIGesture* gesture_ = nullptr;
 };
 
 class NativeGestureGroup : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeGestureGroup, Keels::FFI::FFIData)
 public:
     NativeGestureGroup() : FFIData() {}
 
-    void setArkUIGesture(ArkUIGesture* gesture)
+    ~NativeGestureGroup() override
+    {
+        Dispose();
+    }
+
+    void SetArkUIGesture(ArkUIGesture* gesture)
     {
         gesture_ = gesture;
     }
 
-    ArkUIGesture* getArkUIGesture()
+    void setArkUIGesture(ArkUIGesture* gesture)
+    {
+        SetArkUIGesture(gesture);
+    }
+
+    ArkUIGesture* GetArkUIGesture() const
     {
         return gesture_;
     }
 
+    ArkUIGesture* getArkUIGesture() const
+    {
+        return GetArkUIGesture();
+    }
+
+    void Dispose()
+    {
+        if (!gesture_) {
+            return;
+        }
+        auto* gesture = reinterpret_cast<Keels::Ace::NG::Gesture*>(gesture_);
+        gesture->SetDisposeTag(true);
+        gesture->DecRefCount();
+        gesture_ = nullptr;
+    }
+
 private:
-    ArkUIGesture* gesture_;
+    ArkUIGesture* gesture_ = nullptr;
 };
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_GESTURE_NATIVE_H
