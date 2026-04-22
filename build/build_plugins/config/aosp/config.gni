@@ -183,6 +183,6 @@ if (is_android || is_chromeos) {
   # Toolchain stuff ------------------------------------------------------------
 
   if (aosp_libcpp_lib_dir == "") {
-    aosp_libcpp_lib_dir = "$aosp_ndk_root/$aosp_sysroot_subdir/usr/lib/${_binary_prefix}/${ndk_api_level}"
+    aosp_libcpp_lib_dir = "$aosp_ndk_root/$aosp_sysroot_subdir/usr/lib/${_binary_prefix}/${aosp_api_level}"
   }
 }

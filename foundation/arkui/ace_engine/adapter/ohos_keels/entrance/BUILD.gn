@@ -51,6 +51,7 @@ template("ace_common_source_set") {
 
     if (ohos_fusion_mode) {
       sources += [
+        "$ace_root/adapter/ohos_keels/entrance/ohrender/capi_ohrender.cpp",
         "$ace_root/adapter/ohos_keels/entrance/ohrender/napi_ohrender.cpp",
       ]
     }

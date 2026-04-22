@@ -39,13 +39,7 @@ config("default_coverage") {
 
 config("ut_coverage_config") {
   if (enable_coverage) {
-    cflags = [
-      "-fprofile-instr-generate",
-      "-fcoverage-mapping",
-    ]
-
-    ldflags = [
-      "-fprofile-instr-generate",
-    ]
+    cflags = [ "--coverage" ]
+    ldflags = [ "--coverage" ]
   }
 }

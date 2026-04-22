@@ -29,7 +29,7 @@ config("keels_warning") {
     "-Wno-error=unused-but-set-variable",
     "-Wno-error=unused-but-set-parameter",
     "-Wno-error=option-ignored",
-    "-mno-outline-atomics",
+    "-mno-outline-atomics",               # only suitable for arm64
     "-Wno-deprecated-declarations",
   ]
 }

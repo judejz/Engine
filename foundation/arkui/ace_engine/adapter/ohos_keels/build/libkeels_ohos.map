@@ -1,5 +1,7 @@
 {
   global:
+    dump_coverage_engine*;
+
     extern "C++" {
       construction?vtable?for?Keels::Ace::AceType-in-Keels::Ace::Animator;
       construction?vtable?for?Keels::Ace::AceType-in-Keels::Ace::Container;
