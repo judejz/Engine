@@ -431,10 +431,9 @@ scalar SkiaPath::GetLength(bool forceClosed)
 bool SkiaPath::GetPositionAndTangent(scalar distance, Point& position, Point& tangent, bool forceClosed)
 {
     PathMeasureUpdate(forceClosed);
-    bool ret = false;
     SkPoint skPosition;
     SkVector skTangent;
-    ret = pathMeasure_->getPosTan(distance, &skPosition, &skTangent);
+    bool ret = pathMeasure_->getPosTan(distance, &skPosition, &skTangent);
     if (ret) {
         position.SetX(skPosition.x());
         position.SetY(skPosition.y());

@@ -93,7 +93,6 @@ void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager *resM
 {
     if (resMgr != nullptr) {
         delete resMgr;
-        resMgr = nullptr;
     }
 }
 
@@ -102,7 +101,7 @@ static bool IsLoadHap(const NativeResourceManager *mgr, std::string &hapPath)
     return mgr->resManager->IsLoadHap(hapPath) == RState::SUCCESS ? true : false;
 }
 
-RawDir *LoadRawDirFromHap(const NativeResourceManager *mgr, const std::string dirName)
+RawDir *LoadRawDirFromHap(const NativeResourceManager *mgr, const std::string& dirName)
 {
     std::unique_ptr<RawDir> result = std::make_unique<RawDir>();
     RState state = mgr->resManager->GetRawFileList(dirName, result->fileNameCache.names);
@@ -156,7 +155,7 @@ RawDir *OH_ResourceManager_OpenRawDir(const NativeResourceManager *mgr, const ch
     return result.release();
 }
 
-RawFile *LoadRawFileFromHap(const NativeResourceManager *mgr, const char *fileName, const std::string hapPath)
+RawFile *LoadRawFileFromHap(const NativeResourceManager *mgr, const char *fileName, const std::string& hapPath)
 {
     size_t len;
     std::unique_ptr<uint8_t[]> tmpBuf;
@@ -235,7 +234,6 @@ void OH_ResourceManager_CloseRawDir(RawDir *rawDir)
     AutoMutex mutex(g_rawDirLock);
     if (rawDir != nullptr) {
         delete rawDir;
-        rawDir = nullptr;
     }
 }
 
@@ -316,7 +314,6 @@ void OH_ResourceManager_CloseRawFile(RawFile *rawFile)
     AutoMutex mutex(g_rawFileLock);
     if (rawFile != nullptr) {
         delete rawFile;
-        rawFile = nullptr;
     }
 }
 
@@ -421,7 +418,7 @@ struct RawFile64 {
     explicit RawFile64(std::unique_ptr<Raw> raw) : raw(std::move(raw)) {}
 };
 
-RawFile64 *LoadRawFileFromHap64(const NativeResourceManager *mgr, const char *fileName, const std::string hapPath)
+RawFile64 *LoadRawFileFromHap64(const NativeResourceManager *mgr, const char *fileName, const std::string& hapPath)
 {
     ResourceManager::RawFileDescriptor resMgrDescriptor;
     RState state = mgr->resManager->GetRawFdNdkFromHap(fileName, resMgrDescriptor);
@@ -550,7 +547,6 @@ void OH_ResourceManager_CloseRawFile64(RawFile64 *rawFile)
     AutoMutex mutex(g_rawFile64Lock);
     if (rawFile != nullptr) {
         delete rawFile;
-        rawFile = nullptr;
     }
 }
 

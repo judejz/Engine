@@ -389,7 +389,6 @@ bool ScrollablePattern::CoordinateWithNavigation(double& offset, int32_t source,
     CHECK_NULL_RETURN(navBarPattern_ && navBarPattern_->NeedCoordWithScroll(), false);
 
     auto overOffsets = GetOverScrollOffset(offset);
-    float offsetRemain = 0.0f;
     float offsetCoordinate = offset;
 
     if (!isReactInParentMovement_ && NeedCoordinateScrollWithNavigation(offset, source, overOffsets)) {
@@ -399,6 +398,7 @@ bool ScrollablePattern::CoordinateWithNavigation(double& offset, int32_t source,
     }
 
     if (isReactInParentMovement_) {
+        float offsetRemain = 0.0f;
         if (Positive(offset)) {
             offsetRemain = offset - overOffsets.start;
             offsetCoordinate = overOffsets.start;

@@ -88,8 +88,7 @@ void BitmapFuzzTest001(const uint8_t* data, size_t size)
         pixels[i] = GetObject<uint32_t>();
     }
     uint32_t rowBytes = GetObject<uint32_t>();
-    Keels_Drawing_Bitmap* bitmap1 = Keels_Drawing_BitmapCreateFromPixels(nullptr, nullptr, rowBytes);
-    bitmap1 = Keels_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, rowBytes);
+    Keels_Drawing_Bitmap* bitmap1 = Keels_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, rowBytes);
     if (pixels != nullptr) {
         delete[] pixels;
         pixels = nullptr;

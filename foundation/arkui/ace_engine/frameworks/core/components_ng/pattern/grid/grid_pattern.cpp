@@ -295,15 +295,13 @@ SizeF GridPattern::GetContentSize() const
 
 float GridPattern::GetMainGap() const
 {
-    float mainGap = 0.0;
     auto host = GetHost();
     CHECK_NULL_RETURN(host, 0.0);
     auto geometryNode = host->GetGeometryNode();
     CHECK_NULL_RETURN(geometryNode, 0.0);
     auto viewScopeSize = geometryNode->GetPaddingSize();
     auto layoutProperty = host->GetLayoutProperty<GridLayoutProperty>();
-    mainGap = GridUtils::GetMainGap(layoutProperty, viewScopeSize, gridLayoutInfo_.axis_);
-    return mainGap;
+    return GridUtils::GetMainGap(layoutProperty, viewScopeSize, gridLayoutInfo_.axis_);
 }
 
 bool GridPattern::UpdateCurrentOffset(float offset, int32_t source)
