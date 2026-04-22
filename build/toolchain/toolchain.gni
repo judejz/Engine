@@ -50,7 +50,7 @@ declare_args() {
     if (target_os == "ohos_keels") {
       clang_version = "15.0.4"
     } else {
-      if (target_os == "android" && ndk_api_level < 28) {
+      if (target_os == "android" && aosp_api_level < 27) {
         clang_version = "18"
       } else {
         clang_version = "17.0.2"

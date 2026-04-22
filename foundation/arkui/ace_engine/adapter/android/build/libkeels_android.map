@@ -1,5 +1,7 @@
 {
   global:
+    dump_coverage_engine*;
+
     extern "C++" {
       JNI_OnLoad;
 

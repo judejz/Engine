@@ -45,6 +45,7 @@
 #include "drawable/rs_render_node_drawable_adapter.h"
 
 #ifdef OHOS_FUSION_MODE
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/capi_ohrender.h"
 #include <napi/native_api.h>
 #endif
 
@@ -71,7 +72,8 @@ public:
     std::atomic<int32_t> cacheCnt_ = -1;
 
 #ifdef OHOS_FUSION_MODE
- 	napi_ref arkTsRenderNodeRef = nullptr;
+    napi_ref arkTsRenderNodeRef = nullptr;
+    Keels::Ace::Platform::CApiOhRender* capiRenderNode = nullptr;
 #endif
 
     virtual RSRenderNodeType GetType() const

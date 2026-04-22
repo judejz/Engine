@@ -12,7 +12,7 @@ if (!is_llvm_build) {
   if (target_os == "ohos_keels") {
     default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm-ohos"
   } else {
-    if (target_os == "android" && ndk_api_level < 28) {
+    if (target_os == "android" && aosp_api_level < 27) {
       default_clang_base_path = "$aosp_ndk_root/toolchains/llvm/prebuilt/${aosp_host_os}-${aosp_host_arch}"
     } else {
       default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm"

@@ -52,6 +52,7 @@
 
 #ifdef OHOS_FUSION_MODE
 #include <napi/native_api.h>
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/capi_ohrender.h"
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
 #endif
 
@@ -221,9 +222,17 @@ RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, b
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().GetRootRenderNode();
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        }
     } else {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        }
     }
 #endif
 }
@@ -234,9 +243,17 @@ RSRenderNode::RSRenderNode(
 {
 #ifdef OHOS_FUSION_MODE
     if (id == 0) {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().GetRootRenderNode();
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+        }
     } else {
-        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+            capiRenderNode = Ace::Platform::KeelsCapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        } else {
+            arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+        }
     }
 #endif
 }
@@ -247,9 +264,14 @@ void RSRenderNode::AddChild(SharedPtr child, int index)
     if (child == nullptr || child->GetId() == GetId()) {
         return;
     }
- #ifdef OHOS_FUSION_MODE
-    Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
- #endif
+#ifdef OHOS_FUSION_MODE
+    if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+        Ace::Platform::KeelsCapiOhRender::GetInstance().AddRenderNodeChild(capiRenderNode, child->capiRenderNode);
+    } else {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(
+            arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+    }
+#endif
     // if child already has a parent, remove it from its previous parent
     if (auto prevParent = child->GetParent().lock()) {
         prevParent->RemoveChild(child, true);
@@ -309,8 +331,13 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
         return;
     }
 #ifdef OHOS_FUSION_MODE
-    Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
- #endif
+    if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+        Ace::Platform::KeelsCapiOhRender::GetInstance().RemoveRenderNodeChild(capiRenderNode, child->capiRenderNode);
+    } else {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(
+            arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+    }
+#endif
     // break parent-child relationship
     auto it = std::find_if(
         children_.begin(), children_.end(), [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
@@ -1088,8 +1115,13 @@ void RSRenderNode::InternalRemoveSelfFromDisappearingChildren()
 RSRenderNode::~RSRenderNode()
 {
 #ifdef OHOS_FUSION_MODE
-    Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeRef(arkTsRenderNodeRef);
-    arkTsRenderNodeRef = nullptr;
+    if (Ace::Platform::KeelsCapiOhRender::IsEnabled()) {
+        Ace::Platform::KeelsCapiOhRender::GetInstance().ReleaseRenderNode(capiRenderNode);
+        capiRenderNode = nullptr;
+    } else {
+        Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeRef(arkTsRenderNodeRef);
+        arkTsRenderNodeRef = nullptr;
+    }
 #endif
     if (appPid_ != 0) {
         RSSingleFrameComposer::AddOrRemoveAppPidToMap(false, appPid_);
