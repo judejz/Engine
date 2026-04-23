@@ -44,38 +44,35 @@ using AppMain = Keels::AbilityRuntime::Platform::AppMain;
     NSArray *arguments = processInfo.arguments;
     @try {
         if (arguments) {
-            if ([arguments containsObject:@"test"]) {
-                NSString *bundleName = [NSString new];
-                NSString *moduleName = [NSString new];
-                NSString *unittest = [NSString new];
-                NSString *timeout = [NSString new];
-                for (int i = 1; i < arguments.count; i++) {
-                    if ([arguments[i] isEqualToString:@"bundleName"]) {
-                        if (i + 1 < arguments.count) {
-                            bundleName = arguments[i+1];
-                        }
-                    } else if ([arguments[i] isEqualToString:@"moduleName"]) {
-                        if (i + 1 < arguments.count) {
-                            moduleName = arguments[i+1];
-                        }
-                    } else if ([arguments[i] isEqualToString:@"unittest"]) {
-                        if (i + 1 < arguments.count) {
-                            unittest = arguments[i+1];
-                        }
-                    } else if ([arguments[i] isEqualToString:@"timeout"]) {
-                        if (i + 1 < arguments.count) {
-                            timeout = arguments[i+1];
-                        }
+            NSLog(@"%s, Start creating abilityDelegate", __FUNCTION__);
+            NSString *bundleName = [NSString new];
+            NSString *moduleName = [NSString new];
+            NSString *unittest = [NSString new];
+            NSString *timeout = [NSString new];
+            for (int i = 1; i < arguments.count; i++) {
+                if ([arguments[i] isEqualToString:@"bundleName"]) {
+                    if (i + 1 < arguments.count) {
+                        bundleName = arguments[i+1];
+                    }
+                } else if ([arguments[i] isEqualToString:@"moduleName"]) {
+                    if (i + 1 < arguments.count) {
+                        moduleName = arguments[i+1];
+                    }
+                } else if ([arguments[i] isEqualToString:@"unittest"]) {
+                    if (i + 1 < arguments.count) {
+                        unittest = arguments[i+1];
+                    }
+                } else if ([arguments[i] isEqualToString:@"timeout"]) {
+                    if (i + 1 < arguments.count) {
+                        timeout = arguments[i+1];
                     }
                 }
-                std::string bundleNameString = [bundleName UTF8String];
-                std::string moduleNameString = [moduleName UTF8String];
-                std::string unittestString = [unittest UTF8String];
-                std::string timeoutString = [timeout UTF8String];
-                AppMain::GetInstance()->PrepareAbilityDelegator(bundleNameString, moduleNameString, unittestString, timeoutString);
-            } else {
-                NSLog(@"%s, No need to start creating abilityDelegate", __FUNCTION__);
             }
+            std::string bundleNameString = [bundleName UTF8String];
+            std::string moduleNameString = [moduleName UTF8String];
+            std::string unittestString = [unittest UTF8String];
+            std::string timeoutString = [timeout UTF8String];
+            AppMain::GetInstance()->PrepareAbilityDelegator(bundleNameString, moduleNameString, unittestString, timeoutString);
         }
     } @catch (NSException *exception) {
         NSLog(@"NSException %@",exception);
