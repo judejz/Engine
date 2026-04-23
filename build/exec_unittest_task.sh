@@ -390,6 +390,8 @@ sync_gcda_to_workspace
 echo ">>> Capture lcov coverage data"
 
 lcov --capture \
+    --ignore-errors inconsistent \
+    --ignore-errors format \
     --directory "$BUILD_SCAN_ROOT" \
     --gcov-tool "$GCOV_TOOL" \
     --output-file "$LCOV_INFO_FILE"
@@ -397,15 +399,23 @@ lcov --capture \
 echo ">>> Filter coverage data"
 
 lcov --remove "$LCOV_INFO_FILE" \
+    --ignore-errors inconsistent \
+    --ignore-errors format \
+    --ignore-errors unused \
     "*/third_party/*" \
     "*/test/unittest/*" \
     "*/Android/Sdk/*" \
     "*/ndk/*" \
+    "*/Applications/Xcode.app/*" \
+    "*v1/*" \
     --output-file "$LCOV_FILTERED_INFO_FILE"
 
 echo ">>> Generate HTML coverage report"
 
 genhtml "$LCOV_FILTERED_INFO_FILE" \
+    --ignore-errors inconsistent \
+    --ignore-errors corrupt \
+    --ignore-errors category \
     --output-directory "$HTML_REPORT_DIR"
 
 echo ""

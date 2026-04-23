@@ -77,6 +77,8 @@ out/keels/keels/darwin/keels/engine/framework/arkui/ios-arm64-simulator/framewor
 
 即可在 ```coverage_output/<target_os>/<unittest_executable_name>```目录下获取覆盖率报告的html。
 
+`注：当前 Engine 覆盖率生成时忽略了部分 lcov/genhtml 元数据一致性错误，因此函数级覆盖率可能存在局部偏差，行覆盖率更适合作为主要参考。`
+
 ## 4. 贡献单元测试
 
 请在 ```foundation/arkui/ace_engine/test/unittest```目录下编写单元测试，单元测试的目录结构尽量保持和生产代码一致。
