@@ -402,15 +402,16 @@ void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::functi
     const NG::MenuParam& menuParam, const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset)
 {
     LOGI("Show menu ng enter");
-    CHECK_NULL_VOID(window_);
-    auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
-    CHECK_NULL_VOID(aceContainer);
-    auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
+    ContainerScope scope(childContainerId_);
+    auto container = Container::Current();
+    CHECK_NULL_VOID(container);
+    auto context = DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
     CHECK_NULL_VOID(context);
     auto overlay = context->GetOverlayManager();
     CHECK_NULL_VOID(overlay);
     ShowWindow();
     ResizeWindow();
+    CHECK_NULL_VOID(window_);
     isMenuWindow_ = isShowed_;
     window_->SetTouchable(true);
     NG::ScopedViewStackProcessor builderViewStackProcessor;
@@ -486,6 +487,7 @@ void SubwindowAndroid::ClearMenuNG(int32_t targetId, bool inWindow, bool showAni
             overlay->CleanMenuInSubWindowWithAnimation();
         } else {
             overlay->CleanMenuInSubWindow(targetId);
+            overlay->RemoveFilter();
         }
         HideWindow();
         context->FlushPipelineImmediately();
@@ -693,6 +695,7 @@ void SubwindowAndroid::HideFilter()
     auto manager = parentPipeline->GetOverlayManager();
     CHECK_NULL_VOID(manager);
     ContainerScope scope(parentContainerId_);
+    manager->SetFilterActive(false);
     manager->RemoveFilterAnimation();
 }
 
