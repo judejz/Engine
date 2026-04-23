@@ -413,6 +413,7 @@ void SubwindowOhos::ShowMenuNG(std::function<void()>&& buildFunc, std::function<
     ResizeWindow();
     isMenuWindow_ = isShowed_;
     window_->SetTouchable(true);
+    ContainerScope scope(childContainerId_);
     NG::ScopedViewStackProcessor builderViewStackProcessor;
     buildFunc();
     auto customNode = NG::ViewStackProcessor::GetInstance()->Finish();
@@ -486,6 +487,7 @@ void SubwindowOhos::ClearMenuNG(int32_t targetId, bool inWindow, bool showAnimat
             overlay->CleanMenuInSubWindowWithAnimation();
         } else {
             overlay->CleanMenuInSubWindow(targetId);
+            overlay->RemoveFilter();
         }
         HideWindow();
         context->FlushPipelineImmediately();
@@ -693,6 +695,7 @@ void SubwindowOhos::HideFilter()
     auto manager = parentPipeline->GetOverlayManager();
     CHECK_NULL_VOID(manager);
     ContainerScope scope(parentContainerId_);
+    manager->SetFilterActive(false);
     manager->RemoveFilterAnimation();
 }
 
