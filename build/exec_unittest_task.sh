@@ -235,6 +235,7 @@ check_coverage_tools() {
     local missing_tools=()
     local install_hint="sudo apt update && sudo apt install lcov gcovr"
     local universe_hint="sudo add-apt-repository universe && sudo apt update && sudo apt install lcov gcovr"
+    local macos_hint="brew install lcov"
 
     if ! command -v lcov >/dev/null 2>&1; then
         missing_tools+=("lcov")
@@ -249,10 +250,20 @@ check_coverage_tools() {
     if [[ ${#missing_tools[@]} -ne 0 ]]; then
         echo "ERROR: missing coverage tools: ${missing_tools[*]}"
         echo "This script generates gcno/gcda coverage reports with lcov/genhtml."
-        echo "On Ubuntu/Debian, install the required tools with:"
-        echo "  $install_hint"
-        echo "If apt cannot find lcov, enable the universe repository first:"
-        echo "  $universe_hint"
+        if [[ "$OS" == "Darwin" ]]; then
+            echo "On macOS, install the required tools with:"
+            echo "  $macos_hint"
+            echo "For gcov/llvm-cov, ensure one of the following is available:"
+            echo "  xcode-select --install"
+            echo "  ./build/prebuilts_download.sh"
+            echo "The repo prebuilts should provide llvm-cov at:"
+            echo "  $LLVM_PATH/llvm-cov"
+        else
+            echo "On Ubuntu/Debian, install the required tools with:"
+            echo "  $install_hint"
+            echo "If apt cannot find lcov, enable the universe repository first:"
+            echo "  $universe_hint"
+        fi
         echo "Then verify the installation with:"
         echo "  command -v lcov"
         echo "  command -v genhtml"
@@ -390,6 +401,8 @@ sync_gcda_to_workspace
 echo ">>> Capture lcov coverage data"
 
 lcov --capture \
+    --ignore-errors inconsistent \
+    --ignore-errors format \
     --directory "$BUILD_SCAN_ROOT" \
     --gcov-tool "$GCOV_TOOL" \
     --output-file "$LCOV_INFO_FILE"
@@ -397,15 +410,23 @@ lcov --capture \
 echo ">>> Filter coverage data"
 
 lcov --remove "$LCOV_INFO_FILE" \
+    --ignore-errors inconsistent \
+    --ignore-errors format \
+    --ignore-errors unused \
     "*/third_party/*" \
     "*/test/unittest/*" \
     "*/Android/Sdk/*" \
     "*/ndk/*" \
+    "*/Applications/Xcode.app/*" \
+    "*v1/*" \
     --output-file "$LCOV_FILTERED_INFO_FILE"
 
 echo ">>> Generate HTML coverage report"
 
 genhtml "$LCOV_FILTERED_INFO_FILE" \
+    --ignore-errors inconsistent \
+    --ignore-errors corrupt \
+    --ignore-errors category \
     --output-directory "$HTML_REPORT_DIR"
 
 echo ""
