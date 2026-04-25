@@ -200,6 +200,9 @@ trap cleanup_temp_files EXIT
 
 prepare_gcov_tool() {
     local llvm_cov_bin="${LLVM_PATH}/llvm-cov"
+    local android_sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+    local ndk_llvm_cov_bin=""
+    local ndk_host_dir=""
 
     if [[ -n "$GCOV_TOOL" ]]; then
         if [[ -x "$GCOV_TOOL" ]]; then
@@ -212,6 +215,24 @@ prepare_gcov_tool() {
         if [[ -n "$resolved_tool" ]]; then
             GCOV_TOOL="$resolved_tool"
             GCOV_TOOL_HINT="user-specified gcov tool"
+            return
+        fi
+    fi
+
+    if [[ "$TARGET_OS" == "android" && -n "$android_sdk_root" ]]; then
+        if [[ "$OS" == "Darwin" ]]; then
+            ndk_host_dir="darwin-x86_64"
+        elif [[ "$OS" == "Linux" ]]; then
+            ndk_host_dir="linux-x86_64"
+        fi
+
+        ndk_llvm_cov_bin="${android_sdk_root}/ndk/27.2.12479018/toolchains/llvm/prebuilt/${ndk_host_dir}/bin/llvm-cov"
+        if [[ -x "$ndk_llvm_cov_bin" ]]; then
+            GCOV_WRAPPER=$(mktemp /tmp/llvm-cov-gcov-wrapper.XXXXXX)
+            printf '#!/usr/bin/env bash\nexec "%s" gcov "$@"\n' "$ndk_llvm_cov_bin" > "$GCOV_WRAPPER"
+            chmod +x "$GCOV_WRAPPER"
+            GCOV_TOOL="$GCOV_WRAPPER"
+            GCOV_TOOL_HINT="auto-generated wrapper around ${ndk_llvm_cov_bin} gcov"
             return
         fi
     fi
@@ -235,6 +256,7 @@ check_coverage_tools() {
     local missing_tools=()
     local install_hint="sudo apt update && sudo apt install lcov gcovr"
     local universe_hint="sudo add-apt-repository universe && sudo apt update && sudo apt install lcov gcovr"
+    local macos_hint="brew install lcov"
 
     if ! command -v lcov >/dev/null 2>&1; then
         missing_tools+=("lcov")
@@ -249,10 +271,20 @@ check_coverage_tools() {
     if [[ ${#missing_tools[@]} -ne 0 ]]; then
         echo "ERROR: missing coverage tools: ${missing_tools[*]}"
         echo "This script generates gcno/gcda coverage reports with lcov/genhtml."
-        echo "On Ubuntu/Debian, install the required tools with:"
-        echo "  $install_hint"
-        echo "If apt cannot find lcov, enable the universe repository first:"
-        echo "  $universe_hint"
+        if [[ "$OS" == "Darwin" ]]; then
+            echo "On macOS, install the required tools with:"
+            echo "  $macos_hint"
+            echo "For gcov/llvm-cov, ensure one of the following is available:"
+            echo "  xcode-select --install"
+            echo "  ./build/prebuilts_download.sh"
+            echo "The repo prebuilts should provide llvm-cov at:"
+            echo "  $LLVM_PATH/llvm-cov"
+        else
+            echo "On Ubuntu/Debian, install the required tools with:"
+            echo "  $install_hint"
+            echo "If apt cannot find lcov, enable the universe repository first:"
+            echo "  $universe_hint"
+        fi
         echo "Then verify the installation with:"
         echo "  command -v lcov"
         echo "  command -v genhtml"
@@ -390,6 +422,8 @@ sync_gcda_to_workspace
 echo ">>> Capture lcov coverage data"
 
 lcov --capture \
+    --ignore-errors inconsistent \
+    --ignore-errors format \
     --directory "$BUILD_SCAN_ROOT" \
     --gcov-tool "$GCOV_TOOL" \
     --output-file "$LCOV_INFO_FILE"
@@ -397,15 +431,23 @@ lcov --capture \
 echo ">>> Filter coverage data"
 
 lcov --remove "$LCOV_INFO_FILE" \
+    --ignore-errors inconsistent \
+    --ignore-errors format \
+    --ignore-errors unused \
     "*/third_party/*" \
     "*/test/unittest/*" \
     "*/Android/Sdk/*" \
     "*/ndk/*" \
+    "*/Applications/Xcode.app/*" \
+    "*v1/*" \
     --output-file "$LCOV_FILTERED_INFO_FILE"
 
 echo ">>> Generate HTML coverage report"
 
 genhtml "$LCOV_FILTERED_INFO_FILE" \
+    --ignore-errors inconsistent \
+    --ignore-errors corrupt \
+    --ignore-errors category \
     --output-directory "$HTML_REPORT_DIR"
 
 echo ""
