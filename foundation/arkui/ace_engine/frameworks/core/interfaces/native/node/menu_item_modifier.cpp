@@ -41,7 +41,7 @@ void ResetMenuItemSelected(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    MenuItemModelNG::SetSelected(frameNode, false);
+    MenuItemModelNG::ResetSelected(frameNode);
 }
 
 void SetLabelFontColor(ArkUINodeHandle node, const uint32_t color)

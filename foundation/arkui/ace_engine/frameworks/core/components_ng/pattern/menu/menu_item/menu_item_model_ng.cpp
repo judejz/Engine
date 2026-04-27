@@ -285,6 +285,17 @@ void MenuItemModelNG::SetSelected(FrameNode* frameNode, bool isSelected)
     eventHub->SetCurrentUIState(UI_STATE_SELECTED, isSelected);
 }
 
+void MenuItemModelNG::ResetSelected(FrameNode* frameNode)
+{
+    CHECK_NULL_VOID(frameNode);
+    auto pattern = frameNode->GetPattern<MenuItemPattern>();
+    CHECK_NULL_VOID(pattern);
+    pattern->ResetSelected();
+    auto eventHub = frameNode->GetEventHub<MenuItemEventHub>();
+    CHECK_NULL_VOID(eventHub);
+    eventHub->SetCurrentUIState(UI_STATE_SELECTED, false);
+}
+
 void MenuItemModelNG::SetLabelFontColor(FrameNode* frameNode, const std::optional<Color>& color)
 {
     if (color.has_value()) {

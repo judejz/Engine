@@ -41,6 +41,7 @@ public:
     void SetSelectIconSymbol(std::function<void(WeakPtr<NG::FrameNode>)>&& symbolApply) override;
 
     static void SetSelected(FrameNode* frameNode, bool isSelected = false);
+    static void ResetSelected(FrameNode* frameNode);
     static void SetLabelFontColor(FrameNode* frameNode, const std::optional<Color>& color);
     static void SetLabelFontSize(FrameNode* frameNode, const Dimension& fontSize);
     static void SetLabelFontWeight(FrameNode* frameNode, FontWeight weight);
