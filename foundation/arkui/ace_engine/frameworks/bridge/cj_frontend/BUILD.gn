@@ -32,6 +32,8 @@ template("cj_frontend_source_set") {
     deps += [
       "//foundation/arkui/interfaces:ace_interfaces",
       "//foundation/arkui/interfaces:cj_bind_ffi_source",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics:2d_graphics",
+      "//third_party/bounds_checking_function:libsec_static",
     ]
     # external_deps = [
     #   # "ets_runtime:libark_jsruntime",

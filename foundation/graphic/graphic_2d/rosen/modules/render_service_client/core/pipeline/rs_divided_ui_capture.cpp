@@ -15,6 +15,7 @@
 
 #include "pipeline/rs_divided_ui_capture.h"
 
+#include <cstring>
 #include <memory>
 #include <mutex>
 #ifdef ROSEN_OHOS
@@ -64,6 +65,13 @@ std::shared_ptr<Media::PixelMap> RSDividedUICapture::TakeLocalCapture()
         ROSEN_LOGE("RSDividedUICapture::TakeLocalCapture: pixelmap == nullptr!");
         return nullptr;
     }
+    auto pixels = pixelmap->GetWritablePixels();
+    auto byteCount = pixelmap->GetByteCount();
+    if (pixels == nullptr || byteCount <= 0) {
+        ROSEN_LOGE("RSDividedUICapture::TakeLocalCapture: pixelmap pixels invalid!");
+        return nullptr;
+    }
+    std::memset(pixels, 0, static_cast<size_t>(byteCount));
     auto drSurface = CreateSurface(pixelmap);
     if (drSurface == nullptr) {
         return nullptr;

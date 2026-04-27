@@ -15,8 +15,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/matrix4/cj_matrix4_ffi.h"
 
-#include <algorithm>
 #include <vector>
+
+#include "draw/canvas.h"
 
 #include "base/utils/utils.h"
 
@@ -175,11 +176,48 @@ void FfiOHOSMatrix4Skew(int64_t id, float x, float y)
 {
     auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
     if (nativeMatrix != nullptr) {
-        auto result = Matrix4::CreateSkew(x, y) * nativeMatrix->GetMatrix4();
+        auto result = Matrix4::CreateFactorSkew(x, y) * nativeMatrix->GetMatrix4();
         nativeMatrix->SetMatrix4(std::move(result));
     } else {
         LOGE("FfiOHOSMatrix4Skew: invalid id of Matrix4");
     }
+}
+
+void SetMatrix4PolyToPoly(const int64_t id, const std::vector<Keels::Ace::NG::PointT<int32_t>>& totalPoint)
+{
+    auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
+    if (nativeMatrix == nullptr) {
+        LOGE("SetMatrix4PolyToPoly: invalid id of Matrix4");
+        return;
+    }
+    auto matrix3d = Keels::Rosen::Drawing::Matrix();
+    auto matrix = nativeMatrix->GetMatrix4();
+    /**
+     * When converting from matrix4 to matrix3
+     * [a b c]    [a b 0 c]
+     * [d e f] -> [d e 0 f]
+     * [g h i]    [0 0 1 0]
+     *            [g h 0 i]
+     */
+    // cangjie remains consistent with arkts
+    matrix3d.SetMatrix(matrix.Get(0, 0), matrix.Get(1, 0), matrix.Get(3, 0), matrix.Get(0, 1), matrix.Get(1, 1),
+        matrix.Get(3, 1), matrix.Get(0, 3), matrix.Get(1, 3), matrix.Get(3, 3));
+    size_t arrayLength = totalPoint.size() / 2;
+    std::vector<Keels::Rosen::Drawing::PointF> src(arrayLength);
+    std::vector<Keels::Rosen::Drawing::PointF> dst(arrayLength);
+    for (size_t i = 0; i < arrayLength; i++) {
+        auto point = totalPoint[i];
+        src[i] = Keels::Rosen::Drawing::Point(point.GetX(), point.GetY());
+    }
+    for (size_t i = 0; i < arrayLength; i++) {
+        auto point = totalPoint[i + arrayLength];
+        dst[i] = Keels::Rosen::Drawing::Point(point.GetX(), point.GetY());
+    }
+    matrix3d.SetPolyToPoly(src.data(), dst.data(), arrayLength);
+    // cangjie remains consistent with arkts
+    Matrix4 retMatrix4(matrix3d.Get(0), matrix3d.Get(1), 0, matrix3d.Get(2), matrix3d.Get(3), matrix3d.Get(4), 0,
+        matrix3d.Get(5), 0, 0, 1, 0, matrix3d.Get(6), matrix3d.Get(7), 0, matrix3d.Get(8));
+    nativeMatrix->SetMatrix4(std::move(retMatrix4));
 }
 
 void FfiOHOSMatrix4SetPolyToPoly(int64_t id, FfiPolyToPolyOptions option)
@@ -193,35 +231,38 @@ void FfiOHOSMatrix4SetPolyToPoly(int64_t id, FfiPolyToPolyOptions option)
         LOGE("FfiOHOSMatrix4SetPolyToPoly: null source or target points");
         return;
     }
-
-    const auto& srcX = *reinterpret_cast<std::vector<int32_t>*>(option.srcX);
-    const auto& srcY = *reinterpret_cast<std::vector<int32_t>*>(option.srcY);
-    const auto& dstX = *reinterpret_cast<std::vector<int32_t>*>(option.dstX);
-    const auto& dstY = *reinterpret_cast<std::vector<int32_t>*>(option.dstY);
-    int32_t srcIndex = std::max(option.srcIndex, 0);
-    int32_t dstIndex = std::max(option.dstIndex, 0);
-    int32_t pointCount = std::clamp(option.pointCount, 0, 4);
-    if (pointCount <= 0) {
+    const auto& xSrcVector = *reinterpret_cast<std::vector<int32_t>*>(option.srcX);
+    const auto& ySrcVector = *reinterpret_cast<std::vector<int32_t>*>(option.srcY);
+    const auto& xDstVector = *reinterpret_cast<std::vector<int32_t>*>(option.dstX);
+    const auto& yDstVector = *reinterpret_cast<std::vector<int32_t>*>(option.dstY);
+    int32_t srcIndex = option.srcIndex;
+    int32_t dstIndex = option.dstIndex;
+    int32_t pointCount = option.pointCount;
+    if (pointCount <= 0 || pointCount > static_cast<int32_t>(xSrcVector.size()) ||
+        pointCount > static_cast<int32_t>(xDstVector.size())) {
+        LOGE("setpPolyToPoly pointCount out of range pointCount:%{public}d, src size:%{public}d, dst size:%{public}d",
+            static_cast<int>(pointCount), static_cast<int>(xSrcVector.size()), static_cast<int>(xDstVector.size()));
         return;
     }
-
-    auto srcNeed = static_cast<size_t>(srcIndex + pointCount);
-    auto dstNeed = static_cast<size_t>(dstIndex + pointCount);
-    if (srcX.size() < srcNeed || srcY.size() < srcNeed || dstX.size() < dstNeed || dstY.size() < dstNeed) {
-        LOGE("FfiOHOSMatrix4SetPolyToPoly: invalid source or target points");
+    if (srcIndex < 0 || (pointCount + srcIndex) > static_cast<int32_t>(xSrcVector.size())) {
+        LOGE("setpPolyToPoly srcIndex out of range srcIndex:%{public}d, pointCount:%{public}d, src size%{public}d",
+            static_cast<int>(srcIndex), static_cast<int>(pointCount), static_cast<int>(xSrcVector.size()));
         return;
     }
-
-    // Minimal viable mapping: when 1 point is given, map source point to target point by translation.
-    if (pointCount == 1) {
-        float tx = static_cast<float>(dstX[dstIndex] - srcX[srcIndex]);
-        float ty = static_cast<float>(dstY[dstIndex] - srcY[srcIndex]);
-        auto result = Matrix4::CreateTranslate(tx, ty, 0.0f) * nativeMatrix->GetMatrix4();
-        nativeMatrix->SetMatrix4(std::move(result));
+    if (dstIndex < 0 || (pointCount + dstIndex) > static_cast<int32_t>(xDstVector.size())) {
+        LOGE("setpPolyToPoly dstIndex out of range dstIndex:%{public}d, pointCount:%{public}d, dst size%{public}d",
+            static_cast<int>(dstIndex), static_cast<int>(pointCount), static_cast<int>(xDstVector.size()));
         return;
     }
-
-    // For 2-4 points, keep ABI and symbol compatibility; full perspective fitting is not available here yet.
-    LOGW("FfiOHOSMatrix4SetPolyToPoly: pointCount %{public}d currently uses no-op fallback", pointCount);
+    VectorPoints totalPoints;
+    int srcLastIndex = pointCount + srcIndex;
+    int dstLastIndex = pointCount + dstIndex;
+    for (int i = srcIndex; i < srcLastIndex; i++) {
+        totalPoints.push_back(Keels::Ace::NG::PointT(xSrcVector[i], ySrcVector[i]));
+    }
+    for (int i = dstIndex; i < dstLastIndex; i++) {
+        totalPoints.push_back(Keels::Ace::NG::PointT(xDstVector[i], yDstVector[i]));
+    }
+    SetMatrix4PolyToPoly(id, totalPoints);
 }
 }
