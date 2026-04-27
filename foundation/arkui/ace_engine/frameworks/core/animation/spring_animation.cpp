@@ -71,12 +71,10 @@ void SpringAnimation::UpdatePosition(float normalized)
 
 void SpringAnimation::InitEstimateDuration()
 {
-    float position = 0.0f;
-    float velocity = 0.0f;
     float time = 1.0f / DEFAULT_ESTIMATE_STEPS;
     for (int32_t i = 1; i < DEFAULT_ESTIMATE_STEPS; ++i) {
-        position = endPosition_ - solution_->Position(time * i);
-        velocity = solution_->Velocity(time * i);
+        float position = endPosition_ - solution_->Position(time * i);
+        float velocity = solution_->Velocity(time * i);
         if (NearEqual(position, endPosition_, valueThreshold_) && NearZero(velocity, velocityThreshold_)) {
             estimateDuration_ = time * i;
             break;

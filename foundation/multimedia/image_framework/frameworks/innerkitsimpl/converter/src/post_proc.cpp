@@ -812,12 +812,15 @@ bool PostProc::ScalePixelMapEx(const Size& desiredSize, PixelMap& pixelMap, cons
             return false;
         }
         inBuf = malloc(allocSize);
+        if (inBuf == nullptr) {
+            mem->Release();
+            IMAGE_LOGE("ScalePixelMapEx malloc failed");
+            return false;
+        }
         srcPixels[0] = reinterpret_cast<uint8_t*>(inBuf);
         errno_t errRet = memcpy_s(inBuf, allocSize, pixelMap.GetWritablePixels(), byteCount);
         if (errRet != EOK) {
-            if (inBuf != nullptr) {
-                free(inBuf);
-            }
+            free(inBuf);
             mem->Release();
             IMAGE_LOGE("ScalePixelMapEx memcpy_s failed with error code: %{public}d", errRet);
             return false;

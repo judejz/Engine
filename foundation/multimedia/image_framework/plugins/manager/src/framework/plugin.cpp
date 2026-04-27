@@ -188,11 +188,11 @@ const string& Plugin::GetPackageName() const
 // ------------------------------- private method -------------------------------
 uint32_t Plugin::ResolveLibrary()
 {
+#ifdef _WIN32
     std::string pluginStartSymbol = "PluginExternalStart";
     std::string pluginStopSymbol = "PluginExternalStop";
     std::string pluginCreateSymbol = "PluginExternalCreate";
 
-#ifdef _WIN32
     hDll = platformAdp_.AdpLoadLibrary(libraryPath_);
     if (hDll == NULL) {
         IMAGE_LOGE("failed to load library.");
@@ -215,6 +215,10 @@ uint32_t Plugin::ResolveLibrary()
     createFunc_ = PluginExternalCreate;
     return SUCCESS;
 #else
+    std::string pluginStartSymbol = "PluginExternalStart";
+    std::string pluginStopSymbol = "PluginExternalStop";
+    std::string pluginCreateSymbol = "PluginExternalCreate";
+
     IMAGE_LOGD("ResolveLibrary start loading library path %{public}s.", libraryPath_.c_str());
     handle_ = platformAdp_.LoadLibrary(libraryPath_);
     if (handle_ == nullptr) {

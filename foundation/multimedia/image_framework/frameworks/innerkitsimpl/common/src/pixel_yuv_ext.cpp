@@ -247,9 +247,6 @@ void PixelYuvExt::flip(bool xAxis, bool yAxis)
     int32_t width = imageInfo.size.width;
     int32_t height = imageInfo.size.height;
 
-    uint8_t* dst = nullptr;
-    int32_t width = imageInfo.size.width;
-    int32_t height = imageInfo.size.height;
     YUVStrideInfo dstStrides;
     auto m = CreateMemory(imageInfo.pixelFormat, "flip ImageData", width, height, dstStrides);
     if (m == nullptr) {

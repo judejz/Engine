@@ -342,10 +342,9 @@ void FlexLayoutAlgorithm::MeasureAndCleanMagicNodes(
             for (auto& child : childList) {
                 if (!outOfDisplay) {
                     const auto& childLayoutWrapper = child.layoutWrapper;
-                    float childLayoutWeight = 0.0f;
                     const auto& childMagicItemProperty =
                         childLayoutWrapper->GetLayoutProperty()->GetMagicItemProperty();
-                    childLayoutWeight = childMagicItemProperty.GetLayoutWeight().value_or(0.0f);
+                    float childLayoutWeight = childMagicItemProperty.GetLayoutWeight().value_or(0.0f);
                     if (LessOrEqual(childLayoutWeight, 0.0f)) {
                         if (child.layoutWrapper && child.layoutWrapper->GetHostNode() &&
                             child.layoutWrapper->GetHostNode()->GetLayoutProperty() &&
@@ -396,9 +395,8 @@ void FlexLayoutAlgorithm::MeasureAndCleanMagicNodes(
             for (auto& child : childList) {
                 auto childLayoutWrapper = child.layoutWrapper;
                 auto& childConstraint = child.layoutConstraint;
-                float childLayoutWeight = 0.0f;
                 const auto& childMagicItemProperty = childLayoutWrapper->GetLayoutProperty()->GetMagicItemProperty();
-                childLayoutWeight = childMagicItemProperty.GetLayoutWeight().value_or(0.0f);
+                float childLayoutWeight = childMagicItemProperty.GetLayoutWeight().value_or(0.0f);
                 if (LessOrEqual(childLayoutWeight, 0.0)) {
                     continue;
                 }
@@ -438,9 +436,8 @@ void FlexLayoutAlgorithm::MeasureAndCleanMagicNodes(
                 if (!childLayoutWrapper->IsActive()) {
                     continue;
                 }
-                float childLayoutWeight = 0.0f;
                 const auto& childMagicItemProperty = childLayoutWrapper->GetLayoutProperty()->GetMagicItemProperty();
-                childLayoutWeight = childMagicItemProperty.GetLayoutWeight().value_or(0.0f);
+                float childLayoutWeight = childMagicItemProperty.GetLayoutWeight().value_or(0.0f);
                 secondaryMeasureList_.emplace_back(child);
                 if (LessOrEqual(childLayoutWeight, 0.0)) {
                     continue;

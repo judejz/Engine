@@ -74,9 +74,8 @@ void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window)
     PluginRender::Release(id);
 }
 
-PluginRender::PluginRender(const std::string& id)
+PluginRender::PluginRender(const std::string& id) : id_(id)
 {
-    this->id_ = id;
     this->eglcore_ = new EGLCore();
     OH_NativeXComponent_Callback* renderCallback = &PluginRender::callback_;
     renderCallback->OnSurfaceCreated = OnSurfaceCreatedCB;

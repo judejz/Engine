@@ -35,6 +35,8 @@ public:
             eglcore_ = nullptr;
         }
     }
+    PluginRender(const PluginRender&) = delete;
+    PluginRender& operator=(const PluginRender&) = delete;
     static PluginRender* GetInstance(std::string& id);
     static void Release(std::string& id);
     static napi_value NapiDrawRectangle(napi_env env, napi_callback_info info);
