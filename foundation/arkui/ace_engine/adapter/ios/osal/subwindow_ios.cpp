@@ -710,6 +710,7 @@ void SubwindowIos::HideFilter()
     auto manager = parentPipeline->GetOverlayManager();
     CHECK_NULL_VOID(manager);
     ContainerScope scope(parentContainerId_);
+    manager->SetFilterActive(false);
     manager->RemoveFilterAnimation();
 }
 
