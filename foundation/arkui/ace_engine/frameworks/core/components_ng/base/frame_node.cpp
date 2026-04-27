@@ -165,9 +165,8 @@ public:
         totalCount_ = 0;
         auto children = hostNode_->GetChildren();
         int32_t startIndex = 0;
-        int32_t count = 0;
         for (const auto& child : children) {
-            count = child->FrameCount();
+            int32_t count = child->FrameCount();
             child->SetNodeIndexOffset(startIndex, count);
             children_.push_back({ child, startIndex, count });
             startIndex += count;
@@ -231,7 +230,7 @@ public:
     {
         while (cursor_ != children_.end()) {
             if (cursor_->startIndex > index) {
-                cursor_--;
+                --cursor_;
                 continue;
             }
 
@@ -240,7 +239,7 @@ public:
                     index - cursor_->startIndex, needBuild, isCache, addToRenderTree));
                 return frameNode;
             }
-            cursor_++;
+            ++cursor_;
             if (cursor_ == children_.end()) {
                 cursor_ = children_.begin();
                 return nullptr;
@@ -315,14 +314,14 @@ public:
         partFrameNodeChildren_.erase(itor);
         while (cursor_ != children_.end()) {
             if (cursor_->startIndex > index) {
-                cursor_--;
+                --cursor_;
                 continue;
             }
             if (cursor_->startIndex + cursor_->count > index) {
                 cursor_->node->DoRemoveChildInRenderTree(index - cursor_->startIndex);
                 return;
             }
-            cursor_++;
+            ++cursor_;
             if (cursor_ == children_.end()) {
                 cursor_ = children_.begin();
                 return;
@@ -2366,7 +2365,6 @@ bool FrameNode::IsPaintRectWithTransformValid()
 
 bool FrameNode::IsOutOfTouchTestRegion(const PointF& parentRevertPoint, const TouchEvent& touchEvent)
 {
-    bool isInChildRegion = false;
     auto paintRect = renderContext_->GetPaintRectWithoutTransform();
     if (pattern_->IsResponseRegionExpandingNeededForStylus(touchEvent)) {
         paintRect = pattern_->ExpandDefaultResponseRegion(paintRect);
@@ -2381,6 +2379,7 @@ bool FrameNode::IsOutOfTouchTestRegion(const PointF& parentRevertPoint, const To
         if (clip) {
             return true;
         }
+        bool isInChildRegion = false;
         for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend(); ++iter) {
             const auto& child = iter->Upgrade();
             if (child && !child->IsOutOfTouchTestRegion(subRevertPoint, touchEvent)) {

@@ -1714,8 +1714,7 @@ void CustomPaintPaintMethod::SetContrastFilter(const std::string& percent)
 // https://drafts.fxtf.org/filter-effects/#blurEquivalent
 void CustomPaintPaintMethod::SetBlurFilter(const std::string& percent)
 {
-    float blurNum = 0.0f;
-    blurNum = BlurStrToDouble(percent);
+    float blurNum = BlurStrToDouble(percent);
     if (Negative(blurNum)) {
         return;
     }
@@ -1811,8 +1810,7 @@ float CustomPaintPaintMethod::PercentStrToFloat(const std::string& percentStr)
 {
     std::string percentage = percentStr;
     bool hasPercent = IsPercentStr(percentage);
-    float percentNum = 0.0f;
-    percentNum = StringUtils::StringToFloat(percentage);
+    float percentNum = StringUtils::StringToFloat(percentage);
     if (hasPercent) {
         percentNum = percentNum / 100;
     }

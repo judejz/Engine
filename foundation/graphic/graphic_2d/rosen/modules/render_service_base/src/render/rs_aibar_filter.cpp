@@ -128,9 +128,11 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> RSAIBarFilter::MakeBinarizationSh
     std::shared_ptr<Drawing::ShaderEffect> imageShader)
 {
     static std::shared_ptr<Drawing::RuntimeEffect> binarizationShaderEffect_;
-    // coefficient of saturation borrowed from
-    // the saturate filter in RSProperties::GenerateColorFilter()
-    static constexpr char prog[] = R"(
+    std::vector<float> aiInvertCoef = GetAiInvertCoef();
+    if (binarizationShaderEffect_ == nullptr) {
+        // coefficient of saturation borrowed from
+        // the saturate filter in RSProperties::GenerateColorFilter()
+        static constexpr char prog[] = R"(
         uniform shader imageShader;
         uniform float low;
         uniform float high;
@@ -151,8 +153,6 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> RSAIBarFilter::MakeBinarizationSh
             return vec4(res, 1.0);
         }
     )";
-    std::vector<float> aiInvertCoef = GetAiInvertCoef();
-    if (binarizationShaderEffect_ == nullptr) {
         binarizationShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
         if (binarizationShaderEffect_ == nullptr) {
             ROSEN_LOGE("MakeBinarizationShader::RuntimeShader effect error\n");
