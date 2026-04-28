@@ -268,7 +268,8 @@ public:
 
     bool IsUserClickable() const
     {
-        return clickEventActuator_ != nullptr && clickEventActuator_->IsUserClickable();
+        return (clickEventActuator_ != nullptr && clickEventActuator_->IsUserClickable()) ||
+               (userParallelClickEventActuator_ != nullptr && userParallelClickEventActuator_->IsUserClickable());
     }
 
     bool IsAccessibilityClickable();
