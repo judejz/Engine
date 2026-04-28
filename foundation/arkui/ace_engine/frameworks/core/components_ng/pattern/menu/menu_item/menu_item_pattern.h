@@ -82,6 +82,7 @@ public:
     void SetSelected(bool isSelected)
     {
         isSelected_ = isSelected;
+        isSelectedSet_ = true;
         GetHost()->MarkModifyDone();
     }
 
@@ -134,16 +135,20 @@ public:
         wrapperMouseEvent_.Reset();
     }
 
-    void SetChange()
+    bool SetChange()
     {
+        if (!isSelectedSet_) {
+            return false;
+        }
         isSelected_ = !isSelected_;
-        CHECK_NULL_VOID(selectIcon_);
+        CHECK_NULL_RETURN(selectIcon_, true);
         auto renderContext = selectIcon_->GetRenderContext();
-        CHECK_NULL_VOID(renderContext);
+        CHECK_NULL_RETURN(renderContext, true);
         renderContext->SetVisible(isSelected_);
         renderContext->UpdateOpacity(isSelected_ ? 1.0 : 0.0);
         selectIcon_->MarkModifyDone();
         selectIcon_->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
+        return true;
     }
 
     bool IsChange() const
@@ -276,6 +281,7 @@ private:
     void RecordChangeEvent() const;
     void ParseMenuRadius(MenuParam& param);
     void ModifyDivider();
+    bool HasUserOnClick() const;
 
     void InitFocusEvent();
     void HandleFocusEvent();
@@ -293,6 +299,7 @@ private:
     RefPtr<InputEvent> wrapperMouseEvent_;
 
     bool isSelected_ = false;
+    bool isSelectedSet_ = false;
     bool isSubMenuShowed_ = false;
     bool isSubMenuHovered_ = false;
 

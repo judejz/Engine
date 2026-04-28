@@ -630,6 +630,7 @@ void MenuItemPattern::OnClick()
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
+    auto hasUserOnClick = HasUserOnClick();
     if (onClickAIMenuItem_) {
         onClickAIMenuItem_();
     }
@@ -647,26 +648,28 @@ void MenuItemPattern::OnClick()
     CHECK_NULL_VOID(hub);
     auto onChange = hub->GetOnChange();
     auto selectedChangeEvent = hub->GetSelectedChangeEvent();
-    SetChange();
-    if (selectedChangeEvent) {
-        selectedChangeEvent(IsSelectedPattern());
+    auto selectedChanged = hasUserOnClick && SetChange();
+    if (selectedChanged) {
+        if (selectedChangeEvent) {
+            selectedChangeEvent(IsSelectedPattern());
+        }
+        if (onChange) {
+            onChange(IsSelectedPattern());
+            RecordChangeEvent();
+        }
+        host->OnAccessibilityEvent(AccessibilityEventType::SELECTED);
+        auto menuNode = GetMenu();
+        CHECK_NULL_VOID(menuNode);
+        auto menuPattern = menuNode->GetPattern<MenuPattern>();
+        CHECK_NULL_VOID(menuPattern);
+        auto lastSelectedItem = menuPattern->GetLastSelectedItem();
+        if (lastSelectedItem && lastSelectedItem != host) {
+            auto pattern = lastSelectedItem->GetPattern<MenuItemPattern>();
+            CHECK_NULL_VOID(pattern);
+            pattern->SetChange();
+        }
+        menuPattern->SetLastSelectedItem(host);
     }
-    if (onChange) {
-        onChange(IsSelectedPattern());
-        RecordChangeEvent();
-    }
-    host->OnAccessibilityEvent(AccessibilityEventType::SELECTED);
-    auto menuNode = GetMenu();
-    CHECK_NULL_VOID(menuNode);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    CHECK_NULL_VOID(menuPattern);
-    auto lastSelectedItem = menuPattern->GetLastSelectedItem();
-    if (lastSelectedItem && lastSelectedItem != host) {
-        auto pattern = lastSelectedItem->GetPattern<MenuItemPattern>();
-        CHECK_NULL_VOID(pattern);
-        pattern->SetChange();
-    }
-    menuPattern->SetLastSelectedItem(host);
     if (GetSubBuilder() != nullptr &&
         (expandingMode_ == SubMenuExpandingMode::SIDE ||
             (expandingMode_ == SubMenuExpandingMode::STACK && !IsSubMenu() && !hasSubMenu) ||
@@ -767,7 +770,10 @@ void CustomMenuItemPattern::HandleOnChange()
     CHECK_NULL_VOID(hub);
     auto onChange = hub->GetOnChange();
     auto selectedChangeEvent = hub->GetSelectedChangeEvent();
-    SetChange();
+    auto selectedChanged = SetChange();
+    if (!selectedChanged) {
+        return;
+    }
     if (selectedChangeEvent) {
         TAG_LOGI(AceLogTag::ACE_MENU, "trigger selectedChangeEvent");
         selectedChangeEvent(IsSelectedPattern());
@@ -1077,6 +1083,7 @@ void MenuItemPattern::AddSelectIcon(RefPtr<FrameNode>& row)
     auto renderContext = selectIcon_->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
     renderContext->SetVisible(isSelected_);
+    renderContext->UpdateOpacity(isSelected_ ? 1.0 : 0.0);
 
     selectIcon_->MountToParent(row, 0);
     selectIcon_->MarkModifyDone();
@@ -1463,18 +1470,20 @@ void MenuItemPattern::SetAccessibilityAction()
         CHECK_NULL_VOID(hub);
         auto onChange = hub->GetOnChange();
         auto selectedChangeEvent = hub->GetSelectedChangeEvent();
-        pattern->SetChange();
-        if (selectedChangeEvent) {
-            selectedChangeEvent(pattern->IsSelectedPattern());
+        auto selectedChanged = pattern->HasUserOnClick() && pattern->SetChange();
+        if (selectedChanged) {
+            if (selectedChangeEvent) {
+                selectedChangeEvent(pattern->IsSelectedPattern());
+            }
+            if (onChange) {
+                onChange(pattern->IsSelectedPattern());
+                pattern->RecordChangeEvent();
+            }
+            auto context = host->GetRenderContext();
+            CHECK_NULL_VOID(context);
+            pattern->MarkIsSelected(pattern->IsSelectedPattern());
+            context->OnMouseSelectUpdate(pattern->IsSelectedPattern(), ITEM_FILL_COLOR, ITEM_FILL_COLOR);
         }
-        if (onChange) {
-            onChange(pattern->IsSelectedPattern());
-            pattern->RecordChangeEvent();
-        }
-        auto context = host->GetRenderContext();
-        CHECK_NULL_VOID(context);
-        pattern->MarkIsSelected(pattern->IsSelectedPattern());
-        context->OnMouseSelectUpdate(pattern->IsSelectedPattern(), ITEM_FILL_COLOR, ITEM_FILL_COLOR);
         if (pattern->GetSubBuilder() != nullptr) {
             pattern->ShowSubMenu();
             return;
@@ -1482,6 +1491,17 @@ void MenuItemPattern::SetAccessibilityAction()
 
         pattern->CloseMenu();
     });
+}
+
+bool MenuItemPattern::HasUserOnClick() const
+{
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, false);
+    auto eventHub = host->GetEventHub<EventHub>();
+    CHECK_NULL_RETURN(eventHub, false);
+    auto gestureHub = eventHub->GetGestureEventHub();
+    CHECK_NULL_RETURN(gestureHub, false);
+    return gestureHub->IsUserClickable();
 }
 
 void MenuItemPattern::MarkIsSelected(bool isSelected)
