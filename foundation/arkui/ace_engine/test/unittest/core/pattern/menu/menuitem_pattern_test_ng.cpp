@@ -290,6 +290,7 @@ HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestNgAddSelectIcon002, TestSize.
     ASSERT_EQ(leftRow->GetChildren().size(), 1u);
     auto selectIconNode = AceType::DynamicCast<FrameNode>(leftRow->GetChildAtIndex(0));
     ASSERT_NE(selectIconNode, nullptr);
+    EXPECT_EQ(selectIconNode->GetRenderContext()->GetOpacityValue(), 1.0);
 }
 
 /**
@@ -340,6 +341,7 @@ HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestNgAddSelectIcon003, TestSize.
     ASSERT_NE(imageLayoutProperty, nullptr);
     auto sourceInfo = imageLayoutProperty->GetImageSourceInfo();
     ASSERT_TRUE(sourceInfo.has_value());
+    EXPECT_EQ(selectIconNode->GetRenderContext()->GetOpacityValue(), 0.0);
 }
 
 /**
@@ -701,7 +703,7 @@ HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestNgUpdateText005, TestSize.Lev
 
 /**
  * @tc.name: MenuItemPatternTestEvent001
- * @tc.desc: Test Click Event
+ * @tc.desc: Test click event without user onClick keeps selected and closes menu
  * @tc.type: FUNC
  */
 HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestEvent001, TestSize.Level1)
@@ -715,6 +717,16 @@ HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestEvent001, TestSize.Level1)
     MenuItemModelInstance.SetSelected(true);
     auto itemNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(itemNode, nullptr);
+    auto wrapperNode = FrameNode::CreateFrameNode(V2::MENU_WRAPPER_ETS_TAG,
+        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<MenuWrapperPattern>(1));
+    auto wrapperPattern = wrapperNode->GetPattern<MenuWrapperPattern>();
+    ASSERT_NE(wrapperPattern, nullptr);
+    auto menuNode = FrameNode::CreateFrameNode(V2::MENU_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
+    itemNode->MountToParent(menuNode);
+    menuNode->MountToParent(wrapperNode);
+    std::string menuState;
+    wrapperPattern->RegisterMenuStateChangeCallback([&menuState](const std::string& state) { menuState = state; });
 
     /**
      * @tc.steps: step2. set callback function.
@@ -729,10 +741,90 @@ HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestEvent001, TestSize.Level1)
 
     /**
      * @tc.steps: step3. call callback function.
-     * @tc.expected: isSelected_ is false.
+     * @tc.expected: isSelected_ keeps true and menu is closed.
      */
     GestureEvent gestureEvent;
     event(gestureEvent);
+    EXPECT_TRUE(itemPattern->isSelected_);
+    EXPECT_EQ(menuState, "false");
+}
+
+/**
+ * @tc.name: MenuItemPatternTestEvent002
+ * @tc.desc: Test click event with user onClick and selected explicitly set
+ * @tc.type: FUNC
+ */
+HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestEvent002, TestSize.Level1)
+{
+    /**
+     * @tc.steps: step1. Create menuItem.
+     */
+    MenuItemModelNG MenuItemModelInstance;
+    MenuItemProperties itemOption;
+    MenuItemModelInstance.Create(itemOption);
+    MenuItemModelInstance.SetSelected(true);
+    auto itemNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
+    ASSERT_NE(itemNode, nullptr);
+
+    /**
+     * @tc.steps: step2. set user onClick.
+     */
+    auto itemPattern = itemNode->GetPattern<MenuItemPattern>();
+    ASSERT_NE(itemPattern, nullptr);
+    auto gestureHub = itemNode->GetOrCreateGestureEventHub();
+    bool isClicked = false;
+    gestureHub->SetUserOnClick([&isClicked](GestureEvent& /* info */) { isClicked = true; });
+    auto clickEventActuator = gestureHub->clickEventActuator_;
+    ASSERT_NE(clickEventActuator, nullptr);
+    auto event = clickEventActuator->GetClickEvent();
+    ASSERT_NE(event, nullptr);
+
+    /**
+     * @tc.steps: step3. call callback function.
+     * @tc.expected: user onClick is triggered and isSelected_ changes to false.
+     */
+    GestureEvent gestureEvent;
+    event(gestureEvent);
+    EXPECT_TRUE(isClicked);
+    EXPECT_FALSE(itemPattern->isSelected_);
+}
+
+/**
+ * @tc.name: MenuItemPatternTestEvent003
+ * @tc.desc: Test click event with user onClick and selected not explicitly set
+ * @tc.type: FUNC
+ */
+HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestEvent003, TestSize.Level1)
+{
+    /**
+     * @tc.steps: step1. Create menuItem without setting selected.
+     */
+    MenuItemModelNG MenuItemModelInstance;
+    MenuItemProperties itemOption;
+    MenuItemModelInstance.Create(itemOption);
+    auto itemNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
+    ASSERT_NE(itemNode, nullptr);
+
+    /**
+     * @tc.steps: step2. set user onClick.
+     */
+    auto itemPattern = itemNode->GetPattern<MenuItemPattern>();
+    ASSERT_NE(itemPattern, nullptr);
+    auto gestureHub = itemNode->GetOrCreateGestureEventHub();
+    bool isClicked = false;
+    gestureHub->SetUserOnClick([&isClicked](GestureEvent& /* info */) { isClicked = true; });
+    auto clickEventActuator = gestureHub->clickEventActuator_;
+    ASSERT_NE(clickEventActuator, nullptr);
+    auto event = clickEventActuator->GetClickEvent();
+    ASSERT_NE(event, nullptr);
+
+    /**
+     * @tc.steps: step3. call callback function.
+     * @tc.expected: user onClick is triggered and isSelected_ keeps false.
+     */
+    GestureEvent gestureEvent;
+    event(gestureEvent);
+    EXPECT_TRUE(isClicked);
     EXPECT_FALSE(itemPattern->isSelected_);
 }
 
