@@ -4968,8 +4968,8 @@ void WebPattern::OnOverScrollFlingVelocityHandler(float velocity, bool isFling)
     auto parent = it->second;
     auto nestedScroll = GetNestedScroll();
     ScrollResult result = { 0.f, true };
-    auto remain = 0.f;
     if (!isFling) {
+        float remain = 0.f;
         if (scrollState_) {
             if (((velocity < 0 && nestedScroll.backward == NestedScrollMode::SELF_FIRST) ||
                     (velocity > 0 && nestedScroll.forward == NestedScrollMode::SELF_FIRST))) {

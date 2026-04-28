@@ -138,11 +138,11 @@ RefPtr<ThemeStyle> ResourceAdapterImpl::GetTheme(int32_t themeId)
     CheckThemeId(themeId);
     auto theme = AceType::MakeRefPtr<ResourceThemeStyle>(AceType::Claim(this));
     if (resourceManager_) {
-        constexpr char OHFlag[] = "ohos_"; // fit with resource/base/theme.json and pattern.json
         auto ret = resourceManager_->GetThemeById(themeId, theme->rawAttrs_);
         for (size_t i = 0; i < sizeof(PATTERN_MAP) / sizeof(PATTERN_MAP[0]); i++) {
             ResourceThemeStyle::RawAttrMap attrMap;
             std::string patternTag = PATTERN_MAP[i];
+            constexpr char OHFlag[] = "ohos_"; // fit with resource/base/theme.json and pattern.json
             std::string patternName = std::string(OHFlag) + PATTERN_MAP[i];
             ret = resourceManager_->GetPatternByName(patternName.c_str(), attrMap);
             if (attrMap.empty()) {

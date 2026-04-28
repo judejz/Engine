@@ -237,8 +237,8 @@ void LinearLayoutUtils::Layout(LayoutWrapper* layoutWrapper, bool isVertical, Fl
         LinearLayoutUtils::LayoutCondition(children, dir, layoutConditions);
         return;
     }
-    float xPos = 0.0f;
     if (mainAlign == FlexAlign::FLEX_START) {
+        float xPos = 0.0f;
         for (const auto& child : children) {
             auto frameSize = child->GetGeometryNode()->GetMarginFrameSize();
             float yOffset = CalculateCrossOffset(size.Height(), frameSize.Height(), crossAlign);

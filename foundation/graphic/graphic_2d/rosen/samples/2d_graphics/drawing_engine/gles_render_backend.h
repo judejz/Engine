@@ -40,6 +40,10 @@ class GLESRenderBackend : public IRenderBackend {
 public:
     GLESRenderBackend() noexcept;
     ~GLESRenderBackend() override;
+    GLESRenderBackend(const GLESRenderBackend&) = delete;
+    GLESRenderBackend& operator=(const GLESRenderBackend&) = delete;
+    GLESRenderBackend(GLESRenderBackend&&) = delete;
+    GLESRenderBackend& operator=(GLESRenderBackend&&) = delete;
     void InitDrawContext() override;
     void MakeCurrent() override;
     void SwapBuffers() override;

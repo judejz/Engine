@@ -625,8 +625,7 @@ static bool RGBA1010102ToNV21NoManual(const uint8_t* srcBuffer, const RGBDataInf
         delete[] i420Buffer;
         return false;
     }
-    uint8_t* RGBABuffer = nullptr;
-    RGBABuffer = new (std::nothrow) uint8_t[RGBABufferSize]();
+    uint8_t* RGBABuffer = new (std::nothrow) uint8_t[RGBABufferSize]();
     if (RGBABuffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for destination buffer failed!");
         delete[] i420Buffer;
