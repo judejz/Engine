@@ -206,8 +206,7 @@ void TextFieldOverlayModifier::PaintSelection(DrawingContext& context) const
     auto textBoxes = textFieldPattern->GetTextBoxes();
     auto textRect = textFieldPattern->GetTextRect();
     bool isTextArea = textFieldPattern->IsTextArea();
-    float clipRectHeight = 0.0f;
-    clipRectHeight = paintOffset.GetY() + contentSize_->Get().Height();
+    float clipRectHeight = paintOffset.GetY() + contentSize_->Get().Height();
     RSRect clipInnerRect;
     auto defaultStyle = !textFieldPattern->IsNormalInlineState() || isTextArea;
     if (defaultStyle) {

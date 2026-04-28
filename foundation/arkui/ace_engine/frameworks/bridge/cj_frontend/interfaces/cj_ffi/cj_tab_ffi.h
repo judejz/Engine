@@ -41,8 +41,8 @@ public:
     TabsController();
     virtual ~TabsController();
     void ChangeIndex(int32_t index);
-    void PreloadItems(std::set<int32_t> indexSet);
-    void SetTabBarTranslate(NG::TranslateOptions options);
+    void PreloadItems(const std::set<int32_t>& indexSet);
+    void SetTabBarTranslate(const NG::TranslateOptions& options);
     void SetTabBarOpacity(double opacity);
     const RefPtr<TabController>& GetController() const
     {

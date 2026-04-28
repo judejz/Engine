@@ -83,14 +83,14 @@ void TabsController::ChangeIndex(int32_t index)
     }
 }
 
-void TabsController::PreloadItems(std::set<int32_t> indexSet)
+void TabsController::PreloadItems(const std::set<int32_t>& indexSet)
 {
     if (swiperController_) {
         swiperController_->PreloadItems(indexSet);
     }
 }
 
-void TabsController::SetTabBarTranslate(NG::TranslateOptions options)
+void TabsController::SetTabBarTranslate(const NG::TranslateOptions& options)
 {
     if (swiperController_) {
         swiperController_->SetTabBarTranslate(options);

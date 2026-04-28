@@ -69,7 +69,6 @@ BlurParameter BlurStyleTheme::Builder::ParseBlurParam(
     constexpr static char brightnessName[] = "brightness";
     constexpr static char maskColorName[] = "color";
     constexpr static char darkSuffix[] = "_dark";
-    BlurParameter param;
     auto radiusFullName = std::string(prefix) + "_" + styleName + "_" + radiusName;
     auto saturationFullName = std::string(prefix) + "_" + styleName + "_" + saturationName;
     auto brightnessFullName = std::string(prefix) + "_" + styleName + "_" + brightnessName;
@@ -80,6 +79,7 @@ BlurParameter BlurStyleTheme::Builder::ParseBlurParam(
         brightnessFullName += darkSuffix;
         maskColorFullName += darkSuffix;
     }
+    BlurParameter param;
     param.radius = themeStyle->GetAttr<double>(radiusFullName, 0.0);
     param.saturation = themeStyle->GetAttr<double>(saturationFullName, 0.0);
     param.brightness = themeStyle->GetAttr<double>(brightnessFullName, 0.0);

@@ -245,7 +245,6 @@ void PatternLockModifier::PaintLockCircleForApiNine(RSCanvas& canvas, const Offs
     brush.SetAntiAlias(true);
     brush.SetColor(ToRSColor(regularColor));
     OffsetF cellcenter = GetCircleCenterByXY(offset, x, y);
-    OffsetF firstCellcenter = GetCircleCenterByXY(offset, 1, 1);
     float offsetX = cellcenter.GetX();
     float offsetY = cellcenter.GetY();
     const int32_t radiusCount = RADIUS_TO_DIAMETER * PATTERN_LOCK_COL_COUNT;
@@ -258,6 +257,7 @@ void PatternLockModifier::PaintLockCircleForApiNine(RSCanvas& canvas, const Offs
                 brush.SetColor(ToRSColor(activeColor));
                 canvas.AttachBrush(brush);
                 auto radius = circleRadius * scaleBackgroundCircleRadius_;
+                OffsetF firstCellcenter = GetCircleCenterByXY(offset, 1, 1);
                 canvas.DrawCircle(
                     RSPoint(offsetX, offsetY), std::min(static_cast<float>(radius), firstCellcenter.GetX()));
             } else {

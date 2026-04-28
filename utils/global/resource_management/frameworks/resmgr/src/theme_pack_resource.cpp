@@ -154,10 +154,7 @@ void ThemeResource::ParseJson(const std::string &bundleName, const std::string &
     char *jsonData = (char *)malloc(len + 1);
     if (jsonData == nullptr) {
         RESMGR_HILOGE(RESMGR_TAG, "failed malloc in ParseJson");
-        if (pf != nullptr) {
-            fclose(pf);
-            pf = nullptr;
-        }
+        fclose(pf);
         return;
     }
     std::fread(jsonData, len, 1, pf);
@@ -172,10 +169,7 @@ void ThemeResource::ParseJson(const std::string &bundleName, const std::string &
     InitThemeRes(bundleInfo, colorRoot, themeConfig, "color");
     free(jsonData);
     jsonData = nullptr;
-    if (pf != nullptr) {
-        fclose(pf);
-        pf = nullptr;
-    }
+    fclose(pf);
     cJSON_Delete(jsonValue);
     return;
 }
