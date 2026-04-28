@@ -85,7 +85,6 @@ void TextFieldContentModifier::onDraw(DrawingContext& context)
     CHECK_NULL_VOID(paragraph);
     auto contentOffset = contentOffset_->Get();
     auto contentRect = textFieldPattern->GetContentRect();
-    auto clipRectHeight = 0.0f;
     auto errorMargin = 0.0f;
     auto frameNode = textFieldPattern->GetHost();
     CHECK_NULL_VOID(frameNode);
@@ -101,7 +100,7 @@ void TextFieldContentModifier::onDraw(DrawingContext& context)
         errorMargin = 0;
     }
     ProcessErrorParagraph(context, errorMargin);
-    clipRectHeight = contentRect.GetY() + contentRect.Height();
+    float clipRectHeight = contentRect.GetY() + contentRect.Height();
     canvas.Save();
     RSRect clipInnerRect = RSRect(contentRect.GetX(), contentRect.GetY(),
         contentRect.Width() + contentRect.GetX() + textFieldPattern->GetInlinePadding(), clipRectHeight);

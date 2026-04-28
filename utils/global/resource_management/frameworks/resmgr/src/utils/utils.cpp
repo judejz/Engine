@@ -332,12 +332,9 @@ bool Utils::StrCompare(const char *left, const char *right, size_t len, bool isC
         return false;
     }
 
-    int rc;
-    unsigned char c1;
-    unsigned char c2;
     while (len--) {
-        c1 = (unsigned char)*left;
-        c2 = (unsigned char)*right;
+        unsigned char c1 = (unsigned char)*left;
+        unsigned char c2 = (unsigned char)*right;
         if (c1 == 0) {
             if (c2 == 0) {
                 return true;
@@ -346,6 +343,7 @@ bool Utils::StrCompare(const char *left, const char *right, size_t len, bool isC
         } else if (c2 == 0) {
             return false;
         } else {
+            int rc;
             if (isCaseSensitive) {
                 rc = (int)(c1) - (int)(c2);
             } else {
