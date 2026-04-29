@@ -119,8 +119,8 @@ void ParseOnGestureJudgeFuncCJBaseEvent(
     ffiBaseEvent.timestamp = info->GetTimeStamp().time_since_epoch().count();
     ffiBaseEvent.source = static_cast<int32_t>(info->GetSourceDevice());
     ffiBaseEvent.pressure = info->GetForce();
-    ffiBaseEvent.tiltX = info->GetTiltX().value();
-    ffiBaseEvent.tiltY = info->GetTiltY().value();
+    ffiBaseEvent.tiltX = info->GetTiltX().value_or(0.0f);
+    ffiBaseEvent.tiltY = info->GetTiltY().value_or(0.0f);
     ffiBaseEvent.sourceTool = static_cast<int32_t>(info->GetSourceTool());
     ffiBaseEvent.target = &ffiEventTarget;
     ffiBaseEvent.deviceId = info->GetDeviceId();
