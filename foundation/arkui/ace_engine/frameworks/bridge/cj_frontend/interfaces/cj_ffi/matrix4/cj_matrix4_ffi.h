@@ -101,6 +101,7 @@ CJ_EXPORT void FfiOHOSMatrix4Scale(int64_t id, FfiScaleParams params);
 CJ_EXPORT void FfiOHOSMatrix4Rotate(int64_t id, FfiRotateParams params);
 CJ_EXPORT FfiPoint FfiOHOSMatrix4TransformPoint(int64_t id, FfiPoint ffiPoint);
 CJ_EXPORT void FfiOHOSMatrix4Skew(int64_t id, float x, float y);
+CJ_EXPORT void FfiOHOSMatrix4FactorSkew(int64_t id, float x, float y);
 CJ_EXPORT void FfiOHOSMatrix4SetPolyToPoly(int64_t id, FfiPolyToPolyOptions option);
 }
 

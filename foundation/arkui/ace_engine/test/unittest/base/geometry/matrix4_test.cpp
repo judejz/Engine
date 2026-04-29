@@ -121,6 +121,13 @@ HWTEST_F(Matrix4Test, Matrix4Test001, TestSize.Level1)
     EXPECT_DOUBLE_EQ(matrix4Obj8.Get(VALID_ROW0, VALID_COL1), std::tan(DEFAULT_DOUBLE1 * ANGLE_UNIT));
 
     /**
+     * @tc.steps: Test the function CreateFactorSkew of the class Matrix4.
+     */
+    Matrix4 matrix4ObjFactorSkew = Matrix4::CreateFactorSkew(DEFAULT_DOUBLE1, DEFAULT_DOUBLE2);
+    EXPECT_DOUBLE_EQ(matrix4ObjFactorSkew.Get(VALID_ROW1, VALID_COL0), DEFAULT_DOUBLE2);
+    EXPECT_DOUBLE_EQ(matrix4ObjFactorSkew.Get(VALID_ROW0, VALID_COL1), DEFAULT_DOUBLE1);
+
+    /**
      * @tc.steps: Test the function CreatePerspective of the class Matrix4.
      */
     Matrix4 matrix4Obj9 = Matrix4::CreatePerspective(DEFAULT_DOUBLE0);

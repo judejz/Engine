@@ -182,6 +182,17 @@ void FfiOHOSMatrix4Skew(int64_t id, float x, float y)
     }
 }
 
+void FfiOHOSMatrix4FactorSkew(int64_t id, float x, float y)
+{
+    auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
+    if (nativeMatrix != nullptr) {
+        auto result = Matrix4::CreateFactorSkew(x, y) * nativeMatrix->GetMatrix4();
+        nativeMatrix->SetMatrix4(std::move(result));
+    } else {
+        LOGE("FfiOHOSMatrix4FactorSkew: invalid id of Matrix4");
+    }
+}
+
 void FfiOHOSMatrix4SetPolyToPoly(int64_t id, FfiPolyToPolyOptions option)
 {
     auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
