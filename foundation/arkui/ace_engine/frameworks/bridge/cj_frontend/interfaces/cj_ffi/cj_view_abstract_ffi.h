@@ -375,6 +375,7 @@ struct CJForegroundBlurStyle {
     int32_t colorMode;
     int32_t adaptiveColor;
     CJBlurOptions blurOptions;
+    float scale;
 };
 
 struct CJBackgroundBlurStyleOptions {
