@@ -40,6 +40,18 @@ void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::share
     }
 }
 
+void AddOrChangeRotationModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
+    std::shared_ptr<Rosen::RSRotationModifier>& modifier, std::shared_ptr<Rosen::RSAnimatableProperty<float>>& property,
+    const float value)
+{
+    bool isCreate = CreateOrSetModifierValue(property, value);
+    if (isCreate) {
+        CHECK_NULL_VOID(rsNode);
+        modifier = std::make_shared<Rosen::RSRotationModifier>(property);
+        rsNode->AddModifier(modifier);
+    }
+}
+
 void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSSkewModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value)
 {
