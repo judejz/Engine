@@ -705,6 +705,7 @@ void FfiOHOSAceFrameworkViewAbstractSetForegroundBlurStyleOption(int32_t blurSty
         styleOption.adaptiveColor = static_cast<AdaptiveColor>(adaptiveColor);
     }
 
+    styleOption.scale = options.scale < 0.0 || options.scale > 1.0 ? 1.0 : options.scale;
     BlurOption blurOption;
     std::vector<float> greyVec(2); // 2 number
     greyVec[0] = options.blurOptions.grayscale[0];
