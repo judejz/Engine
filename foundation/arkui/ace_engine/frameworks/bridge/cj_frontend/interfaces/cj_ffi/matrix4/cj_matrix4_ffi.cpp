@@ -175,7 +175,7 @@ void FfiOHOSMatrix4Skew(int64_t id, float x, float y)
 {
     auto nativeMatrix = FFIData::GetData<NativeMatrix>(id);
     if (nativeMatrix != nullptr) {
-        auto result = Matrix4::CreateSkew(x, y) * nativeMatrix->GetMatrix4();
+        auto result = Matrix4::CreateFactorSkew(x, y) * nativeMatrix->GetMatrix4();
         nativeMatrix->SetMatrix4(std::move(result));
     } else {
         LOGE("FfiOHOSMatrix4Skew: invalid id of Matrix4");
