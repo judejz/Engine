@@ -1188,8 +1188,7 @@ void TextPickerColumnPattern::ScrollOption(double delta)
     auto shiftDistance =
         isDownScroll_ ? optionProperties_[midIndex].nextDistance : optionProperties_[midIndex].prevDistance;
     distancePercent_ = delta / shiftDistance;
-    auto textLinearPercent = 0.0;
-    textLinearPercent = (std::abs(delta)) / (optionProperties_[midIndex].height);
+    auto textLinearPercent = (std::abs(delta)) / (optionProperties_[midIndex].height);
     UpdateTextPropertiesLinear(isDownScroll_, textLinearPercent);
     CalcAlgorithmOffset(distancePercent_);
     auto host = GetHost();

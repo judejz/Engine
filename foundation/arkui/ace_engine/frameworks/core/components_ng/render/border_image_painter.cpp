@@ -397,9 +397,8 @@ void BorderImagePainter::PaintBorderImageRepeat(const OffsetF& offset, RSCanvas&
     double offsetTopY = std::ceil(offset.GetY() - topOutset_);
     double offsetBottomY = std::ceil(offset.GetY() + paintSize_.Height() + bottomOutset_);
 
-    double widthFactor = 0.0;
     if (GreatNotEqual(imageCenterWidth_, 0.0)) {
-        widthFactor = borderCenterWidth_ / imageCenterWidth_;
+        double widthFactor = borderCenterWidth_ / imageCenterWidth_;
         if (GreatNotEqual(widthFactor, 0.0) && LessOrEqual(widthFactor, 1.0)) {
             double halfSurplusImageCenterWidth = (imageCenterWidth_ - borderCenterWidth_) / 2;
             RSRect srcRectTop = RSRect(halfSurplusImageCenterWidth + leftSlice_, 0,
@@ -459,10 +458,9 @@ void BorderImagePainter::PaintBorderImageRepeat(const OffsetF& offset, RSCanvas&
         }
     }
 
-    double heightFactor = 0.0;
     double destTopOffsetY = offsetTopY + topWidth_;
     if (GreatNotEqual(imageCenterHeight_, 0.0)) {
-        heightFactor = borderCenterHeight_ / imageCenterHeight_;
+        double heightFactor = borderCenterHeight_ / imageCenterHeight_;
         if (GreatNotEqual(heightFactor, 0.0) && LessOrEqual(heightFactor, 1.0)) {
             double halfSurplusImageCenterHeight = (imageCenterHeight_ - borderCenterHeight_) / 2;
             RSRect srcRectLeft = RSRect(0, topSlice_ + halfSurplusImageCenterHeight, leftSlice_,

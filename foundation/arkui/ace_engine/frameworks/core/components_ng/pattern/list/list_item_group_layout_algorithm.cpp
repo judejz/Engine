@@ -317,9 +317,8 @@ void ListItemGroupLayoutAlgorithm::LayoutListItemAll(
 {
     int32_t currentIndex = -1;
     float currentEndPos = startPos;
-    float currentStartPos = 0.0f;
     while (currentIndex < totalItemCount_) {
-        currentStartPos = currentEndPos;
+        float currentStartPos = currentEndPos;
         int32_t count =
             MeasureALineForward(layoutWrapper, layoutConstraint, currentIndex, currentStartPos, currentEndPos);
         if (count == 0) {
