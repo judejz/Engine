@@ -99,8 +99,8 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(const RefPtr<Fra
     if (!hoverState_.idle && duration < THROTTLE_INTERVAL_HOVER_EVENT) {
         return;
     }
-    static constexpr size_t MIN_SOURCE_CHANGE_GAP_MS = 1000;
     if (sourceType != hoverState_.source && !hoverState_.idle) {
+        static constexpr size_t MIN_SOURCE_CHANGE_GAP_MS = 1000;
         if (duration < MIN_SOURCE_CHANGE_GAP_MS) {
             return;
         }

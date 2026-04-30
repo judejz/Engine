@@ -1217,8 +1217,8 @@ void SelectOverlayNode::CreatExtensionMenu(std::vector<OptionParam>&& params)
     auto props = menu->GetLayoutProperty<MenuLayoutProperty>();
     auto context = menu->GetRenderContext();
     CHECK_NULL_VOID(props);
-    auto offsetY = 0.0f;
     auto textOverlayTheme = pipeline->GetTheme<TextOverlayTheme>();
+    float offsetY = 0.0f;
     if (textOverlayTheme) {
         offsetY = textOverlayTheme->GetMenuToolbarHeight().ConvertToPx();
     }
