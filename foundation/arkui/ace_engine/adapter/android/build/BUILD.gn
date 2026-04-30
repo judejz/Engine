@@ -11,12 +11,115 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/build_plugins/sdk/arkui_sdk_options.gni")
+import("//build/components_config_options.gni")
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
 # import(
 #     "//foundation/arkui/ace_engine/frameworks/core/components_ng/components_plugin.gni")
 import("config.gni")
+_libbase_android_output_name = "keels_android"
+_libbase_android_unstripped_output_name = "keels_android.unstripped"
+_android_keels_output_dir = "$root_out_dir/arkui/keels"
+_root_out_dir_name = get_path_info(root_out_dir, "file")
+_android_keels_unstripped_output_dir =
+    "$root_out_dir/lib.unstripped/${_root_out_dir_name}/arkui/keels"
+_libbase_android_unstripped_output_file =
+    "${_android_keels_unstripped_output_dir}/lib${_libbase_android_unstripped_output_name}.a"
+_libbase_android_output_file =
+    "${_android_keels_output_dir}/lib${_libbase_android_output_name}.a"
+
+if (!add_static_target) {
+  not_needed([
+               "_android_keels_output_dir",
+               "_android_keels_unstripped_output_dir",
+               "_libbase_android_unstripped_output_file",
+               "_libbase_android_output_file",
+               "_libbase_android_output_name",
+               "_root_out_dir_name",
+             ])
+} else {
+  _is_static_components_config =
+      components_config_file == "//build/components_config_static.json"
+
+  if (_is_static_components_config) {
+    not_needed([
+                 "_android_keels_output_dir",
+                 "_libbase_android_unstripped_output_file",
+                 "_libbase_android_output_file",
+               ])
+
+    # libace target
+    ohos_static_library("libbase_android_archive") {
+      complete_static_lib = true
+      output_name = _libbase_android_unstripped_output_name
+      output_dir = _android_keels_unstripped_output_dir
+      deps = [
+        "$ace_root/build:libace_static_android",
+        "//foundation/appframework/icu_data:static_icudata",
+      ]
+      public_configs = [ "//foundation/arkui/interfaces:ace_interfaces_config" ]
+
+      if (!third_party_build) {
+        deps += [
+          "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_android",
+        ]
+      } else {
+        deps += [
+          "$ace_root/interfaces/native:ace_static_ndk",
+          "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
+        ]
+        ldflags = [ "-Wl,--undefined=OH_Drawing_TypographyPaint" ]
+      }
+      libs = [
+        "android",
+        "EGL",
+      ]
+      part_name = "keels"
+      subsystem_name = "arkui"
+    }
+  } else {
+    not_needed([
+                 "_android_keels_unstripped_output_dir",
+                 "_root_out_dir_name",
+               ])
+
+    _current_toolchain_dir = get_label_info(current_toolchain, "dir")
+    _current_toolchain_name = get_label_info(current_toolchain, "name")
+    _libbase_android_dep_toolchain =
+        "${_current_toolchain_dir}:${_current_toolchain_name}_static"
+    _libbase_android_dep_root_out_dir =
+        get_label_info(
+            ":libbase_android_archive(${_libbase_android_dep_toolchain})",
+            "root_out_dir")
+    _libbase_android_dep_root_out_dir_name =
+        get_path_info(_libbase_android_dep_root_out_dir, "file")
+    _libbase_android_dep_unstripped_output_file =
+        "${_libbase_android_dep_root_out_dir}/lib.unstripped/${_libbase_android_dep_root_out_dir_name}/arkui/keels/lib${_libbase_android_unstripped_output_name}.a"
+
+    copy("libbase_android_unstripped_copy") {
+      deps = [ ":libbase_android_archive(${_libbase_android_dep_toolchain})" ]
+      sources = [ _libbase_android_dep_unstripped_output_file ]
+      outputs = [ _libbase_android_unstripped_output_file ]
+    }
+
+    ohos_copy("libbase_android") {
+      deps = [ ":libbase_android_unstripped_copy" ]
+      sources = [ _libbase_android_unstripped_output_file ]
+      outputs = [ _libbase_android_output_file ]
+      module_source_dir = _android_keels_output_dir
+      module_install_name = _libbase_android_output_name
+      module_output_extension = ".a"
+      module_type = "lib"
+      install_enable = false
+      part_name = "keels"
+      subsystem_name = "arkui"
+      enable_strip = true
+      strip_flags = [ "-g" ]
+    }
+  }
+}
 
 # libace target
 ohos_shared_library("libkeels_android") {

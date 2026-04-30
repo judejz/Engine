@@ -176,10 +176,18 @@ ${PYTHON3} ${SOURCE_ROOT_DIR}/build/patch/apply_patch.py
 
 flag=true
 build_android=false
-args_list=$@
+build_result=0
+android_build_result=0
+add_static_target=false
+forward_args=()
 prev_var=""
-for var in $@
+for var in "$@"
 do
+  if [[ "$var" == "--add-static-target" ]]; then
+    add_static_target=true
+    continue
+  fi
+  forward_args+=("$var")
   if [[ "$var" == "android" && "$prev_var" == "--target-os" ]]; then
     echo "-> Build target_os = android."
     copy_libclang_rt_profile
@@ -196,19 +204,29 @@ do
   fi
   if [[ "$OPTIONS" == "using_hb_new" && "$PARAM" == "false" ]]; then
     flag=false
-    ${PYTHON3} ${SOURCE_ROOT_DIR}/build/scripts/entry.py --source-root-dir ${SOURCE_ROOT_DIR} $args_list
+    ${PYTHON3} ${SOURCE_ROOT_DIR}/build/scripts/entry.py --source-root-dir ${SOURCE_ROOT_DIR} "${legacy_args[@]}"
     break
   fi
 done
 
+args_list=("${forward_args[@]}")
+if [[ ${add_static_target} == "true" ]]; then
+  args_list+=("add_static_target=true")
+fi
+
 if [[ ${flag} == "true" && ${build_android} == "true" ]]; then
-  android_args_list=${args_list/ios/android}
-  ${PYTHON3} ${SOURCE_ROOT_DIR}/build/hb/main.py build $android_args_list
+  android_args_list=("${args_list[@]}")
+  for i in "${!android_args_list[@]}"; do
+    if [[ "${android_args_list[$i]}" == "ios" ]]; then
+      android_args_list[$i]="android"
+    fi
+  done
+  ${PYTHON3} ${SOURCE_ROOT_DIR}/build/hb/main.py build "${android_args_list[@]}"
   android_build_result=$?
 fi
 
 if [[ ${flag} == "true" ]]; then
-  ${PYTHON3} ${SOURCE_ROOT_DIR}/build/hb/main.py build $args_list
+  ${PYTHON3} ${SOURCE_ROOT_DIR}/build/hb/main.py build "${args_list[@]}"
   build_result=$?
 fi
 

@@ -223,6 +223,8 @@ def parse_description_file(options):
     for item in multi_arch_items:
         install_dir = item.get('install_dir')
         module_label = item.get('module_label')
+        if module_label in options.skip_module_label:
+            continue
         target_os = item.get('target_os')
         for os_name in target_os:
             arch_list = arch_dict.get(os_name)
@@ -313,6 +315,7 @@ def main():
     parser.add_argument('--runtime-mode')
     parser.add_argument('--gen-full-sdk', action='store_true')
     parser.add_argument('--target-cpu')
+    parser.add_argument('--skip-module-label', action='append', default=[])
 
     options = parser.parse_args()
 

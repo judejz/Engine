@@ -197,11 +197,11 @@ sources = [
   }
   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
     cflags = []
-    if (!use_libfuzzer) {
+    if (use_thin_lto && !use_libfuzzer) {
       cflags += [ "-flto=thin" ]
     }
     if (enhanced_opt) {
-      if (!use_libfuzzer) {
+      if (use_thin_lto && !use_libfuzzer) {
         cflags += [ "-fwhole-program-vtables" ]
       }
       if (graphic_2d_feature_enable_pgo &&

@@ -82,6 +82,18 @@ declare_args() {
   using_mismatched_sample_profile = current_cpu != "x64" && current_cpu != "x86"
 }
 
+declare_args() {
+  # Unified switch for non-third_party ThinLTO. New toolchains should override
+  # this variable instead of overriding use_thin_lto directly, so the final
+  # ThinLTO behavior is resolved in one place.
+  enable_non_third_party_thin_lto = use_thin_lto
+}
+
+# Resolve the final non-third_party ThinLTO state once after declare_args/toolchain_args.
+# This keeps legacy use_thin_lto gn args working while allowing toolchains to
+# override enable_non_third_party_thin_lto with a single, explicit switch.
+use_thin_lto = enable_non_third_party_thin_lto
+
 assert(!is_cfi || use_thin_lto, "CFI requires ThinLTO")
 
 # If true, optimize for size. Does not affect windows builds.

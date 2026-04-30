@@ -22,7 +22,7 @@ import os
 
 def copy_strip(args):
     shutil.copy(args.input, args.output)
-    subprocess.call([args.strip, args.output], shell=False)
+    subprocess.call([args.strip] + args.strip_flags + [args.output], shell=False)
 
 
 def main():
@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--input', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--strip', required=True)
+    parser.add_argument('--strip-flags', action='append', default=[])
     parser.add_argument('--mini-debug', required=False)
     args = parser.parse_args()
     copy_strip(args)

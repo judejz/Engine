@@ -12,6 +12,7 @@
 # limitations under the License.
 
 import("//build/build_plugins/sdk/sdk.gni")
+import("//build/build_plugins/sdk/arkui_sdk_options.gni")
 import("${build_configs_path}/platforms_list.gni")
 
 parse_script = "//build/build_plugins/sdk/parse_sdk_description.py"
@@ -76,6 +77,13 @@ parse_args = [
   "--target-cpu",
   build_target_cpu,
 ]
+
+if (!add_static_target) {
+  parse_args += [
+    "--skip-module-label",
+    "//foundation/arkui/ace_engine/adapter/android/build:libbase_android",
+  ]
+}
 
 foreach(p, target_platform_list) {
   parse_args += [

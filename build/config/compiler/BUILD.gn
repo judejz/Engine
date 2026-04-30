@@ -1280,8 +1280,10 @@ config("optimize") {
     cflags += [
       "-fno-unwind-tables",
       "-fno-asynchronous-unwind-tables",
-      "-flto=thin",
     ]
+    if (use_thin_lto) {
+      cflags += [ "-flto=thin" ]
+    }
   }
 
   ldflags = common_optimize_on_ldflags

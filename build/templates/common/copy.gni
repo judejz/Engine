@@ -105,6 +105,7 @@ template("ohos_copy") {
                                "relative_install_dir",
                                "module_source_dir",
                                "module_install_name",
+                               "module_output_extension",
                                "module_type",
                                "install_enable",
                              ])
@@ -183,6 +184,11 @@ template("ohos_copy") {
         "--mini-debug",
         mini_debug,
       ]
+      if (defined(invoker.strip_flags)) {
+        foreach(_strip_flag, invoker.strip_flags) {
+          args += [ "--strip-flags=${_strip_flag}" ]
+        }
+      }
 
       if (defined(visibility) && visibility != []) {
         visibility += [ "//build/*" ]

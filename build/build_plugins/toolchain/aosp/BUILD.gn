@@ -11,10 +11,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/build_plugins/config/aosp/config.gni")
 import("//build/config/clang/clang.gni")
 import("//build/config/sysroot.gni")  # Imports aosp/config.gni.
 import("//build/toolchain/gcc_toolchain.gni")
-import("//build/build_plugins/config/aosp/config.gni")
 
 declare_args() {
   # Whether unstripped binaries, i.e. compiled with debug symbols, should be
@@ -57,8 +57,7 @@ template("aosp_clang_toolchain") {
     solink_libs_section_prefix = "$_ndk_lib/crtbegin_so.o"
     solink_libs_section_postfix = "$_ndk_lib/crtend_so.o"
 
-    _aosp_tool_prefix =
-        "${invoker.toolchain_root}/bin/llvm-"
+    _aosp_tool_prefix = "${invoker.toolchain_root}/bin/llvm-"
 
     # The tools should be run relative to the build dir.
     _tool_prefix = rebase_path("$_aosp_tool_prefix", root_build_dir)
@@ -95,11 +94,34 @@ aosp_clang_toolchain("aosp_clang_arm") {
   }
 }
 
+aosp_clang_toolchain("aosp_clang_arm_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
+    current_cpu = "arm"
+  }
+}
+
 aosp_clang_toolchain("aosp_clang_arm_release") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
   lib_dir = "usr/lib/arm-linux-androideabi/$aosp_api_level"
   toolchain_args = {
+    current_cpu = "arm"
+    runtime_mode = "release"
+  }
+}
+
+aosp_clang_toolchain("aosp_clang_arm_release_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
     current_cpu = "arm"
     runtime_mode = "release"
   }
@@ -115,11 +137,35 @@ aosp_clang_toolchain("aosp_clang_arm_profile") {
   }
 }
 
+aosp_clang_toolchain("aosp_clang_arm_profile_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
+    current_cpu = "arm"
+    runtime_mode = "profile"
+  }
+}
+
 aosp_clang_toolchain("aosp_clang_arm_debug") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
   lib_dir = "usr/lib/arm-linux-androideabi/$aosp_api_level"
   toolchain_args = {
+    current_cpu = "arm"
+    runtime_mode = "debug"
+  }
+}
+
+aosp_clang_toolchain("aosp_clang_arm_debug_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
     current_cpu = "arm"
     runtime_mode = "debug"
   }
@@ -135,11 +181,36 @@ aosp_clang_toolchain("aosp_clang_arm64") {
   }
 }
 
+aosp_clang_toolchain("aosp_clang_arm64_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
+    current_cpu = "arm64"
+    target_platform = "phone"
+  }
+}
+
 aosp_clang_toolchain("aosp_clang_arm64_release") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
   lib_dir = "usr/lib/aarch64-linux-android/$aosp_api_level"
   toolchain_args = {
+    current_cpu = "arm64"
+    target_platform = "phone"
+    runtime_mode = "release"
+  }
+}
+
+aosp_clang_toolchain("aosp_clang_arm64_release_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
     current_cpu = "arm64"
     target_platform = "phone"
     runtime_mode = "release"
@@ -157,6 +228,19 @@ aosp_clang_toolchain("aosp_clang_arm64_profile") {
   }
 }
 
+aosp_clang_toolchain("aosp_clang_arm64_profile_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
+    current_cpu = "arm64"
+    target_platform = "phone"
+    runtime_mode = "profile"
+  }
+}
+
 aosp_clang_toolchain("aosp_clang_arm64_debug") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
@@ -168,11 +252,37 @@ aosp_clang_toolchain("aosp_clang_arm64_debug") {
   }
 }
 
+aosp_clang_toolchain("aosp_clang_arm64_debug_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
+    current_cpu = "arm64"
+    target_platform = "phone"
+    runtime_mode = "debug"
+  }
+}
+
 aosp_clang_toolchain("aosp_clang_x86_64") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
   lib_dir = "usr/lib/x86_64-linux-android/$aosp_api_level"
   toolchain_args = {
+    current_cpu = "x86_64"
+    target_platform = "phone"
+    runtime_mode = "release"
+  }
+}
+
+aosp_clang_toolchain("aosp_clang_x86_64_static") {
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/x86_64-linux-android/$aosp_api_level"
+  toolchain_args = {
+    components_config_file = "//build/components_config_static.json"
+    enable_non_third_party_thin_lto = false
     current_cpu = "x86_64"
     target_platform = "phone"
     runtime_mode = "release"
