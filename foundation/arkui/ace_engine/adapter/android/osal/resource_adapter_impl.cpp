@@ -105,7 +105,7 @@ std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatte
         ResourceThemeStyle::RawAttrMap attrMap;
         std::string patternTag = PATTERN_MAP[i];
         std::string patternName = OHFlag + PATTERN_MAP[i];
-        auto ret = manager->GetPatternByName(patternName.c_str(), attrMap);
+        manager->GetPatternByName(patternName.c_str(), attrMap);
         if (attrMap.empty()) {
             continue;
         }

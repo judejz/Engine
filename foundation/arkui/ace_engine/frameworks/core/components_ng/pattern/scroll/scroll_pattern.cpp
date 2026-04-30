@@ -101,15 +101,13 @@ bool ScrollPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty,
     CHECK_NULL_RETURN(eventHub, false);
     PrintOffsetLog(AceLogTag::ACE_SCROLL, host->GetId(), prevOffset_ - currentOffset_);
     FireOnDidScroll(prevOffset_ - currentOffset_);
-    auto onReachStart = eventHub->GetOnReachStart();
-    if (onReachStart) {
+    if (auto onReachStart = eventHub->GetOnReachStart()) {
         if (ReachStart()) {
             onReachStart();
             AddEventsFiredInfo(ScrollableEventType::ON_REACH_START);
         }
     }
-    auto onReachEnd = eventHub->GetOnReachEnd();
-    if (onReachEnd) {
+    if (auto onReachEnd = eventHub->GetOnReachEnd()) {
         if (ReachEnd()) {
             onReachEnd();
             AddEventsFiredInfo(ScrollableEventType::ON_REACH_END);
@@ -300,12 +298,9 @@ void ScrollPattern::AdjustOffset(float& delta, int32_t source)
         return;
     }
     // the distance above the top, if lower than top, it is zero
-    float overScrollPastStart = 0.0f;
-    // the distance below the bottom, if higher than bottom, it is zero
+    float overScrollPastStart = std::max(currentOffset_, 0.0f);
     float overScrollPastEnd = 0.0f;
     float overScrollPast = 0.0f;
-    // not consider rowReverse or colReverse
-    overScrollPastStart = std::max(currentOffset_, 0.0f);
     if (Positive(scrollableDistance_)) {
         overScrollPastEnd = std::max(-scrollableDistance_ - currentOffset_, 0.0f);
     } else {
