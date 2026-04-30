@@ -16,6 +16,7 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -147,9 +148,26 @@ constexpr int32_t RIGHT_ANGLE = 90;
 constexpr int32_t STRAIGHT_ANGLE = 180;
 constexpr int32_t REFLEX_ANGLE = 270;
 constexpr int32_t FULL_ROTATION = 360;
+constexpr double RAD_TO_DEG = 180.0 / 3.14159265358979323846;
 const Color MASK_COLOR = Color::FromARGB(25, 0, 0, 0);
 const Color DEFAULT_MASK_COLOR = Color::FromARGB(0, 0, 0, 0);
 constexpr Dimension DASH_GEP_WIDTH = -1.0_px;
+
+bool IsMatrix2DTransform(const Matrix4& matrix)
+{
+    return NearZero(matrix.Get(0, 2)) && NearZero(matrix.Get(1, 2)) && NearZero(matrix.Get(2, 0)) &&
+           NearZero(matrix.Get(2, 1)) && NearEqual(matrix.Get(2, 2), 1.0) && NearZero(matrix.Get(2, 3)) &&
+           NearZero(matrix.Get(3, 2));
+}
+
+float GetRotationZFromQuaternion(const Keels::Ace::Quaternion& quaternion)
+{
+    double x = quaternion.GetX();
+    double y = quaternion.GetY();
+    double z = quaternion.GetZ();
+    double w = quaternion.GetW();
+    return static_cast<float>(std::atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z)) * RAD_TO_DEG);
+}
 
 Rosen::Gravity GetRosenGravity(RenderFit renderFit)
 {
@@ -1829,17 +1847,23 @@ void RosenRenderContext::OnTransformMatrixUpdate(const Matrix4& matrix)
             static_cast<float>(transform.quaternion.GetW()) };
         Rosen::Vector2f scaleValue { transform.scale[0], transform.scale[1] };
         Rosen::Vector2f skewValue { transform.skew[0], transform.skew[1] };
+        bool isMatrix2DTransform = IsMatrix2DTransform(matrix);
+        float rotationValue = isMatrix2DTransform ? GetRotationZFromQuaternion(transform.quaternion) : 0.0f;
+        Rosen::Quaternion identityQuaternion { 0.0f, 0.0f, 0.0f, 1.0f };
 
         AddOrChangePerspectiveModifier(rsNode_, transformMatrixModifier_->perspectiveXY,
             transformMatrixModifier_->perspectiveXYValue, xyPerspectiveValue);
         AddOrChangeTranslateModifier(rsNode_, transformMatrixModifier_->translateXY,
             transformMatrixModifier_->translateXYValue, xyTranslateValue);
+        AddOrChangeRotationModifier(
+            rsNode_, transformMatrixModifier_->rotation, transformMatrixModifier_->rotationValue, rotationValue);
         AddOrChangeScaleModifier(
             rsNode_, transformMatrixModifier_->scaleXY, transformMatrixModifier_->scaleXYValue, scaleValue);
         AddOrChangeSkewModifier(
             rsNode_, transformMatrixModifier_->skewXY, transformMatrixModifier_->skewXYValue, skewValue);
         AddOrChangeQuaternionModifier(
-            rsNode_, transformMatrixModifier_->quaternion, transformMatrixModifier_->quaternionValue, quaternion);
+            rsNode_, transformMatrixModifier_->quaternion, transformMatrixModifier_->quaternionValue,
+            isMatrix2DTransform ? identityQuaternion : quaternion);
     }
     NotifyHostTransformUpdated();
     RequestNextFrame();

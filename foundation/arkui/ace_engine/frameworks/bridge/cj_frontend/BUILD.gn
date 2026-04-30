@@ -26,6 +26,9 @@ template("cj_frontend_source_set") {
     include_dirs = [
       "$ace_root/frameworks",
       "//foundation/arkui/interfaces/inner_api/cjffi/native",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
     ]
 
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]

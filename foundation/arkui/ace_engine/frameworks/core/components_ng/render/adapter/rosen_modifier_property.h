@@ -26,6 +26,10 @@ bool CreateOrSetModifierValue(std::shared_ptr<Rosen::RSAnimatableProperty<T>>& p
 void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSScaleModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
 
+void AddOrChangeRotationModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
+    std::shared_ptr<Rosen::RSRotationModifier>& modifier, std::shared_ptr<Rosen::RSAnimatableProperty<float>>& property,
+    const float value);
+
 void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSSkewModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
 
@@ -52,6 +56,7 @@ struct TransformMatrixModifier {
     std::shared_ptr<Rosen::RSPerspModifier> perspectiveXY;
     std::shared_ptr<Rosen::RSTranslateModifier> translateXY;
     std::shared_ptr<Rosen::RSTranslateZModifier> translateZ;
+    std::shared_ptr<Rosen::RSRotationModifier> rotation;
     std::shared_ptr<Rosen::RSScaleModifier> scaleXY;
     std::shared_ptr<Rosen::RSSkewModifier> skewXY;
     std::shared_ptr<Rosen::RSPivotModifier> pivotXY;
@@ -59,6 +64,7 @@ struct TransformMatrixModifier {
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> perspectiveXYValue;
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> translateXYValue;
     std::shared_ptr<Rosen::RSAnimatableProperty<float>> translateZValue;
+    std::shared_ptr<Rosen::RSAnimatableProperty<float>> rotationValue;
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> scaleXYValue;
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> skewXYValue;
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> pivotXYValue;

@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "base/utils/utils.h"
+#include "utils/matrix.h"
 
 namespace Keels::Matrix4 {
 
@@ -32,6 +33,39 @@ using namespace Keels::Ace;
 using namespace Keels::FFI;
 using namespace Keels::Matrix4;
 using namespace Keels::Ace::Framework;
+
+namespace {
+Keels::Ace::Matrix4 SetMatrix4PolyToPoly(
+    const Keels::Ace::Matrix4& matrix, const VectorPoints& srcPoints, const VectorPoints& dstPoints)
+{
+    auto matrix3d = Keels::Rosen::Drawing::Matrix();
+    /**
+     * Mapping between a 2D 3x3 homogeneous matrix and Matrix4:
+     * [a b c]    [a b 0 c]
+     * [d e f] -> [d e 0 f]
+     * [g h i]    [0 0 1 0]
+     *            [g h 0 i]
+     * This function extracts the 2D part from Matrix4, applies SetPolyToPoly,
+     * and maps the result back to Matrix4.
+     */
+    matrix3d.SetMatrix(matrix.Get(0, 0), matrix.Get(1, 0), matrix.Get(3, 0), matrix.Get(0, 1), matrix.Get(1, 1),
+        matrix.Get(3, 1), matrix.Get(0, 3), matrix.Get(1, 3), matrix.Get(3, 3));
+
+    size_t arrayLength = srcPoints.size();
+    std::vector<Keels::Rosen::Drawing::Point> src(arrayLength);
+    std::vector<Keels::Rosen::Drawing::Point> dst(arrayLength);
+    for (size_t i = 0; i < arrayLength; i++) {
+        const auto& srcPoint = srcPoints[i];
+        const auto& dstPoint = dstPoints[i];
+        src[i] = Keels::Rosen::Drawing::Point(srcPoint.GetX(), srcPoint.GetY());
+        dst[i] = Keels::Rosen::Drawing::Point(dstPoint.GetX(), dstPoint.GetY());
+    }
+
+    matrix3d.SetPolyToPoly(src.data(), dst.data(), arrayLength);
+    return Keels::Ace::Matrix4(matrix3d.Get(0), matrix3d.Get(1), 0, matrix3d.Get(2), matrix3d.Get(3),
+        matrix3d.Get(4), 0, matrix3d.Get(5), 0, 0, 1, 0, matrix3d.Get(6), matrix3d.Get(7), 0, matrix3d.Get(8));
+}
+} // namespace
 
 extern "C" {
 int64_t FfiOHOSMatrix4Init(VectorFloat32Ptr array)
@@ -212,16 +246,14 @@ void FfiOHOSMatrix4SetPolyToPoly(int64_t id, FfiPolyToPolyOptions option)
         return;
     }
 
-    // Minimal viable mapping: when 1 point is given, map source point to target point by translation.
-    if (pointCount == 1) {
-        float tx = static_cast<float>(dstX[dstIndex] - srcX[srcIndex]);
-        float ty = static_cast<float>(dstY[dstIndex] - srcY[srcIndex]);
-        auto result = Matrix4::CreateTranslate(tx, ty, 0.0f) * nativeMatrix->GetMatrix4();
-        nativeMatrix->SetMatrix4(std::move(result));
-        return;
+    VectorPoints srcPoints;
+    VectorPoints dstPoints;
+    srcPoints.reserve(static_cast<size_t>(pointCount));
+    dstPoints.reserve(static_cast<size_t>(pointCount));
+    for (int32_t i = 0; i < pointCount; i++) {
+        srcPoints.emplace_back(srcX[srcIndex + i], srcY[srcIndex + i]);
+        dstPoints.emplace_back(dstX[dstIndex + i], dstY[dstIndex + i]);
     }
-
-    // For 2-4 points, keep ABI and symbol compatibility; full perspective fitting is not available here yet.
-    LOGW("FfiOHOSMatrix4SetPolyToPoly: pointCount %{public}d currently uses no-op fallback", pointCount);
+    nativeMatrix->SetMatrix4(SetMatrix4PolyToPoly(nativeMatrix->GetMatrix4(), srcPoints, dstPoints));
 }
 }
